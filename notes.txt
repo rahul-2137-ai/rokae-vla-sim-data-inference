@@ -1,0 +1,9 @@
+to see the simulation run this 
+
+cd /mnt/drive2/shoe_factory_simulation/test/sim/native
+../../../.venv/bin/python -m mujoco.viewer --mjcf=scene.xml
+
+
+./rokae_sim.sh               # with the viewer window
+./rokae_sim.sh --headless    # no window
+./rokae_sim.sh --mobile      # AR5 version where the base and lift can move

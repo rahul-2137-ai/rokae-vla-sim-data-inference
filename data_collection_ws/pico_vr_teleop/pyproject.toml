@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pico_teleop"
+version = "0.1.0"
+description = "PICO VR teleop (XRoboToolkit) for the bimanual ROKAE AR5 robot through robot_sdk"
+requires-python = ">=3.10,<3.11"     # the prebuilt xrobotoolkit_sdk in third_party/ is for Python 3.10
+# Also needed, installed by ../tele_op.sh: robot_sdk (../robot_sdk_python) and xrobotoolkit_sdk (third_party/).
+dependencies = ["pin-pink>=3", "quadprog", "numpy", "mujoco>=3.1"]   # pin-pink brings pinocchio; mujoco: tools/tests
+
+[project.optional-dependencies]
+test = ["pytest"]
+debug = ["matplotlib"]   # plots of ./tele_op.sh --analyze
+data = ["pyarrow"]       # ./tele_op.sh --data: LeRobot v2.1 dataset (parquet); also needs the ffmpeg program
+
+[project.scripts]
+pico-teleop = "pico_teleop.cli:main"
+pico-check-buttons = "pico_teleop.check_buttons:main"
+
+[tool.setuptools.packages.find]
+include = ["pico_teleop*"]
+
+[tool.setuptools.package-data]
+pico_teleop = ["models/*.xml"]

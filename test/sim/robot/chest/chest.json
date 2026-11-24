@@ -1,0 +1,62 @@
+[
+ {
+  "mesh": "chest_anodized_black",
+  "rgba": [
+   0.244,
+   0.249,
+   0.256,
+   1
+  ],
+  "tris": 488
+ },
+ {
+  "mesh": "chest_accent_grey",
+  "rgba": [
+   0.481,
+   0.492,
+   0.502,
+   1
+  ],
+  "tris": 188
+ },
+ {
+  "mesh": "chest_badge",
+  "rgba": [
+   0.579,
+   0.587,
+   0.596,
+   1
+  ],
+  "tris": 188
+ },
+ {
+  "mesh": "chest_aluminium",
+  "rgba": [
+   0.805,
+   0.816,
+   0.828,
+   1
+  ],
+  "tris": 1332
+ },
+ {
+  "mesh": "chest_bolt",
+  "rgba": [
+   0.351,
+   0.351,
+   0.367,
+   1
+  ],
+  "tris": 768
+ },
+ {
+  "mesh": "chest_rubber",
+  "rgba": [
+   0.169,
+   0.169,
+   0.169,
+   1
+  ],
+  "tris": 572
+ }
+]

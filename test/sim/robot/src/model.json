@@ -1,0 +1,453 @@
+{
+  "name": "Nero with YUBI robot-side DYNAMIXEL gripper",
+  "links": [
+    {
+      "name": "world",
+      "mesh": null
+    },
+    {
+      "name": "base_link",
+      "mesh": "assets/nero_lod/base_link.glb"
+    },
+    {
+      "name": "link1",
+      "mesh": "assets/nero_lod/link1.glb"
+    },
+    {
+      "name": "link2",
+      "mesh": "assets/nero_lod/link2.glb"
+    },
+    {
+      "name": "link3",
+      "mesh": "assets/nero_lod/link3.glb"
+    },
+    {
+      "name": "link4",
+      "mesh": "assets/nero_lod/link4.glb"
+    },
+    {
+      "name": "link5",
+      "mesh": "assets/nero_lod/link5.glb"
+    },
+    {
+      "name": "link6",
+      "mesh": "assets/nero_lod/link6.glb"
+    },
+    {
+      "name": "link7",
+      "mesh": "assets/nero_lod/link7.glb"
+    },
+    {
+      "name": "flange_link",
+      "mesh": "assets/nero_lod/flange_link.glb"
+    },
+    {
+      "name": "yubi_adapter",
+      "mesh": "assets/yubi/adapter.glb"
+    },
+    {
+      "name": "yubi_base",
+      "mesh": "assets/yubi/base.glb"
+    },
+    {
+      "name": "yubi_left",
+      "mesh": "assets/yubi/left.glb"
+    },
+    {
+      "name": "yubi_right",
+      "mesh": "assets/yubi/right.glb"
+    },
+    {
+      "name": "yubi_tcp",
+      "mesh": null
+    }
+  ],
+  "joints": [
+    {
+      "name": "world_to_base_link",
+      "type": "fixed",
+      "parent": "world",
+      "child": "base_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": [
+        0,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint1",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -2.70526,
+        2.70526
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint2",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        3.1415926,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -1.74,
+        1.74
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint3",
+      "type": "revolute",
+      "parent": "link2",
+      "child": "link3",
+      "xyz": [
+        0.0,
+        -0.31,
+        0.0
+      ],
+      "rpy": [
+        -1.5707963,
+        0.0,
+        3.1415926926
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -2.75,
+        2.75
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint4",
+      "type": "revolute",
+      "parent": "link3",
+      "child": "link4",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        -1.5707963,
+        0.0,
+        3.1415926926
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -1.01,
+        2.14
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint5",
+      "type": "revolute",
+      "parent": "link4",
+      "child": "link5",
+      "xyz": [
+        0.0,
+        -0.27001,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        -1.5707963,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -2.75,
+        2.75
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint6",
+      "type": "revolute",
+      "parent": "link5",
+      "child": "link6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        -1.5707963,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -0.7330383,
+        0.8726646
+      ],
+      "mimic": null
+    },
+    {
+      "name": "joint7",
+      "type": "revolute",
+      "parent": "link6",
+      "child": "link7",
+      "xyz": [
+        0.0,
+        -0.0235,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": [
+        -1.5707963,
+        1.5707963
+      ],
+      "mimic": null
+    },
+    {
+      "name": "flange_joint",
+      "type": "fixed",
+      "parent": "link7",
+      "child": "flange_link",
+      "xyz": [
+        0.031,
+        0.0,
+        -0.0235
+      ],
+      "rpy": [
+        -1.5708,
+        0.0,
+        -1.5708
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": [
+        0,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "nero_yubi_adapter",
+      "type": "fixed",
+      "parent": "flange_link",
+      "child": "yubi_adapter",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        0,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "yubi_attachment",
+      "type": "fixed",
+      "parent": "yubi_adapter",
+      "child": "yubi_base",
+      "xyz": [
+        0,
+        0,
+        0.012
+      ],
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        0,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "yubi_tcp_frame",
+      "type": "fixed",
+      "parent": "yubi_base",
+      "child": "yubi_tcp",
+      "xyz": [
+        0,
+        0.00975,
+        0.13314
+      ],
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        0,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "yubi_left_joint",
+      "type": "revolute",
+      "parent": "yubi_base",
+      "child": "yubi_left",
+      "xyz": [
+        -0.015,
+        0.00775,
+        0.028
+      ],
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        -0.4363323129985824,
+        0
+      ],
+      "mimic": null
+    },
+    {
+      "name": "yubi_right_joint",
+      "type": "revolute",
+      "parent": "yubi_base",
+      "child": "yubi_right",
+      "xyz": [
+        0.015,
+        0.00775,
+        0.028
+      ],
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        0,
+        0.4363323129985824
+      ],
+      "mimic": {
+        "joint": "yubi_left_joint",
+        "multiplier": "-1"
+      }
+    }
+  ],
+  "tcp_link": "yubi_tcp",
+  "tool_driver": "yubi_left_joint",
+  "tool_sign": -1,
+  "tool_units": "rad",
+  "tool_max": 0.4363323129985824,
+  "tool_default": 0.17453292519943295,
+  "tool_base_link": "yubi_base",
+  "gripper_source": "https://github.com/Toyota/yubi-hw",
+  "gripper_type": "Released YUBI robot-mounted assembly; not handheld glove",
+  "commits": {
+    "yubi_hardware": "dd8bd13d2fd8e5003057243576f88be333d95fc5",
+    "nero": "680fa925cd00db7e2628563d2edc5540963045de"
+  },
+  "license": "Nero MIT; YUBI CERN-OHL-W-2.0",
+  "adapter": {
+    "status": "unverified concept spacer",
+    "description": "12 mm spacer; supplied UR5 flange omitted. Nero hole pattern and mechanical fit not verified."
+  },
+  "jaw_control": "Measured CAD hinge axes with opposite jaw rotation. 0\u201325\u00b0 is a visual inspection range, not a validated actuator limit."
+}

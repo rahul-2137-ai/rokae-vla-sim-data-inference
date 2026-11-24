@@ -1,0 +1,336 @@
+{
+ "yubi_adapter": [
+  {
+   "mesh": "yubi_adapter_0",
+   "rgba": [
+    0.522,
+    0.541,
+    0.559,
+    1.0
+   ],
+   "texture": null,
+   "tris": 192
+  }
+ ],
+ "yubi_base": [
+  {
+   "mesh": "yubi_base_0",
+   "rgba": [
+    0.182,
+    0.195,
+    0.207,
+    1.0
+   ],
+   "texture": null,
+   "tris": 12870
+  },
+  {
+   "mesh": "yubi_base_1",
+   "rgba": [
+    0.219,
+    0.219,
+    0.229,
+    1.0
+   ],
+   "texture": null,
+   "tris": 17226
+  },
+  {
+   "mesh": "yubi_base_2",
+   "rgba": [
+    0.715,
+    0.731,
+    0.744,
+    1.0
+   ],
+   "texture": null,
+   "tris": 59922
+  },
+  {
+   "mesh": "yubi_base_3",
+   "rgba": [
+    0.151,
+    0.182,
+    0.219,
+    1.0
+   ],
+   "texture": null,
+   "tris": 1548
+  }
+ ],
+ "yubi_left": [
+  {
+   "mesh": "yubi_left_0",
+   "rgba": [
+    0.715,
+    0.731,
+    0.744,
+    1.0
+   ],
+   "texture": null,
+   "tris": 11142
+  },
+  {
+   "mesh": "yubi_left_1",
+   "rgba": [
+    0.749,
+    0.182,
+    0.219,
+    1.0
+   ],
+   "texture": null,
+   "tris": 4928
+  },
+  {
+   "mesh": "yubi_left_2",
+   "rgba": [
+    0.219,
+    0.229,
+    0.229,
+    1.0
+   ],
+   "texture": null,
+   "tris": 268
+  }
+ ],
+ "yubi_right": [
+  {
+   "mesh": "yubi_right_0",
+   "rgba": [
+    0.715,
+    0.731,
+    0.744,
+    1.0
+   ],
+   "texture": null,
+   "tris": 11142
+  },
+  {
+   "mesh": "yubi_right_1",
+   "rgba": [
+    0.749,
+    0.182,
+    0.219,
+    1.0
+   ],
+   "texture": null,
+   "tris": 5148
+  },
+  {
+   "mesh": "yubi_right_2",
+   "rgba": [
+    0.219,
+    0.229,
+    0.229,
+    1.0
+   ],
+   "texture": null,
+   "tris": 264
+  }
+ ],
+ "nero_base_link": [
+  {
+   "mesh": "nero_base_link_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 6759
+  }
+ ],
+ "nero_link1": [
+  {
+   "mesh": "nero_link1_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 12892
+  }
+ ],
+ "nero_link2": [
+  {
+   "mesh": "nero_link2_0",
+   "rgba": [
+    0.862,
+    0.862,
+    0.862,
+    1.0
+   ],
+   "texture": null,
+   "tris": 484
+  },
+  {
+   "mesh": "nero_link2_1",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 4988
+  },
+  {
+   "mesh": "nero_link2_2",
+   "rgba": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "texture": null,
+   "tris": 404
+  },
+  {
+   "mesh": "nero_link2_3",
+   "rgba": [
+    0.081,
+    0.081,
+    0.081,
+    1.0
+   ],
+   "texture": null,
+   "tris": 6689
+  }
+ ],
+ "nero_link3": [
+  {
+   "mesh": "nero_link3_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 7576
+  }
+ ],
+ "nero_link4": [
+  {
+   "mesh": "nero_link4_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 9080
+  },
+  {
+   "mesh": "nero_link4_1",
+   "rgba": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "texture": null,
+   "tris": 134
+  },
+  {
+   "mesh": "nero_link4_2",
+   "rgba": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "texture": null,
+   "tris": 631
+  },
+  {
+   "mesh": "nero_link4_3",
+   "rgba": [
+    0.65,
+    0.65,
+    0.65,
+    1.0
+   ],
+   "texture": null,
+   "tris": 107
+  },
+  {
+   "mesh": "nero_link4_4",
+   "rgba": [
+    0.081,
+    0.081,
+    0.081,
+    1.0
+   ],
+   "texture": null,
+   "tris": 122
+  }
+ ],
+ "nero_link5": [
+  {
+   "mesh": "nero_link5_0",
+   "rgba": [
+    0.862,
+    0.862,
+    0.862,
+    1.0
+   ],
+   "texture": null,
+   "tris": 381
+  },
+  {
+   "mesh": "nero_link5_1",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 8798
+  }
+ ],
+ "nero_link6": [
+  {
+   "mesh": "nero_link6_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 9730
+  }
+ ],
+ "nero_link7": [
+  {
+   "mesh": "nero_link7_0",
+   "rgba": [
+    0.11,
+    0.11,
+    0.11,
+    1.0
+   ],
+   "texture": null,
+   "tris": 2118
+  }
+ ],
+ "nero_flange_link": [
+  {
+   "mesh": "nero_flange_link_0",
+   "rgba": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "texture": null,
+   "tris": 3320
+  }
+ ]
+}

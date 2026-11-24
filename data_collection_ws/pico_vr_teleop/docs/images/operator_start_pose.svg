@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <rect width="640" height="470" fill="#ffffff"/>
+  <text x="320" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#222">Your start pose: like the robot's</text>
+
+  <!-- ===== side view ===== -->
+  <g transform="translate(150,0)" stroke="#333" stroke-width="7" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="100" r="30" fill="#ffffff"/>
+    <rect x="4" y="86" width="40" height="26" rx="8" fill="#555" stroke="#333" stroke-width="3"/>
+    <line x1="0" y1="132" x2="0" y2="270"/>
+    <line x1="0" y1="150" x2="8" y2="225"/>
+    <line x1="8" y1="225" x2="92" y2="232"/>
+    <g transform="translate(92,232) rotate(55)">
+      <rect x="-9" y="-10" width="18" height="44" rx="8" fill="#e0e0e0" stroke="#333" stroke-width="3"/>
+    </g>
+    <line x1="0" y1="270" x2="-10" y2="420"/>
+    <line x1="0" y1="270" x2="14" y2="420"/>
+  </g>
+  <g font-size="14" fill="#333">
+    <text x="150" y="448" text-anchor="middle" font-weight="bold">side view</text>
+    <text x="270" y="205" fill="#2d7d2d">forearms forward,</text>
+    <text x="270" y="224" fill="#2d7d2d">hands at waist height</text>
+    <text x="270" y="266" fill="#2d7d2d">controllers tipped</text>
+    <text x="270" y="285" fill="#2d7d2d">forward and down</text>
+    <text x="210" y="96" fill="#555">look straight ahead</text>
+    <text x="270" y="390" fill="#2d7d2d">hands about shoulder-width apart</text>
+  </g>
+  <line x1="230" y1="330" x2="350" y2="330" stroke="#4a78c2" stroke-width="3"/>
+  <path d="M350,330 l-12,-7 v14 z" fill="#4a78c2"/>
+  <text x="360" y="326" font-size="13" fill="#4a78c2">forward = where you face</text>
+  <text x="360" y="344" font-size="13" fill="#4a78c2">when you press the combo</text>
+
+</svg>

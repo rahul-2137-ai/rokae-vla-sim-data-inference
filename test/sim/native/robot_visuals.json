@@ -1,0 +1,1762 @@
+[
+{
+"body": "robot",
+"mesh": "lb_base",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/base.stl",
+"pos": [
+0.3975,
+-0.2035,
+0.111
+],
+"quat": [
+0.707107,
+-0.0,
+-0.0,
+-0.707107
+],
+"rgba": [
+0.2314,
+0.3804,
+0.7059,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor5",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor5.stl",
+"pos": [
+0.3945,
+-0.1965,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor6",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor6.stl",
+"pos": [
+0.3945,
+-0.1965,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor7",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor7.stl",
+"pos": [
+0.3975,
+-0.1965,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor8",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor8.stl",
+"pos": [
+0.396793,
+-0.1965,
+0.136518
+],
+"quat": [
+0.707107,
+-0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor1.stl",
+"pos": [
+0.3975,
+-0.2035,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor2.stl",
+"pos": [
+0.3975,
+-0.2035,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+-0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor3.stl",
+"pos": [
+0.3945,
+-0.2035,
+0.136
+],
+"quat": [
+0.707107,
+0.0,
+-0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_motor4",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor4.stl",
+"pos": [
+0.395207,
+-0.2035,
+0.136519
+],
+"quat": [
+0.707107,
+-0.0,
+0.0,
+-0.707107
+],
+"rgba": [
+0.298,
+0.298,
+0.298,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "lb_linear_lift",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/linear_lift.stl",
+"pos": [
+-0.315079,
+0.200501,
+0.091
+],
+"quat": [
+0.707108,
+0.0,
+0.0,
+0.707106
+],
+"rgba": [
+0.6118,
+0.6588,
+0.6706,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_estop_yellow",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_estop_yellow.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.929,
+0.822,
+0.169,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_estop_red",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_estop_red.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.793,
+0.169,
+0.169,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_led_green",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_led_green.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.351,
+0.953,
+0.579,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_label",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_label.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.929,
+0.929,
+0.914,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_bumper",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_bumper.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.148,
+0.148,
+0.148,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_seam",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_seam.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.123,
+0.123,
+0.134,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_alu",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_alu.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.85,
+0.856,
+0.861,
+1.0
+]
+},
+{
+"body": "robot",
+"mesh": "basedet_port",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/basedet_port.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.232,
+0.232,
+0.244,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_anodized_black",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_anodized_black.obj",
+"pos": [
+-0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.244,
+0.249,
+0.256,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_accent_grey",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_accent_grey.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.481,
+0.492,
+0.502,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_badge",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_badge.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.579,
+0.587,
+0.596,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_aluminium",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_aluminium.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.805,
+0.816,
+0.828,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_bolt",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_bolt.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.351,
+0.351,
+0.367,
+1.0
+]
+},
+{
+"body": "torso",
+"mesh": "chest_rubber",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/chest/chest_rubber.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.169,
+0.169,
+0.169,
+1.0
+]
+},
+{
+"body": "left_base_link",
+"mesh": "nero_base_link_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_base_link_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link1",
+"mesh": "nero_link1_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link1_0.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link2",
+"mesh": "nero_link2_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_0.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.862,
+0.862,
+0.862,
+1.0
+]
+},
+{
+"body": "left_link2",
+"mesh": "nero_link2_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_1.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link2",
+"mesh": "nero_link2_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_2.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "left_link2",
+"mesh": "nero_link2_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_3.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.081,
+0.081,
+0.081,
+1.0
+]
+},
+{
+"body": "left_link3",
+"mesh": "nero_link3_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link3_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link4",
+"mesh": "nero_link4_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_0.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link4",
+"mesh": "nero_link4_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_1.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"body": "left_link4",
+"mesh": "nero_link4_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_2.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "left_link4",
+"mesh": "nero_link4_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_3.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.65,
+0.65,
+0.65,
+1.0
+]
+},
+{
+"body": "left_link4",
+"mesh": "nero_link4_4",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_4.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.081,
+0.081,
+0.081,
+1.0
+]
+},
+{
+"body": "left_link5",
+"mesh": "nero_link5_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link5_0.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.862,
+0.862,
+0.862,
+1.0
+]
+},
+{
+"body": "left_link5",
+"mesh": "nero_link5_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link5_1.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link6",
+"mesh": "nero_link6_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link6_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_link7",
+"mesh": "nero_link7_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link7_0.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "nero_flange_link_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_flange_link_0.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "yubi_adapter_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_adapter_0.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.522,
+0.541,
+0.559,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "yubi_base_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_0.obj",
+"pos": [
+0.0,
+0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.182,
+0.195,
+0.207,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "yubi_base_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_1.obj",
+"pos": [
+0.0,
+0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.219,
+0.229,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "yubi_base_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_2.obj",
+"pos": [
+0.0,
+-0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "left_flange",
+"mesh": "yubi_base_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_3.obj",
+"pos": [
+-0.0,
+-0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.151,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "left_jaw_left",
+"mesh": "yubi_left_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "left_jaw_left",
+"mesh": "yubi_left_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_1.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.749,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "left_jaw_left",
+"mesh": "yubi_left_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_2.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.229,
+0.229,
+1.0
+]
+},
+{
+"body": "left_jaw_right",
+"mesh": "yubi_right_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_0.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "left_jaw_right",
+"mesh": "yubi_right_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_1.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.749,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "left_jaw_right",
+"mesh": "yubi_right_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_2.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.229,
+0.229,
+1.0
+]
+},
+{
+"body": "right_base_link",
+"mesh": "nero_base_link_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_base_link_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link1",
+"mesh": "nero_link1_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link1_0.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link2",
+"mesh": "nero_link2_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_0.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.862,
+0.862,
+0.862,
+1.0
+]
+},
+{
+"body": "right_link2",
+"mesh": "nero_link2_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_1.obj",
+"pos": [
+-0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link2",
+"mesh": "nero_link2_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_2.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "right_link2",
+"mesh": "nero_link2_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link2_3.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.081,
+0.081,
+0.081,
+1.0
+]
+},
+{
+"body": "right_link3",
+"mesh": "nero_link3_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link3_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link4",
+"mesh": "nero_link4_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_0.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link4",
+"mesh": "nero_link4_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_1.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"body": "right_link4",
+"mesh": "nero_link4_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_2.obj",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+1.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "right_link4",
+"mesh": "nero_link4_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_3.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.65,
+0.65,
+0.65,
+1.0
+]
+},
+{
+"body": "right_link4",
+"mesh": "nero_link4_4",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link4_4.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.081,
+0.081,
+0.081,
+1.0
+]
+},
+{
+"body": "right_link5",
+"mesh": "nero_link5_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link5_0.obj",
+"pos": [
+0.0,
+-0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.862,
+0.862,
+0.862,
+1.0
+]
+},
+{
+"body": "right_link5",
+"mesh": "nero_link5_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link5_1.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link6",
+"mesh": "nero_link6_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link6_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_link7",
+"mesh": "nero_link7_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_link7_0.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.11,
+0.11,
+0.11,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "nero_flange_link_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/nero_flange_link_0.obj",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.0,
+0.0,
+0.0,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "yubi_adapter_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_adapter_0.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.522,
+0.541,
+0.559,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "yubi_base_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_0.obj",
+"pos": [
+0.0,
+0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.182,
+0.195,
+0.207,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "yubi_base_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_1.obj",
+"pos": [
+0.0,
+0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.219,
+0.229,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "yubi_base_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_2.obj",
+"pos": [
+0.0,
+-0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "right_flange",
+"mesh": "yubi_base_3",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_base_3.obj",
+"pos": [
+-0.0,
+-0.0,
+0.012
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.151,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "right_jaw_left",
+"mesh": "yubi_left_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_0.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "right_jaw_left",
+"mesh": "yubi_left_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_1.obj",
+"pos": [
+0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.749,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "right_jaw_left",
+"mesh": "yubi_left_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_left_2.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.229,
+0.229,
+1.0
+]
+},
+{
+"body": "right_jaw_right",
+"mesh": "yubi_right_0",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_0.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.715,
+0.731,
+0.744,
+1.0
+]
+},
+{
+"body": "right_jaw_right",
+"mesh": "yubi_right_1",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_1.obj",
+"pos": [
+-0.0,
+-0.0,
+-0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.749,
+0.182,
+0.219,
+1.0
+]
+},
+{
+"body": "right_jaw_right",
+"mesh": "yubi_right_2",
+"file": "/home/deepansh/sudhir/shoe_factory/test/sim/robot/vis/yubi_right_2.obj",
+"pos": [
+-0.0,
+0.0,
+0.0
+],
+"quat": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"rgba": [
+0.219,
+0.229,
+0.229,
+1.0
+]
+}
+]

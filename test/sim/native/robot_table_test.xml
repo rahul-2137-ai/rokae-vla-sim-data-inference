@@ -1,0 +1,1729 @@
+<mujoco model="shoe_factory_packing">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.004" integrator="implicitfast" iterations="20" ls_iterations="8" cone="pyramidal" impratio="1"><flag eulerdamp="disable"/></option>
+  <visual>
+    <headlight ambient="0.22 0.22 0.22" diffuse="0.12 0.12 0.12" specular="0.05 0.05 0.05"/>
+    <quality shadowsize="4096"/>
+    <global offwidth="1920" offheight="1080" fovy="60"/>
+    <map znear="0.01"/>
+  </visual>
+  <default><geom contype="1" conaffinity="1"/>
+    <default class="robot">
+      <default class="arm"><joint damping="2" armature="0.05" frictionloss="0.1" /><position kp="250" kv="15" forcerange="-60 60" /></default>
+      <default class="jaw"><joint damping="0.5" armature="0.005" /><position kp="15" kv="0.5" forcerange="-8 8" /></default>
+      <default class="col"><geom type="mesh" group="3" contype="1" conaffinity="1" rgba="0.9 0.4 0.1 0.4" density="0" /></default>
+      <default class="vis"><geom type="mesh" group="2" contype="0" conaffinity="0" density="0" /></default>
+    </default>
+  </default>
+  <asset>
+    <texture name="t_exterior_0" type="2d" file="../build/v26_final/mjcf/exterior_0.png"/>
+    <material name="m_exterior_0" texture="t_exterior_0" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_shell_0" type="2d" file="../build/v26_final/mjcf/shell_0.png"/>
+    <material name="m_shell_0" texture="t_shell_0" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_shell_1" type="2d" file="../build/v26_final/mjcf/shell_1.png"/>
+    <material name="m_shell_1" texture="t_shell_1" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_props_0" type="2d" file="../build/v26_final/mjcf/props_0.png"/>
+    <material name="m_props_0" texture="t_props_0" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_props_1" type="2d" file="../build/v26_final/mjcf/props_1.png"/>
+    <material name="m_props_1" texture="t_props_1" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_props_2" type="2d" file="../build/v26_final/mjcf/props_2.png"/>
+    <material name="m_props_2" texture="t_props_2" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <texture name="t_props_3" type="2d" file="../build/v26_final/mjcf/props_3.png"/>
+    <material name="m_props_3" texture="t_props_3" emission="0.78" specular="0" shininess="0" reflectance="0"/>
+    
+    <mesh name="dyn_shoebox_001_base" file="../build/v26_final/mjcf/dyn_shoebox_001_base.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_002_base" file="../build/v26_final/mjcf/dyn_shoebox_002_base.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_001_lid" file="../build/v26_final/mjcf/dyn_shoebox_001_lid.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_002_lid" file="../build/v26_final/mjcf/dyn_shoebox_002_lid.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_002" file="../build/v26_final/mjcf/dyn_shoebox_flat_002.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_003" file="../build/v26_final/mjcf/dyn_shoebox_flat_003.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_004" file="../build/v26_final/mjcf/dyn_shoebox_flat_004.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_006" file="../build/v26_final/mjcf/dyn_shoebox_flat_006.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_007" file="../build/v26_final/mjcf/dyn_shoebox_flat_007.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_008" file="../build/v26_final/mjcf/dyn_shoebox_flat_008.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_009" file="../build/v26_final/mjcf/dyn_shoebox_flat_009.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_001" file="../build/v26_final/mjcf/dyn_shoebox_flat_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_005" file="../build/v26_final/mjcf/dyn_shoebox_flat_005.obj" maxhullvert="32"/>
+    <mesh name="dyn_shoebox_flat_010" file="../build/v26_final/mjcf/dyn_shoebox_flat_010.obj" maxhullvert="32"/>
+    <mesh name="dyn_tissue_sheet_003" file="../build/v26_final/mjcf/dyn_tissue_sheet_003.obj" maxhullvert="32"/>
+    <mesh name="dyn_tissue_sheet_001" file="../build/v26_final/mjcf/dyn_tissue_sheet_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_mint_L_001" file="../build/v26_final/mjcf/dyn_sneaker_mint_L_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_mint_R_001" file="../build/v26_final/mjcf/dyn_sneaker_mint_R_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_R_001" file="../build/v26_final/mjcf/dyn_sneaker_blue_R_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_R_003" file="../build/v26_final/mjcf/dyn_sneaker_blue_R_003.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_L_003" file="../build/v26_final/mjcf/dyn_sneaker_blue_L_003.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_navy_L_001" file="../build/v26_final/mjcf/dyn_sneaker_navy_L_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_L_001" file="../build/v26_final/mjcf/dyn_sneaker_blue_L_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_L_002" file="../build/v26_final/mjcf/dyn_sneaker_blue_L_002.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_pink_R_001" file="../build/v26_final/mjcf/dyn_sneaker_pink_R_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_blue_R_002" file="../build/v26_final/mjcf/dyn_sneaker_blue_R_002.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_pink_L_001" file="../build/v26_final/mjcf/dyn_sneaker_pink_L_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_sneaker_navy_R_001" file="../build/v26_final/mjcf/dyn_sneaker_navy_R_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_newspaper_ball_003" file="../build/v26_final/mjcf/dyn_newspaper_ball_003.obj" maxhullvert="32"/>
+    <mesh name="dyn_newspaper_ball_001" file="../build/v26_final/mjcf/dyn_newspaper_ball_001.obj" maxhullvert="32"/>
+    <mesh name="dyn_newspaper_ball_002" file="../build/v26_final/mjcf/dyn_newspaper_ball_002.obj" maxhullvert="32"/>
+  <mesh name="nero_base_link" file="../robot/src/base_link.stl" />
+    <mesh name="nero_flange" file="../robot/src/flange.stl" />
+    <mesh name="nero_link1" file="../robot/src/link1.stl" />
+    <mesh name="nero_link2" file="../robot/src/link2.stl" />
+    <mesh name="nero_link3" file="../robot/src/link3.stl" />
+    <mesh name="nero_link4" file="../robot/src/link4.stl" />
+    <mesh name="nero_link5" file="../robot/src/link5.stl" />
+    <mesh name="nero_link6" file="../robot/src/link6.stl" />
+    <mesh name="nero_link7" file="../robot/src/link7.stl" />
+    <mesh name="yubi_adapter_0" file="../robot/vis/yubi_adapter_0.obj" />
+    <material name="m_yubi_adapter_0" rgba="0.522 0.541 0.559 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_base_0" file="../robot/vis/yubi_base_0.obj" />
+    <material name="m_yubi_base_0" rgba="0.182 0.195 0.207 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_base_1" file="../robot/vis/yubi_base_1.obj" />
+    <material name="m_yubi_base_1" rgba="0.219 0.219 0.229 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_base_2" file="../robot/vis/yubi_base_2.obj" />
+    <material name="m_yubi_base_2" rgba="0.715 0.731 0.744 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_base_3" file="../robot/vis/yubi_base_3.obj" />
+    <material name="m_yubi_base_3" rgba="0.151 0.182 0.219 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_left_0" file="../robot/vis/yubi_left_0.obj" />
+    <material name="m_yubi_left_0" rgba="0.715 0.731 0.744 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_left_1" file="../robot/vis/yubi_left_1.obj" />
+    <material name="m_yubi_left_1" rgba="0.749 0.182 0.219 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_left_2" file="../robot/vis/yubi_left_2.obj" />
+    <material name="m_yubi_left_2" rgba="0.219 0.229 0.229 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_right_0" file="../robot/vis/yubi_right_0.obj" />
+    <material name="m_yubi_right_0" rgba="0.715 0.731 0.744 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_right_1" file="../robot/vis/yubi_right_1.obj" />
+    <material name="m_yubi_right_1" rgba="0.749 0.182 0.219 1" specular="0.4" shininess="0.5" />
+    <mesh name="yubi_right_2" file="../robot/vis/yubi_right_2.obj" />
+    <material name="m_yubi_right_2" rgba="0.219 0.229 0.229 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_base_link_0" file="../robot/vis/nero_base_link_0.obj" />
+    <material name="m_nero_base_link_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link1_0" file="../robot/vis/nero_link1_0.obj" />
+    <material name="m_nero_link1_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link2_0" file="../robot/vis/nero_link2_0.obj" />
+    <material name="m_nero_link2_0" rgba="0.862 0.862 0.862 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link2_1" file="../robot/vis/nero_link2_1.obj" />
+    <material name="m_nero_link2_1" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link2_2" file="../robot/vis/nero_link2_2.obj" />
+    <material name="m_nero_link2_2" rgba="1 0 0 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link2_3" file="../robot/vis/nero_link2_3.obj" />
+    <material name="m_nero_link2_3" rgba="0.081 0.081 0.081 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link3_0" file="../robot/vis/nero_link3_0.obj" />
+    <material name="m_nero_link3_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link4_0" file="../robot/vis/nero_link4_0.obj" />
+    <material name="m_nero_link4_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link4_1" file="../robot/vis/nero_link4_1.obj" />
+    <material name="m_nero_link4_1" rgba="1 1 1 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link4_2" file="../robot/vis/nero_link4_2.obj" />
+    <material name="m_nero_link4_2" rgba="1 0 0 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link4_3" file="../robot/vis/nero_link4_3.obj" />
+    <material name="m_nero_link4_3" rgba="0.65 0.65 0.65 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link4_4" file="../robot/vis/nero_link4_4.obj" />
+    <material name="m_nero_link4_4" rgba="0.081 0.081 0.081 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link5_0" file="../robot/vis/nero_link5_0.obj" />
+    <material name="m_nero_link5_0" rgba="0.862 0.862 0.862 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link5_1" file="../robot/vis/nero_link5_1.obj" />
+    <material name="m_nero_link5_1" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link6_0" file="../robot/vis/nero_link6_0.obj" />
+    <material name="m_nero_link6_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_link7_0" file="../robot/vis/nero_link7_0.obj" />
+    <material name="m_nero_link7_0" rgba="0.11 0.11 0.11 1" specular="0.4" shininess="0.5" />
+    <mesh name="nero_flange_link_0" file="../robot/vis/nero_flange_link_0.obj" />
+    <material name="m_nero_flange_link_0" rgba="0 0 0 1" specular="0.4" shininess="0.5" />
+    <material name="nero_white" rgba=".86 .87 .88 1" specular="0.3" />
+    <mesh name="lb_base" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/base.stl"/><mesh name="lb_linear_lift" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/linear_lift.stl"/><mesh name="lb_motor1" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor1.stl"/><mesh name="lb_motor2" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor2.stl"/><mesh name="lb_motor3" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor3.stl"/><mesh name="lb_motor4" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor4.stl"/><mesh name="lb_motor5" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor5.stl"/><mesh name="lb_motor6" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor6.stl"/><mesh name="lb_motor7" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor7.stl"/><mesh name="lb_motor8" file="../robot/ref_src/i2rt/i2rt/robot_models/linearbot/assets/motor8.stl"/><mesh name="chest_anodized_black" file="../robot/chest/chest_anodized_black.obj"/><material name="m_chest_anodized_black" rgba="0.244 0.249 0.256 1" specular="0.35" shininess="0.6"/><mesh name="chest_accent_grey" file="../robot/chest/chest_accent_grey.obj"/><material name="m_chest_accent_grey" rgba="0.481 0.492 0.502 1" specular="0.35" shininess="0.6"/><mesh name="chest_badge" file="../robot/chest/chest_badge.obj"/><material name="m_chest_badge" rgba="0.579 0.587 0.596 1" specular="0.35" shininess="0.6"/><mesh name="chest_aluminium" file="../robot/chest/chest_aluminium.obj"/><material name="m_chest_aluminium" rgba="0.805 0.816 0.828 1" specular="0.35" shininess="0.6"/><mesh name="chest_bolt" file="../robot/chest/chest_bolt.obj"/><material name="m_chest_bolt" rgba="0.351 0.351 0.367 1" specular="0.35" shininess="0.6"/><mesh name="chest_rubber" file="../robot/chest/chest_rubber.obj"/><material name="m_chest_rubber" rgba="0.169 0.169 0.169 1" specular="0.35" shininess="0.6"/><mesh name="basedet_estop_yellow" file="../robot/chest/basedet_estop_yellow.obj"/><material name="m_basedet_estop_yellow" rgba="0.929 0.822 0.169 1" specular="0.35" shininess="0.6"/><mesh name="basedet_estop_red" file="../robot/chest/basedet_estop_red.obj"/><material name="m_basedet_estop_red" rgba="0.793 0.169 0.169 1" specular="0.35" shininess="0.6"/><mesh name="basedet_led_green" file="../robot/chest/basedet_led_green.obj"/><material name="m_basedet_led_green" rgba="0.351 0.953 0.579 1" specular="0.35" shininess="0.6"/><mesh name="basedet_label" file="../robot/chest/basedet_label.obj"/><material name="m_basedet_label" rgba="0.929 0.929 0.914 1" specular="0.35" shininess="0.6"/><mesh name="basedet_bumper" file="../robot/chest/basedet_bumper.obj"/><material name="m_basedet_bumper" rgba="0.148 0.148 0.148 1" specular="0.35" shininess="0.6"/><mesh name="basedet_seam" file="../robot/chest/basedet_seam.obj"/><material name="m_basedet_seam" rgba="0.123 0.123 0.134 1" specular="0.35" shininess="0.6"/><mesh name="basedet_alu" file="../robot/chest/basedet_alu.obj"/><material name="m_basedet_alu" rgba="0.85 0.856 0.861 1" specular="0.35" shininess="0.6"/><mesh name="basedet_port" file="../robot/chest/basedet_port.obj"/><material name="m_basedet_port" rgba="0.232 0.232 0.244 1" specular="0.35" shininess="0.6"/>  </asset>
+  <worldbody>
+    <light name="ceiling_tube_1" pos="-0.2 -1.0 3.4" dir="0 0 -1" diffuse="0.35 0.35 0.33" specular="0.1 0.1 0.1" castshadow="true" cutoff="70" exponent="2"/>
+    <light name="ceiling_tube_2" pos="-0.2 1.5 3.4" dir="0 -0.3 -1" diffuse="0.18 0.18 0.17" castshadow="false"/>
+    <camera name="table_overview" pos="1.150 -0.250 1.850" xyaxes="-0.6459 0.7634 0.0000 -0.3567 -0.3018 0.8841" fovy="60"/>
+    <camera name="robot_front34" pos="1.000 -1.200 1.500" xyaxes="0.0905 0.9959 -0.0000 -0.4107 0.0373 0.9110" fovy="60"/>
+    <camera name="robot_back" pos="-0.100 0.550 1.950" xyaxes="-1.0000 -0.0000 0.0000 0.0000 -0.4728 0.8812" fovy="60"/>
+    <camera name="table_side" pos="-1.350 -0.750 1.550" xyaxes="-0.4603 -0.8878 0.0000 0.3258 -0.1689 0.9302" fovy="60"/>
+    <camera name="wide" pos="1.600 2.200 2.400" xyaxes="-0.8729 0.4878 0.0000 -0.1854 -0.3317 0.9250" fovy="70"/>
+
+    <camera name="factory_main" pos="-0.5 0 1.6" xyaxes="1 0 0 0 0 1"/>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <geom name="col_floor_0" type="box" pos="0.0 2.2 -0.05" size="2.4 4.4 0.05" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_floor_1" type="box" pos="-3.5 3.8 -0.05" size="1.1 1.0 0.05" group="3" rgba="0.2 0.8 1 0.3"/>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <geom name="col_packing_table_0" type="box" pos="-0.1 -1.6 0.8375" size="0.6 0.25 0.0125" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_1" type="box" pos="-0.6452 -1.7956 0.4275" size="0.0248 0.0244 0.3975" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_2" type="box" pos="-0.6452 -1.5756 0.2039" size="0.0248 0.1956 0.0745" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_3" type="box" pos="-0.1 -1.5756 0.8002" size="0.57 0.1956 0.0248" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_4" type="box" pos="-0.6452 -1.4044 0.0797" size="0.0248 0.0244 0.0497" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_5" type="box" pos="-0.6452 -1.4044 0.5269" size="0.0248 0.0244 0.2484" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_6" type="box" pos="-0.0752 -1.7956 0.2039" size="0.5452 0.0244 0.0745" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_7" type="box" pos="-0.0752 -1.7956 0.502" size="0.5452 0.0244 0.0248" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_8" type="box" pos="-0.0752 -1.7956 0.8002" size="0.5452 0.0244 0.0248" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_9" type="box" pos="-0.0752 -1.5756 0.2288" size="0.5452 0.1956 0.0497" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_10" type="box" pos="-0.0752 -1.4044 0.1542" size="0.5452 0.0244 0.0248" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_11" type="box" pos="0.4452 -1.7956 0.0797" size="0.0248 0.0244 0.0497" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_12" type="box" pos="0.4452 -1.7956 0.3778" size="0.0248 0.0244 0.0994" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_13" type="box" pos="0.4452 -1.7956 0.6511" size="0.0248 0.0244 0.1242" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_14" type="box" pos="0.4452 -1.6 0.1542" size="0.0248 0.1711 0.0248" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_15" type="box" pos="0.4452 -1.4044 0.0797" size="0.0248 0.0244 0.0497" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_16" type="box" pos="0.4452 -1.4044 0.5269" size="0.0248 0.0244 0.2484" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_17" type="box" pos="-0.1 -1.6 0.805" size="0.02 0.22 0.02" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_18" type="box" pos="-0.65 -1.8 0.015" size="0.022 0.022 0.015" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_19" type="box" pos="-0.65 -1.4 0.015" size="0.022 0.022 0.015" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_20" type="box" pos="0.45 -1.8 0.015" size="0.022 0.022 0.015" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_21" type="box" pos="-0.1 -1.6 0.209" size="0.57 0.22 0.029" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_22" type="box" pos="0.45 -1.4 0.015" size="0.022 0.022 0.015" group="3" rgba="0.2 0.8 1 0.3"/>
+    <geom name="col_packing_table_23" type="box" pos="-0.1 -1.8 0.5" size="0.55 0.01 0.01" group="3" rgba="0.2 0.8 1 0.3"/>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <geom name="col_floor_bay_0" type="box" pos="-4.0 0.2 -0.05" size="1.6 2.2 0.05" group="3" rgba="0.2 0.8 1 0.3"/>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+
+    <body name="robot" childclass="robot">
+      <joint name="base_x" type="slide" axis="1 0 0" damping="50"/>
+      <joint name="base_y" type="slide" axis="0 1 0" damping="50"/>
+      <joint name="base_yaw" type="hinge" axis="0 0 1" damping="30"/>
+      <inertial pos="0 0 0.25" mass="60" diaginertia="4 4 3"/>
+      <geom class="vis" mesh="lb_base" pos="0.3975 -0.2035 0.111" quat="0.707107 -1.27165e-18 -1.43088e-17 -0.707107" rgba="0.231373 0.380392 0.705882 1"/><geom class="vis" mesh="lb_motor5" pos="0.3945 -0.1965 0.136" quat="0.707107 6.84886e-17 -1.36174e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor6" pos="0.3945 -0.1965 0.136" quat="0.707107 5.91247e-17 3.90765e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor7" pos="0.3975 -0.1965 0.136" quat="0.707107 3.70378e-17 5.59902e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor8" pos="0.396793 -0.1965 0.136518" quat="0.707107 -8.57475e-17 1.45685e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor1" pos="0.3975 -0.2035 0.136" quat="0.707107 8.27758e-17 -5.84959e-19 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor2" pos="0.3975 -0.2035 0.136" quat="0.707107 2.51271e-17 -4.99101e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor3" pos="0.3945 -0.2035 0.136" quat="0.707107 4.69261e-17 -4.36706e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_motor4" pos="0.395207 -0.2035 0.136519" quat="0.707107 -2.3184e-17 1.22102e-17 -0.707107" rgba="0.298039 0.298039 0.298039 1"/><geom class="vis" mesh="lb_linear_lift" pos="-0.315079 0.200501 0.091" quat="0.707108 2.50939e-18 9.10463e-19 0.707106" rgba="0.611765 0.658824 0.670588 1"/>
+      <geom class="vis" mesh="basedet_estop_yellow" material="m_basedet_estop_yellow"/><geom class="vis" mesh="basedet_estop_red" material="m_basedet_estop_red"/><geom class="vis" mesh="basedet_led_green" material="m_basedet_led_green"/><geom class="vis" mesh="basedet_label" material="m_basedet_label"/><geom class="vis" mesh="basedet_bumper" material="m_basedet_bumper"/><geom class="vis" mesh="basedet_seam" material="m_basedet_seam"/><geom class="vis" mesh="basedet_alu" material="m_basedet_alu"/><geom class="vis" mesh="basedet_port" material="m_basedet_port"/>
+      <geom name="base_col" type="box" size="0.272 0.258 0.146" pos="0 0 0.168" group="3" rgba="0.9 0.4 0.1 0.3"/>
+      <geom name="column_col" type="box" size="0.127 0.1 0.68" pos="0.0285 0 0.978" group="3" rgba="0.9 0.4 0.1 0.3"/>
+      <body name="lift" pos="0.249921 0.000499934 0.526">
+        <joint name="lift" type="slide" axis="0 0 1" range="0 1" damping="200" armature="5"/>
+        <inertial pos="0 0 0" mass="4.0" diaginertia="0.05 0.05 0.03"/>
+        <body name="torso" quat="0.70710678 0 0 -0.70710678">
+          <geom class="vis" mesh="chest_anodized_black" material="m_chest_anodized_black"/><geom class="vis" mesh="chest_accent_grey" material="m_chest_accent_grey"/><geom class="vis" mesh="chest_badge" material="m_chest_badge"/><geom class="vis" mesh="chest_aluminium" material="m_chest_aluminium"/><geom class="vis" mesh="chest_bolt" material="m_chest_bolt"/><geom class="vis" mesh="chest_rubber" material="m_chest_rubber"/>
+          <geom name="chest_col" type="box" size="0.07 0.075 0.125" pos="0 -0.01 0.025" group="3" rgba="0.9 0.4 0.1 0.3"/>
+          <site name="chest_cam" pos="0 0.07 0.12" size="0.01" group="4"/>
+          <body name="left_mount" pos="-0.07 0 0.05" quat="0.707107 0 -0.707107 0">
+        <body name="left_base_link">
+          <inertial pos="-0.00319466 -5.46761e-05 0.0432176" mass="1.06458" fullinertia="0.0010266 0.00114399 0.000908729 1.8622e-06 -2.95298e-06 -7.87635e-07" />
+          <geom class="col" mesh="nero_base_link" />
+          <geom class="vis" mesh="nero_base_link_0" material="m_nero_base_link_0" />
+          <body name="left_link1" pos="0 0 0.138" quat="1 0 0 0" gravcomp="1">
+            <joint name="left_joint1" class="arm" axis="0 0 1" range="-2.70526 2.70526" />
+            <inertial pos="-0.000768106 -5.71803e-05 -0.00686373" mass="0.767105" fullinertia="0.000666895 0.000545012 0.000515095 2.73938e-06 1.46328e-05 1.83168e-06" />
+            <geom class="col" mesh="nero_link1" />
+            <geom class="vis" mesh="nero_link1_0" material="m_nero_link1_0" />
+            <body name="left_link2" pos="0 0 0" quat="1.89469e-08 1.89469e-08 0.707107 -0.707107" gravcomp="1">
+              <joint name="left_joint2" class="arm" axis="0 0 1" range="-1.74 1.74" />
+              <inertial pos="0.000796867 -0.0789033 0.00111849" mass="0.693819" fullinertia="0.00201094 0.000635442 0.00181944 -2.39943e-05 -7.28247e-07 5.83128e-05" />
+              <geom class="col" mesh="nero_link2" />
+              <geom class="vis" mesh="nero_link2_0" material="m_nero_link2_0" />
+              <geom class="vis" mesh="nero_link2_1" material="m_nero_link2_1" />
+              <geom class="vis" mesh="nero_link2_2" material="m_nero_link2_2" />
+              <geom class="vis" mesh="nero_link2_3" material="m_nero_link2_3" />
+              <body name="left_link3" pos="0 -0.31 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107" gravcomp="1">
+                <joint name="left_joint3" class="arm" axis="0 0 1" range="-2.75 2.75" />
+                <inertial pos="0.000145134 -0.00121379 -0.0486114" mass="0.672465" fullinertia="0.0034323 0.00338663 0.000288536 -2.69767e-07 3.05078e-06 -3.55022e-05" />
+                <geom class="col" mesh="nero_link3" />
+                <geom class="vis" mesh="nero_link3_0" material="m_nero_link3_0" />
+                <body name="left_link4" pos="0 0 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107" gravcomp="1">
+                  <joint name="left_joint4" class="arm" axis="0 0 1" range="-1.01 2.14" />
+                  <inertial pos="-0.000313346 -0.0567519 0.000760561" mass="0.484514" fullinertia="0.000503867 0.000235021 0.000401495 -5.29675e-06 6.13474e-08 1.81593e-05" />
+                  <geom class="col" mesh="nero_link4" />
+                  <geom class="vis" mesh="nero_link4_0" material="m_nero_link4_0" />
+                  <geom class="vis" mesh="nero_link4_1" material="m_nero_link4_1" />
+                  <geom class="vis" mesh="nero_link4_2" material="m_nero_link4_2" />
+                  <geom class="vis" mesh="nero_link4_3" material="m_nero_link4_3" />
+                  <geom class="vis" mesh="nero_link4_4" material="m_nero_link4_4" />
+                  <body name="left_link5" pos="0 -0.27001 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                    <joint name="left_joint5" class="arm" axis="0 0 1" range="-2.75 2.75" />
+                    <inertial pos="0.00265591 0.00201196 -0.116209" mass="0.583684" fullinertia="0.000895377 0.000858661 0.000217749 6.48218e-06 -1.46335e-05 -4.03519e-05" />
+                    <geom class="col" mesh="nero_link5" />
+                    <geom class="vis" mesh="nero_link5_0" material="m_nero_link5_0" />
+                    <geom class="vis" mesh="nero_link5_1" material="m_nero_link5_1" />
+                    <body name="left_link6" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                      <joint name="left_joint6" class="arm" axis="0 0 1" range="-0.733038 0.872665" />
+                      <inertial pos="9.50151e-05 0.00107831 -0.00019111" mass="0.314041" fullinertia="6.02721e-05 4.69951e-05 5.75677e-05 -2.46509e-07 1.57013e-07 4.17087e-08" />
+                      <geom class="col" mesh="nero_link6" />
+                      <geom class="vis" mesh="nero_link6_0" material="m_nero_link6_0" />
+                      <body name="left_link7" pos="0 -0.0235 0" quat="0.707107 0.707107 0 0" gravcomp="1">
+                        <joint name="left_joint7" class="arm" axis="0 0 1" range="-1.5708 1.5708" />
+                        <inertial pos="-0.00014 -0.0001 -0.00275" mass="0.001" fullinertia="1.1e-07 1.1e-07 2e-07 0 0 0" />
+                        <geom class="col" mesh="nero_link7" />
+                        <geom class="vis" mesh="nero_link7_0" material="m_nero_link7_0" />
+                        <body name="left_flange" pos="0.031 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" gravcomp="1">
+                          <inertial pos="0 0 0.04" mass="0.45" diaginertia="4e-4 4e-4 3e-4" />
+                          <geom class="vis" mesh="nero_flange_link_0" material="m_nero_flange_link_0" />
+                          <geom class="vis" mesh="yubi_adapter_0" material="m_yubi_adapter_0" />
+                          <geom class="vis" mesh="yubi_base_0" material="m_yubi_base_0" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_1" material="m_yubi_base_1" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_2" material="m_yubi_base_2" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_3" material="m_yubi_base_3" pos="0 0 0.012" />
+                          <geom class="col" type="cylinder" size="0.026 0.006" pos="0 0 0.006" />
+                          <geom class="col" type="box" size="0.042 0.058 0.024" pos="0 0.012 0.036" />
+                          <site name="left_tcp" pos="0 0.00975 0.14514" size="0.008" rgba="1 0.3 0.1 1" group="4" />
+                          <body name="left_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
+                            <joint name="left_jaw_left" class="jaw" axis="0 1 0" range="-0.436332 0" />
+                            <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
+                            <geom class="vis" mesh="yubi_left_0" material="m_yubi_left_0" />
+                            <geom class="vis" mesh="yubi_left_1" material="m_yubi_left_1" />
+                            <geom class="vis" mesh="yubi_left_2" material="m_yubi_left_2" />
+                            <geom class="col" type="box" size="0.0234 0.012 0.045" pos="-0.0075 0 0.06" friction="1.2 0.02 0.001" />
+                          </body>
+                          <body name="left_jaw_right" pos="0.015 0.00775 0.04" gravcomp="1">
+                            <joint name="left_jaw_right" class="jaw" axis="0 1 0" range="0 0.436332" />
+                            <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
+                            <geom class="vis" mesh="yubi_right_0" material="m_yubi_right_0" />
+                            <geom class="vis" mesh="yubi_right_1" material="m_yubi_right_1" />
+                            <geom class="vis" mesh="yubi_right_2" material="m_yubi_right_2" />
+                            <geom class="col" type="box" size="0.0235 0.012 0.045" pos="0.0075 0 0.06" friction="1.2 0.02 0.001" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_mount" pos="0.07 0 0.05" quat="0.707107 0 0.707107 0">
+        <body name="right_base_link">
+          <inertial pos="-0.00319466 -5.46761e-05 0.0432176" mass="1.06458" fullinertia="0.0010266 0.00114399 0.000908729 1.8622e-06 -2.95298e-06 -7.87635e-07" />
+          <geom class="col" mesh="nero_base_link" />
+          <geom class="vis" mesh="nero_base_link_0" material="m_nero_base_link_0" />
+          <body name="right_link1" pos="0 0 0.138" quat="1 0 0 0" gravcomp="1">
+            <joint name="right_joint1" class="arm" axis="0 0 1" range="-2.70526 2.70526" />
+            <inertial pos="-0.000768106 -5.71803e-05 -0.00686373" mass="0.767105" fullinertia="0.000666895 0.000545012 0.000515095 2.73938e-06 1.46328e-05 1.83168e-06" />
+            <geom class="col" mesh="nero_link1" />
+            <geom class="vis" mesh="nero_link1_0" material="m_nero_link1_0" />
+            <body name="right_link2" pos="0 0 0" quat="1.89469e-08 1.89469e-08 0.707107 -0.707107" gravcomp="1">
+              <joint name="right_joint2" class="arm" axis="0 0 1" range="-1.74 1.74" />
+              <inertial pos="0.000796867 -0.0789033 0.00111849" mass="0.693819" fullinertia="0.00201094 0.000635442 0.00181944 -2.39943e-05 -7.28247e-07 5.83128e-05" />
+              <geom class="col" mesh="nero_link2" />
+              <geom class="vis" mesh="nero_link2_0" material="m_nero_link2_0" />
+              <geom class="vis" mesh="nero_link2_1" material="m_nero_link2_1" />
+              <geom class="vis" mesh="nero_link2_2" material="m_nero_link2_2" />
+              <geom class="vis" mesh="nero_link2_3" material="m_nero_link2_3" />
+              <body name="right_link3" pos="0 -0.31 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107" gravcomp="1">
+                <joint name="right_joint3" class="arm" axis="0 0 1" range="-2.75 2.75" />
+                <inertial pos="0.000145134 -0.00121379 -0.0486114" mass="0.672465" fullinertia="0.0034323 0.00338663 0.000288536 -2.69767e-07 3.05078e-06 -3.55022e-05" />
+                <geom class="col" mesh="nero_link3" />
+                <geom class="vis" mesh="nero_link3_0" material="m_nero_link3_0" />
+                <body name="right_link4" pos="0 0 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107" gravcomp="1">
+                  <joint name="right_joint4" class="arm" axis="0 0 1" range="-1.01 2.14" />
+                  <inertial pos="-0.000313346 -0.0567519 0.000760561" mass="0.484514" fullinertia="0.000503867 0.000235021 0.000401495 -5.29675e-06 6.13474e-08 1.81593e-05" />
+                  <geom class="col" mesh="nero_link4" />
+                  <geom class="vis" mesh="nero_link4_0" material="m_nero_link4_0" />
+                  <geom class="vis" mesh="nero_link4_1" material="m_nero_link4_1" />
+                  <geom class="vis" mesh="nero_link4_2" material="m_nero_link4_2" />
+                  <geom class="vis" mesh="nero_link4_3" material="m_nero_link4_3" />
+                  <geom class="vis" mesh="nero_link4_4" material="m_nero_link4_4" />
+                  <body name="right_link5" pos="0 -0.27001 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                    <joint name="right_joint5" class="arm" axis="0 0 1" range="-2.75 2.75" />
+                    <inertial pos="0.00265591 0.00201196 -0.116209" mass="0.583684" fullinertia="0.000895377 0.000858661 0.000217749 6.48218e-06 -1.46335e-05 -4.03519e-05" />
+                    <geom class="col" mesh="nero_link5" />
+                    <geom class="vis" mesh="nero_link5_0" material="m_nero_link5_0" />
+                    <geom class="vis" mesh="nero_link5_1" material="m_nero_link5_1" />
+                    <body name="right_link6" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" gravcomp="1">
+                      <joint name="right_joint6" class="arm" axis="0 0 1" range="-0.733038 0.872665" />
+                      <inertial pos="9.50151e-05 0.00107831 -0.00019111" mass="0.314041" fullinertia="6.02721e-05 4.69951e-05 5.75677e-05 -2.46509e-07 1.57013e-07 4.17087e-08" />
+                      <geom class="col" mesh="nero_link6" />
+                      <geom class="vis" mesh="nero_link6_0" material="m_nero_link6_0" />
+                      <body name="right_link7" pos="0 -0.0235 0" quat="0.707107 0.707107 0 0" gravcomp="1">
+                        <joint name="right_joint7" class="arm" axis="0 0 1" range="-1.5708 1.5708" />
+                        <inertial pos="-0.00014 -0.0001 -0.00275" mass="0.001" fullinertia="1.1e-07 1.1e-07 2e-07 0 0 0" />
+                        <geom class="col" mesh="nero_link7" />
+                        <geom class="vis" mesh="nero_link7_0" material="m_nero_link7_0" />
+                        <body name="right_flange" pos="0.031 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" gravcomp="1">
+                          <inertial pos="0 0 0.04" mass="0.45" diaginertia="4e-4 4e-4 3e-4" />
+                          <geom class="vis" mesh="nero_flange_link_0" material="m_nero_flange_link_0" />
+                          <geom class="vis" mesh="yubi_adapter_0" material="m_yubi_adapter_0" />
+                          <geom class="vis" mesh="yubi_base_0" material="m_yubi_base_0" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_1" material="m_yubi_base_1" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_2" material="m_yubi_base_2" pos="0 0 0.012" />
+                          <geom class="vis" mesh="yubi_base_3" material="m_yubi_base_3" pos="0 0 0.012" />
+                          <geom class="col" type="cylinder" size="0.026 0.006" pos="0 0 0.006" />
+                          <geom class="col" type="box" size="0.042 0.058 0.024" pos="0 0.012 0.036" />
+                          <site name="right_tcp" pos="0 0.00975 0.14514" size="0.008" rgba="1 0.3 0.1 1" group="4" />
+                          <body name="right_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
+                            <joint name="right_jaw_left" class="jaw" axis="0 1 0" range="-0.436332 0" />
+                            <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
+                            <geom class="vis" mesh="yubi_left_0" material="m_yubi_left_0" />
+                            <geom class="vis" mesh="yubi_left_1" material="m_yubi_left_1" />
+                            <geom class="vis" mesh="yubi_left_2" material="m_yubi_left_2" />
+                            <geom class="col" type="box" size="0.0234 0.012 0.045" pos="-0.0075 0 0.06" friction="1.2 0.02 0.001" />
+                          </body>
+                          <body name="right_jaw_right" pos="0.015 0.00775 0.04" gravcomp="1">
+                            <joint name="right_jaw_right" class="jaw" axis="0 1 0" range="0 0.436332" />
+                            <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
+                            <geom class="vis" mesh="yubi_right_0" material="m_yubi_right_0" />
+                            <geom class="vis" mesh="yubi_right_1" material="m_yubi_right_1" />
+                            <geom class="vis" mesh="yubi_right_2" material="m_yubi_right_2" />
+                            <geom class="col" type="box" size="0.0235 0.012 0.045" pos="0.0075 0 0.06" friction="1.2 0.02 0.001" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    
+        </body>
+      </body>
+    </body>
+  
+  </worldbody>
+  <contact>
+    <exclude body1="left_link7" body2="right_link7"/>
+    <exclude body1="robot" body2="lift"/><exclude body1="robot" body2="torso"/>
+    <exclude body1="torso" body2="left_base_link"/><exclude body1="torso" body2="right_base_link"/>
+    <exclude body1="torso" body2="left_link1"/><exclude body1="torso" body2="right_link1"/>
+    <exclude body1="left_jaw_left" body2="left_jaw_right" />
+    <exclude body1="left_link7" body2="left_flange" />
+    <exclude body1="left_link5" body2="left_link7" />
+    <exclude body1="right_jaw_left" body2="right_jaw_right" />
+    <exclude body1="right_link7" body2="right_flange" />
+    <exclude body1="right_link5" body2="right_link7" />
+  
+  </contact>
+  <equality><joint joint1="left_jaw_right" joint2="left_jaw_left" polycoef="0 -1 0 0 0" />
+    <joint joint1="right_jaw_right" joint2="right_jaw_left" polycoef="0 -1 0 0 0" />
+  </equality>
+  <actuator>
+    <velocity name="base_vx" joint="base_x" kv="2000" ctrlrange="-0.8 0.8" forcerange="-3000 3000" />
+    <velocity name="base_vy" joint="base_y" kv="2000" ctrlrange="-0.8 0.8" forcerange="-3000 3000" />
+    <velocity name="base_wz" joint="base_yaw" kv="800" ctrlrange="-1.2 1.2" forcerange="-1500 1500" />
+    <position name="left_joint1" class="arm" joint="left_joint1" ctrlrange="-2.70526 2.70526" />
+    <position name="left_joint2" class="arm" joint="left_joint2" ctrlrange="-1.74 1.74" />
+    <position name="left_joint3" class="arm" joint="left_joint3" ctrlrange="-2.75 2.75" />
+    <position name="left_joint4" class="arm" joint="left_joint4" ctrlrange="-1.01 2.14" />
+    <position name="left_joint5" class="arm" joint="left_joint5" ctrlrange="-2.75 2.75" />
+    <position name="left_joint6" class="arm" joint="left_joint6" ctrlrange="-0.733038 0.872665" />
+    <position name="left_joint7" class="arm" joint="left_joint7" ctrlrange="-1.5708 1.5708" />
+    <position name="left_gripper" class="jaw" joint="left_jaw_left" ctrlrange="-0.436332 0" />
+    <position name="right_joint1" class="arm" joint="right_joint1" ctrlrange="-2.70526 2.70526" />
+    <position name="right_joint2" class="arm" joint="right_joint2" ctrlrange="-1.74 1.74" />
+    <position name="right_joint3" class="arm" joint="right_joint3" ctrlrange="-2.75 2.75" />
+    <position name="right_joint4" class="arm" joint="right_joint4" ctrlrange="-1.01 2.14" />
+    <position name="right_joint5" class="arm" joint="right_joint5" ctrlrange="-2.75 2.75" />
+    <position name="right_joint6" class="arm" joint="right_joint6" ctrlrange="-0.733038 0.872665" />
+    <position name="right_joint7" class="arm" joint="right_joint7" ctrlrange="-1.5708 1.5708" />
+    <position name="right_gripper" class="jaw" joint="right_jaw_left" ctrlrange="-0.436332 0" />
+  
+    <position name="lift" joint="lift" kp="20000" kv="2000" ctrlrange="0 1" forcerange="-2000 2000"/>
+  </actuator>
+  
+</mujoco>

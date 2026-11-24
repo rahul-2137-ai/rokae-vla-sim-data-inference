@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Shoe factory · MuJoCo sim</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font:13px/1.35 system-ui,sans-serif;color:#eee;touch-action:none;user-select:none}
+  canvas{display:block}
+  #hud{position:fixed;top:10px;left:10px;background:#000a;padding:8px 10px;border-radius:8px;max-width:340px;pointer-events:auto}
+  #hud b{color:#ffd27a}
+  #hud button,#hud select{background:#333;color:#eee;border:1px solid #555;border-radius:5px;padding:3px 7px;margin:2px 2px 0 0;font:inherit}
+  #hud button.on{background:#8a6d1f;border-color:#d8b04a}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:#111}
+  #joy{position:fixed;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff40;display:none}
+  #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#ffffff70}
+  #updown{position:fixed;right:24px;bottom:24px;display:none;flex-direction:column;gap:10px}
+  #updown button{width:56px;height:56px;border-radius:50%;background:#ffffff25;border:2px solid #ffffff50;color:#fff;font-size:20px}
+  .touch #joy{display:block} .touch.fly #updown{display:flex}
+  #help{color:#bbb;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="load">Loading factory…</div>
+<div id="hud">
+  <div><b>Shoe factory</b> · MuJoCo <span id="mjv"></span></div>
+  <div id="stats"></div>
+  <div>
+    <button id="bWalk" class="on">Walk</button><button id="bFly">Fly</button>
+    <label id="lInv" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0 6px"><input type="checkbox" id="bInv">Reverse drag</label><button id="bCol">Colliders</button>
+    <select id="views"></select>
+    <button id="bTask">▶ Packing task</button>
+  </div>
+  <div id="help">WASD/arrows move · drag to look · Shift run · Fly: Q/E up/down · touch: left stick + drag</div>
+</div>
+<div id="joy"><div id="knob"></div></div>
+<div id="updown"><button id="bUp">▲</button><button id="bDn">▼</button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

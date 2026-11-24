@@ -1,0 +1,493 @@
+{
+ "params": {
+  "flap": {
+   "areal_density": 0.6,
+   "stiffness": 0.08,
+   "damping": 0.004,
+   "frictionloss": 0.008,
+   "armature": 2e-05
+  },
+  "friction": {
+   "cardboard": "0.45 0.01 0.001",
+   "shoe_sole": "0.7 0.01 0.001",
+   "shoe_upper": "0.5 0.01 0.001",
+   "pad": "0.9 0.05 0.001",
+   "metal": "0.4 0.01 0.001"
+  },
+  "dt": 0.002,
+  "solref": 0.004,
+  "solimp": "0.95 0.99 0.001 0.5 2",
+  "jaw_shut": 0.08,
+  "grip_torque": 2.5,
+  "collar": {
+   "stiffness": 3000.0,
+   "damping": 12.0,
+   "armature": 0.02,
+   "travel": 0.006,
+   "mode": "spring"
+  }
+ },
+ "flaps": [
+  {
+   "name": "umi_box_v1_flap0",
+   "sign": 1.0,
+   "hinge": [
+    0.165,
+    0.0,
+    0.115
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "rest_angle_deg": 25.0,
+   "range_deg": [
+    -115.0,
+    147.0
+   ],
+   "size_mm": [
+    230.0,
+    115.0,
+    3.0
+   ],
+   "mass_g": 15.9
+  },
+  {
+   "name": "umi_box_v1_flap1",
+   "sign": -1.0,
+   "hinge": [
+    -0.165,
+    0.0,
+    0.115
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "rest_angle_deg": 125.0,
+   "range_deg": [
+    -47.0,
+    215.0
+   ],
+   "size_mm": [
+    230.0,
+    115.0,
+    3.0
+   ],
+   "mass_g": 15.9
+  },
+  {
+   "name": "umi_box_v1_flap2",
+   "sign": -1.0,
+   "hinge": [
+    0.0,
+    0.12,
+    0.115
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rest_angle_deg": 140.0,
+   "range_deg": [
+    -32.0,
+    230.0
+   ],
+   "size_mm": [
+    320.0,
+    116.0,
+    3.0
+   ],
+   "mass_g": 22.3
+  },
+  {
+   "name": "umi_box_v1_flap3",
+   "sign": 1.0,
+   "hinge": [
+    0.0,
+    -0.12,
+    0.115
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rest_angle_deg": 172.0,
+   "range_deg": [
+    -262.0,
+    0.0
+   ],
+   "size_mm": [
+    320.0,
+    111.4,
+    3.0
+   ],
+   "mass_g": 21.4
+  },
+  {
+   "name": "umi_brown_box_flap0",
+   "sign": 1.0,
+   "hinge": [
+    0.15,
+    0.0,
+    0.105
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "rest_angle_deg": 10.0,
+   "range_deg": [
+    -100.0,
+    162.0
+   ],
+   "size_mm": [
+    215.0,
+    107.5,
+    3.0
+   ],
+   "mass_g": 13.9
+  },
+  {
+   "name": "umi_brown_box_flap1",
+   "sign": -1.0,
+   "hinge": [
+    -0.15,
+    0.0,
+    0.105
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "rest_angle_deg": 100.0,
+   "range_deg": [
+    -72.0,
+    190.0
+   ],
+   "size_mm": [
+    215.0,
+    107.5,
+    3.0
+   ],
+   "mass_g": 13.9
+  },
+  {
+   "name": "umi_brown_box_flap2",
+   "sign": -1.0,
+   "hinge": [
+    0.0,
+    0.1125,
+    0.105
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rest_angle_deg": 95.0,
+   "range_deg": [
+    -77.0,
+    185.0
+   ],
+   "size_mm": [
+    290.0,
+    108.5,
+    3.0
+   ],
+   "mass_g": 18.9
+  },
+  {
+   "name": "umi_brown_box_flap3",
+   "sign": 1.0,
+   "hinge": [
+    0.0,
+    -0.1125,
+    0.105
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rest_angle_deg": 160.0,
+   "range_deg": [
+    -250.0,
+    12.0
+   ],
+   "size_mm": [
+    290.0,
+    106.5,
+    3.0
+   ],
+   "mass_g": 18.5
+  }
+ ],
+ "shoes": {
+  "umi_sneaker_L_v1": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2672,
+   "boxes_only_out3": 76.0,
+   "out10": 72.0,
+   "max_mm": 186.1
+  },
+  "umi_sneaker_R_v1": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2672,
+   "boxes_only_out3": 76.0,
+   "out10": 72.0,
+   "max_mm": 185.6
+  },
+  "umi_sneaker_L_v3": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2441,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 180.7
+  },
+  "umi_sneaker_R_v3": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2441,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 180.3
+  },
+  "umi_sneaker_L": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2251,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 175.9
+  },
+  "umi_sneaker_R": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2251,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 175.5
+  },
+  "umi_sneaker_L_v2": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1996,
+   "boxes_only_out3": 76.1,
+   "out10": 71.8,
+   "max_mm": 169.2
+  },
+  "umi_sneaker_R_v2": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1996,
+   "boxes_only_out3": 76.1,
+   "out10": 71.8,
+   "max_mm": 168.8
+  },
+  "umi_sneaker_L_v4": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1869,
+   "boxes_only_out3": 75.9,
+   "out10": 71.7,
+   "max_mm": 165.4
+  },
+  "umi_sneaker_R_v4": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1869,
+   "boxes_only_out3": 75.9,
+   "out10": 71.7,
+   "max_mm": 165.0
+  },
+  "umi_sneaker_L_v5": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2907,
+   "boxes_only_out3": 76.1,
+   "out10": 72.3,
+   "max_mm": 191.5
+  },
+  "umi_sneaker_R_v5": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2907,
+   "boxes_only_out3": 76.1,
+   "out10": 72.3,
+   "max_mm": 191.1
+  },
+  "umi_sneaker_L_v6": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1996,
+   "boxes_only_out3": 76.1,
+   "out10": 71.8,
+   "max_mm": 169.2
+  },
+  "umi_sneaker_R_v6": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.1996,
+   "boxes_only_out3": 76.1,
+   "out10": 71.8,
+   "max_mm": 168.8
+  },
+  "umi_sneaker_L_v7": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2149,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 173.6
+  },
+  "umi_sneaker_R_v7": {
+   "pieces": 29,
+   "hulls": 20,
+   "mass": 0.2149,
+   "boxes_only_out3": 75.9,
+   "out10": 71.9,
+   "max_mm": 173.2
+  }
+ },
+ "robot": {
+  "left_jaw_left": {
+   "removed": 2,
+   "pad_box_mm": [
+    7.0,
+    30.0,
+    83.1
+   ],
+   "hulls": 7
+  },
+  "left_jaw_right": {
+   "removed": 2,
+   "pad_box_mm": [
+    7.0,
+    20.0,
+    83.1
+   ],
+   "hulls": 7
+  },
+  "left_flange": {
+   "removed": 2,
+   "hulls": 9,
+   "camera_colliders": 1
+  },
+  "right_jaw_left": {
+   "removed": 2,
+   "pad_box_mm": [
+    7.0,
+    30.0,
+    83.1
+   ],
+   "hulls": 7
+  },
+  "right_jaw_right": {
+   "removed": 2,
+   "pad_box_mm": [
+    7.0,
+    20.0,
+    83.1
+   ],
+   "hulls": 7
+  },
+  "right_flange": {
+   "removed": 2,
+   "hulls": 9,
+   "camera_colliders": 1
+  },
+  "torso": {
+   "primitive_colliders_added": 6,
+   "removed": 1,
+   "hulls": 13
+  }
+ },
+ "boxes_converted_to_meshes": 189,
+ "extra_variants": {
+  "shoes": [
+   {
+    "id": "v4",
+    "base": "v0",
+    "scale": [
+     0.94,
+     0.93,
+     0.95
+    ]
+   },
+   {
+    "id": "v5",
+    "base": "v3",
+    "scale": [
+     1.06,
+     1.04,
+     1.08
+    ]
+   },
+   {
+    "id": "v6",
+    "base": "v2",
+    "scale": [
+     1.0,
+     1.08,
+     0.92
+    ]
+   },
+   {
+    "id": "v7",
+    "base": "v1",
+    "scale": [
+     0.93,
+     0.95,
+     1.1
+    ]
+   }
+  ],
+  "boxes": [
+   {
+    "name": "umi_box_v4",
+    "base": "umi_box_v2",
+    "scale": [
+     1.07,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "name": "umi_box_v5",
+    "base": "umi_box_v3",
+    "scale": [
+     0.97,
+     1.05,
+     1.15
+    ]
+   },
+   {
+    "name": "umi_box_v6",
+    "base": "umi_box_v2",
+    "scale": [
+     0.95,
+     0.97,
+     0.9
+    ]
+   }
+  ]
+ },
+ "model": {
+  "nq": 402,
+  "nv": 378,
+  "nu": 20,
+  "nbody": 264,
+  "ngeom": 1557,
+  "src_nq": 190
+ }
+}

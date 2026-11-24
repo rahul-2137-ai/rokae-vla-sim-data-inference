@@ -1,0 +1,458 @@
+{
+ "shoes": [
+  {
+   "id": "v0",
+   "length_m": 0.255,
+   "colour": "white upper, black stripes, black collar, white sole",
+   "left": "umi_sneaker_L",
+   "max_width_m": 0.0982,
+   "height_m": 0.1004,
+   "park_left": {
+    "pos": [
+     0.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "task_left": {
+    "pos": [
+     0.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "right": "umi_sneaker_R",
+   "park_right": {
+    "pos": [
+     0.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task_right": {
+    "pos": [
+     0.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v1",
+   "length_m": 0.27,
+   "colour": "black upper, white stripes, dark grey collar, white sole, dark outsole",
+   "left": "umi_sneaker_L_v1",
+   "max_width_m": 0.104,
+   "height_m": 0.1063,
+   "park_left": {
+    "pos": [
+     8.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "task_left": {
+    "pos": [
+     0.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "right": "umi_sneaker_R_v1",
+   "park_right": {
+    "pos": [
+     8.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task_right": {
+    "pos": [
+     0.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v2",
+   "length_m": 0.245,
+   "colour": "white upper, red stripes, red collar and lining, white sole with red line",
+   "left": "umi_sneaker_L_v2",
+   "max_width_m": 0.0943,
+   "height_m": 0.0965,
+   "park_left": {
+    "pos": [
+     16.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "task_left": {
+    "pos": [
+     0.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "right": "umi_sneaker_R_v2",
+   "park_right": {
+    "pos": [
+     16.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task_right": {
+    "pos": [
+     0.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v3",
+   "length_m": 0.262,
+   "colour": "grey upper, white stripes, navy collar and lining, gum sole",
+   "left": "umi_sneaker_L_v3",
+   "max_width_m": 0.1009,
+   "height_m": 0.1032,
+   "park_left": {
+    "pos": [
+     24.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "task_left": {
+    "pos": [
+     0.045,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.725374,
+     0.0,
+     0.0,
+     0.688355
+    ]
+   },
+   "right": "umi_sneaker_R_v3",
+   "park_right": {
+    "pos": [
+     24.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task_right": {
+    "pos": [
+     0.165,
+     -0.145,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  }
+ ],
+ "boxes": [
+  {
+   "id": "v0",
+   "name": "umi_brown_box",
+   "size_m": [
+    0.3,
+    0.225,
+    0.105
+   ],
+   "inner_m": [
+    0.294,
+    0.219,
+    0.102
+   ],
+   "board_m": 0.003,
+   "has_flaps": true,
+   "look": "brown kraft carton, four open flaps",
+   "fits_shoes": [
+    "v0",
+    "v2"
+   ],
+   "park": {
+    "pos": [
+     -0.19,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task": {
+    "pos": [
+     -0.19,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v1",
+   "name": "umi_box_v1",
+   "size_m": [
+    0.33,
+    0.24,
+    0.115
+   ],
+   "inner_m": [
+    0.324,
+    0.234,
+    0.112
+   ],
+   "board_m": 0.003,
+   "has_flaps": true,
+   "look": "larger light-kraft carton, flaps at other angles",
+   "fits_shoes": [
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "park": {
+    "pos": [
+     7.81,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task": {
+    "pos": [
+     -0.19,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v2",
+   "name": "umi_box_v2",
+   "size_m": [
+    0.315,
+    0.232,
+    0.11
+   ],
+   "inner_m": [
+    0.31,
+    0.227,
+    0.1075
+   ],
+   "board_m": 0.0025,
+   "has_flaps": false,
+   "look": "white coated board box, grey inside, no flaps",
+   "fits_shoes": [
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "park": {
+    "pos": [
+     15.81,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task": {
+    "pos": [
+     -0.19,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  },
+  {
+   "id": "v3",
+   "name": "umi_box_v3",
+   "size_m": [
+    0.32,
+    0.235,
+    0.11
+   ],
+   "inner_m": [
+    0.316,
+    0.231,
+    0.108
+   ],
+   "board_m": 0.002,
+   "has_flaps": false,
+   "look": "printed retail box base (blue, generic artwork), greyboard inside, no flaps",
+   "fits_shoes": [
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "park": {
+    "pos": [
+     23.81,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   },
+   "task": {
+    "pos": [
+     -0.19,
+     -0.06,
+     0.745
+    ],
+    "quat": [
+     0.688355,
+     0.0,
+     0.0,
+     0.725374
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "frame": "world, metres, quat = w x y z (MuJoCo free-joint order); table top z = 0.745",
+  "park": "pose of the object in the built scene (blend / scene.xml qpos0). v0 stands at the task pose in the real room; variant k stands at the same pose shifted by x = +8.0 * k m, on umi_store<k>_table_top (a collider outside the room walls, out of sight).",
+  "swap": "to use a variant set its free-joint qpos to the task pose and move the v0 object it replaces into the park pose that the variant just left (the v0 box / pair fits every store slot). All lightmaps are baked at the task pose.",
+  "fits_shoes": "pairs that fit side by side heel-to-toe by the rule inner width >= 2 * 0.376 * length + 15 mm and inner length >= length + 35 mm",
+  "store_rooms": "static copies of the room named exterior_twin<k>_* (visual only, atlas exterior_0) exist only to light the variants during the bake",
+  "build_env": {
+   "UMI_VARIANTS": "1",
+   "UMI_SHOE_COLLIDER": "shoe_hollow",
+   "UMI_BOX_W": "0.225",
+   "UMI_BOX_X": "-0.19",
+   "UMI_SHOE_X": "0.045,0.165"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+# ---- secrets -------------------------------------------------------------------------------------------------------
+.secrets/
+.env
+*.pem
+
+# ---- Python / Node environments and caches -------------------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+node_modules/
+dist/
+
+# ---- raw media and reference material (too large for git) ----------------------------------------------------------
+real_videos/
+factory/
+*.MOV
+*.mov
+*.mp4
+*.blend
+*.blend1
+*.exr
+*.glb
+
+# ---- bundled tools (Blender 3.6 binary, ktx) -----------------------------------------------------------------------
+test/tools/
+
+# ---- recorded data and logs ----------------------------------------------------------------------------------------
+data_collection_ws/output/
+data_collection_ws/debug_logs/
+data_collection_ws/logs/
+*.log
+
+# ---- generated builds and renders ----------------------------------------------------------------------------------
+# The meshes/textures the ROKAE sim loads at runtime are force-added from these folders (see README.md).
+test/sim/build/
+umi_env/sim/build/
+umi_env/build/
+umi_env/out/
+umi_env/sim/robot_rokae/renders/
+test/sim/web/public/
+umi_env/sim/web/public/
+
+# ---- third-party sources and downloaded assets ---------------------------------------------------------------------
+test/sim/robot/ref_src/
+test/assets/
+test/sim/robot/refs/
+test/sim/robot/refs_v2/
+
+# ---- backups ----
+*.bak
+*~

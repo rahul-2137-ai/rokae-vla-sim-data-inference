@@ -1,0 +1,327 @@
+{
+ "fit": {
+  "right_jaw_left": {
+   "old": {
+    "vis_out3": 50.1,
+    "vis_out10": 39.2,
+    "vis_max_mm": 31.0,
+    "col_excess3": 73.3,
+    "col_excess10": 12.2,
+    "col_excess_max_mm": 22.3,
+    "ncol": 2
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 0.6,
+    "col_excess3": 3.7,
+    "col_excess10": 1.2,
+    "col_excess_max_mm": 16.1,
+    "ncol": 8
+   }
+  },
+  "right_jaw_right": {
+   "old": {
+    "vis_out3": 49.3,
+    "vis_out10": 40.1,
+    "vis_max_mm": 30.9,
+    "col_excess3": 76.8,
+    "col_excess10": 13.2,
+    "col_excess_max_mm": 22.3,
+    "ncol": 2
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 0.6,
+    "col_excess3": 2.5,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 6.4,
+    "ncol": 8
+   }
+  },
+  "right_flange": {
+   "old": {
+    "vis_out3": 1.6,
+    "vis_out10": 0.0,
+    "vis_max_mm": 5.0,
+    "col_excess3": 88.5,
+    "col_excess10": 51.6,
+    "col_excess_max_mm": 32.7,
+    "ncol": 2
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 0.9,
+    "col_excess3": 0.0,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 1.4,
+    "ncol": 10
+   }
+  },
+  "torso": {
+   "old": {
+    "vis_out3": 58.4,
+    "vis_out10": 8.8,
+    "vis_max_mm": 31.7,
+    "col_excess3": 100.0,
+    "col_excess10": 89.0,
+    "col_excess_max_mm": 90.3,
+    "ncol": 1
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 1.4,
+    "col_excess3": 0.0,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 2.0,
+    "ncol": 19
+   }
+  },
+  "umi_sneaker_L": {
+   "old": {
+    "vis_out3": 16.8,
+    "vis_out10": 3.0,
+    "vis_max_mm": 33.0,
+    "col_excess3": 70.1,
+    "col_excess10": 22.1,
+    "col_excess_max_mm": 45.9,
+    "ncol": 23
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 2.5,
+    "col_excess3": 5.5,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 9.3,
+    "ncol": 29
+   }
+  },
+  "umi_sneaker_L_v1": {
+   "old": {
+    "vis_out3": 24.3,
+    "vis_out10": 7.2,
+    "vis_max_mm": 37.6,
+    "col_excess3": 71.3,
+    "col_excess10": 23.6,
+    "col_excess_max_mm": 48.6,
+    "ncol": 23
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 3.2,
+    "col_excess3": 8.6,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 9.2,
+    "ncol": 29
+   }
+  },
+  "umi_sneaker_L_v2": {
+   "old": {
+    "vis_out3": 12.7,
+    "vis_out10": 1.8,
+    "vis_max_mm": 30.2,
+    "col_excess3": 69.8,
+    "col_excess10": 20.9,
+    "col_excess_max_mm": 44.1,
+    "ncol": 23
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 1.8,
+    "col_excess3": 7.3,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 8.9,
+    "ncol": 29
+   }
+  },
+  "umi_sneaker_L_v3": {
+   "old": {
+    "vis_out3": 20.1,
+    "vis_out10": 4.7,
+    "vis_max_mm": 35.1,
+    "col_excess3": 70.4,
+    "col_excess10": 22.3,
+    "col_excess_max_mm": 47.1,
+    "ncol": 23
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 2.3,
+    "col_excess3": 8.2,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 8.9,
+    "ncol": 29
+   }
+  },
+  "umi_sneaker_R": {
+   "old": {
+    "vis_out3": 16.8,
+    "vis_out10": 3.0,
+    "vis_max_mm": 33.0,
+    "col_excess3": 70.1,
+    "col_excess10": 22.1,
+    "col_excess_max_mm": 45.9,
+    "ncol": 23
+   },
+   "new": {
+    "vis_out3": 0.0,
+    "vis_out10": 0.0,
+    "vis_max_mm": 2.2,
+    "col_excess3": 5.5,
+    "col_excess10": 0.0,
+    "col_excess_max_mm": 9.3,
+    "ncol": 29
+   }
+  },
+  "umi_brown_box": {
+   "old_out3": 31.6,
+   "old_max_mm": 111.1,
+   "new_out3": 57.1,
+   "new_max_mm": 102.4
+  },
+  "umi_box_v1": {
+   "old_out3": 31.6,
+   "old_max_mm": 118.0,
+   "new_out3": 57.1,
+   "new_max_mm": 112.4
+  }
+ },
+ "settle": {
+  "home_contacts": 308,
+  "home_robot_contacts": {},
+  "drift_mm_max": 1.2,
+  "flap_angle_drift_deg": {
+   "umi_box_v1_flap1": -0.01,
+   "umi_box_v1_flap0": 0.0,
+   "umi_box_v1_flap3": 0.0,
+   "umi_box_v1_flap2": -0.02,
+   "umi_brown_box_flap1": -0.01,
+   "umi_brown_box_flap0": 0.0,
+   "umi_brown_box_flap3": 0.0,
+   "umi_brown_box_flap2": -0.01
+  },
+  "max_penetration_mm": 0.0,
+  "robot_contacts_after": {},
+  "max_speed_after": 0.0014,
+  "realtime_factor": 0.29,
+  "realtime_factor_old": 3.43
+ },
+ "flaps": [
+  {
+   "flap": "umi_brown_box_wall1",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 0.2,
+   "max_penetration_mm": 0.93,
+   "angle_after_release_deg": -0.0,
+   "shoe_first_touched": [
+    "umi_brown_box_flap1",
+    "umi_brown_box_flap2",
+    "umi_brown_box_wall4"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_flap1",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 49.9,
+   "max_penetration_mm": 1.03,
+   "angle_after_release_deg": -4.5,
+   "shoe_first_touched": [
+    "world"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_wall2",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 1.2,
+   "max_penetration_mm": 0.55,
+   "angle_after_release_deg": 0.0,
+   "shoe_first_touched": [
+    "umi_brown_box_flap0"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_flap0",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 69.7,
+   "max_penetration_mm": 1.77,
+   "angle_after_release_deg": 5.8,
+   "shoe_first_touched": []
+  },
+  {
+   "flap": "umi_brown_box_wall3",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 0.5,
+   "max_penetration_mm": 1.11,
+   "angle_after_release_deg": 0.0,
+   "shoe_first_touched": [
+    "umi_brown_box_flap3"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_flap3",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 6.1,
+   "max_penetration_mm": 0.51,
+   "angle_after_release_deg": 5.0,
+   "shoe_first_touched": [
+    "umi_brown_box_wall3",
+    "world"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_wall4",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 0.5,
+   "max_penetration_mm": 0.27,
+   "angle_after_release_deg": -0.0,
+   "shoe_first_touched": [
+    "umi_brown_box_flap2"
+   ]
+  },
+  {
+   "flap": "umi_brown_box_flap2",
+   "shoe_touched_flap": true,
+   "max_deflection_deg": 52.8,
+   "max_penetration_mm": 1.56,
+   "angle_after_release_deg": -3.0,
+   "shoe_first_touched": [
+    "umi_brown_box_wall4"
+   ]
+  }
+ ],
+ "pinch": [
+  {
+   "case": "new scene (jaws stop when the pad tips meet, 3 N.m)",
+   "collar_give_mm": 0.86,
+   "held": true,
+   "slip_mm": 2.5,
+   "max_pad_penetration_mm": 0.64,
+   "max_normal_force_N": 7.0,
+   "jaw_angle_deg": 3.0,
+   "jaw_range_deg": [
+    -25.0,
+    4.6
+   ]
+  },
+  {
+   "case": "source scene with the old run-time jaw widening (0.12 rad, 20 N.m)",
+   "collar_give_mm": 0.0,
+   "held": true,
+   "slip_mm": 14.4,
+   "max_pad_penetration_mm": 2.68,
+   "max_normal_force_N": 6.3,
+   "jaw_angle_deg": 4.6,
+   "jaw_range_deg": [
+    -25.0,
+    6.9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "mesh": "basedet_estop_yellow",
+  "rgba": [
+   0.929,
+   0.822,
+   0.169,
+   1
+  ],
+  "tris": 440
+ },
+ {
+  "mesh": "basedet_estop_red",
+  "rgba": [
+   0.793,
+   0.169,
+   0.169,
+   1
+  ],
+  "tris": 380
+ },
+ {
+  "mesh": "basedet_led_green",
+  "rgba": [
+   0.351,
+   0.953,
+   0.579,
+   1
+  ],
+  "tris": 168
+ },
+ {
+  "mesh": "basedet_label",
+  "rgba": [
+   0.929,
+   0.929,
+   0.914,
+   1
+  ],
+  "tris": 108
+ },
+ {
+  "mesh": "basedet_bumper",
+  "rgba": [
+   0.148,
+   0.148,
+   0.148,
+   1
+  ],
+  "tris": 432
+ },
+ {
+  "mesh": "basedet_seam",
+  "rgba": [
+   0.123,
+   0.123,
+   0.134,
+   1
+  ],
+  "tris": 2040
+ },
+ {
+  "mesh": "basedet_alu",
+  "rgba": [
+   0.85,
+   0.856,
+   0.861,
+   1
+  ],
+  "tris": 480
+ },
+ {
+  "mesh": "basedet_port",
+  "rgba": [
+   0.232,
+   0.232,
+   0.244,
+   1
+  ],
+  "tris": 108
+ }
+]

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot_sdk"
+version = "0.1.0"
+description = "DDS SDK for the LinearBot + Nero bimanual mobile robot (sim and real), modelled on unitree_sdk2_python"
+requires-python = ">=3.8"
+dependencies = ["cyclonedds==0.10.2"]
+
+[project.optional-dependencies]
+camera = ["pyzmq", "numpy", "pillow"]     # robot_sdk.camera (camera stream client)
+
+[tool.setuptools.packages.find]
+include = ["robot_sdk*"]

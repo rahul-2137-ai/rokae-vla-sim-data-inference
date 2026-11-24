@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const dir = process.env.HOME + '/.cache/ms-playwright';
+const exe = fs.readdirSync(dir).filter(d => d.startsWith('chromium-')).sort().pop();
+const b = await chromium.launch({ executablePath: `${dir}/${exe}/chrome-linux64/chrome`, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 640, height: 360 } });
+p.on('pageerror', e => console.log('[pageerror]', e.message));
+await p.goto('http://127.0.0.1:8790/?cine=1&q=lo');
+await p.waitForFunction(() => window.cineReady, null, { timeout: 180000 });
+const names = JSON.parse(process.argv[2]);
+console.log(JSON.stringify(await p.evaluate((n) => window.cineBounds(n), names), null, 0));
+await b.close();
