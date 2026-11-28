@@ -252,6 +252,9 @@ def main(argv=None):
                     help="extra scale on forward hand motion (default: from the reach calibration in "
                          f"{C.CALIBRATION_FILE}, else 1.0)")
     ap.add_argument("--rate", type=float, default=C.RATE, help="control rate, Hz (default %(default)s)")
+    ap.add_argument("--send-rate", type=float, default=C.SEND_RATE,
+                    help="joint commands are sent this often (Hz), interpolated between the control ticks "
+                         "(default %(default)s; 0 = off: each tick's command is sent once and held)")
     ap.add_argument("--record", nargs="?", const="", default=None, metavar="FOLDER",
                     help="record everything for debugging (default folder: debug_logs/<date_time>); "
                          "press A on the right controller to add a numbered marker")
@@ -302,7 +305,7 @@ def main(argv=None):
     out = route_library_output(args.sdk_log)
     xr = XrSource()
     ChannelFactoryInitialize(args.domain, args.interface)
-    robot = RobotIO(rokae_config)
+    robot = RobotIO(rokae_config, send_rate=args.send_rate)
     print(banner(buttons))
     print(f"waiting for the robot state on DDS domain {args.domain} / {args.interface} ...")
     try:

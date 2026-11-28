@@ -114,8 +114,9 @@ def replay_offline(folder, out=None, kin=None):
     return out
 
 
-def replay_sim(folder, out, domain, interface):
-    """Feed the recording in real time to a running robot (sim) through the normal control loop."""
+def replay_sim(folder, out, domain, interface, send_rate=None):
+    """Feed the recording in real time to a running robot (sim) through the normal control loop.
+    send_rate: as RobotIO's (default config.SEND_RATE; 0 = no interpolation between ticks)."""
     from robot_sdk import rokae_config
     from robot_sdk.core.channel import ChannelFactoryInitialize
     from pico_teleop.cli import run_loop
@@ -125,12 +126,13 @@ def replay_sim(folder, out, domain, interface):
     from pico_teleop.teleop import Teleop
 
     ChannelFactoryInitialize(domain, interface)
-    robot = RobotIO(rokae_config)
+    robot = RobotIO(rokae_config, send_rate=send_rate)
     q, g = robot.wait_for_state()
     source = ReplaySource(folder)
     teleop = Teleop(ArmKinematics(), q, g, now=time.monotonic())
     out = _out_folder(folder, out)
-    rec = Recorder(out, meta={"replay_of": str(folder), "mode": "sim", "domain": domain, "interface": interface})
+    rec = Recorder(out, meta={"replay_of": str(folder), "mode": "sim", "domain": domain, "interface": interface,
+                              "send_rate": C.SEND_RATE if send_rate is None else send_rate})
     try:
         run_loop(robot, source, teleop, duration=source.duration + 1.0, recorder=rec)
     finally:
@@ -146,9 +148,11 @@ def main(argv=None):
     ap.add_argument("--sim", action="store_true", help="replay in real time against a running robot (sim)")
     ap.add_argument("--domain", type=int, default=11, help="--sim: DDS domain of the robot (default %(default)s)")
     ap.add_argument("--interface", default="lo", help="--sim: network interface (default %(default)s)")
+    ap.add_argument("--send-rate", type=float, default=None,
+                    help=f"--sim: commands sent per second, interpolated (default {C.SEND_RATE:g}; 0 = off)")
     ap.add_argument("--no-plots", action="store_true")
     args = ap.parse_args(argv)
-    out = replay_sim(args.recording, args.out, args.domain, args.interface) if args.sim else \
+    out = replay_sim(args.recording, args.out, args.domain, args.interface, args.send_rate) if args.sim else \
         replay_offline(args.recording, args.out)
     print(f"replay recorded to {out}/\n")
     from pico_teleop import analyze

@@ -31,6 +31,10 @@ JOINT_SMOOTH_HZ = 8.0       # the joint command follows the IK through a critica
 JOINT_SMOOTH_FF_HZ = 3.0    # ... with the IK's speed, low-passed at this frequency, fed forward (0 = off): steady moves
                             # without the filter's delay. On a real session: fast (> 8 Hz) command motion halved
                             # (0.48 -> 0.25 rad/s) while the gripper followed the hand nearly as closely (19 -> 24 mm p95)
+SEND_RATE = 500.0           # Hz: the joint commands are sent this often, interpolated between the RATE ticks (interp.py,
+                            # as GR00T's G1 control loop does), so the robot's servo loop gets a smooth command instead
+                            # of a step every tick (0 = off: each tick's command is sent once and held). The sim's PD
+                            # loop runs at 500 Hz. Costs one tick (10 ms) of delay
 XR_STALE = 0.3              # s without new PICO data before teleop pauses itself
 START_BUTTONS = ("left_menu", "right_trigger")   # pressed together: start teleop; again: stop
 CALIBRATE_BUTTON = "B"      # in "ready": hold it, push both hands forward as far as you can, release (reach scale)

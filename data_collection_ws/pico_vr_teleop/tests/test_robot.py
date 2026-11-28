@@ -54,7 +54,7 @@ def test_wait_for_state_returns_the_measured_joints_and_grippers(robot):
 
 
 def test_send_publishes_position_commands_with_the_robot_gains(robot):
-    io = RobotIO(rc)
+    io = RobotIO(rc, send_rate=0)                          # no interpolation: the command goes out as it is
     try:
         io.wait_for_state(timeout=5.0)
         robot.low.clear(); robot.grip.clear()
@@ -70,6 +70,30 @@ def test_send_publishes_position_commands_with_the_robot_gains(robot):
         g = robot.grip[-1].motor_cmd
         assert [c.q for c in g] == pytest.approx(GRIP, abs=1e-6)
         assert [(c.mode, c.kp, c.kd) for c in g] == [(1, 60.0, 1.0), (1, 60.0, 1.0)]
+    finally:
+        io.close()
+
+
+def test_interpolated_commands_go_out_at_the_send_rate_and_end_at_the_last_command(robot):
+    q1 = [0.5 * (lo + hi) + 0.01 * i for i, (lo, hi) in enumerate(rc.JOINT_LIMITS)]   # within the joint limits
+    io = RobotIO(rc, send_rate=500.0)
+    try:
+        io.wait_for_state(timeout=5.0)
+        robot.low.clear()
+        time.sleep(0.05)
+        assert not robot.low                               # nothing is sent before the first command
+        io.send(q1, [0.0] * 14, GRIP)
+        time.sleep(0.2)                                    # no new command: the sender keeps sending it
+        n = len(robot.low)
+        assert n >= 40                                     # ~100 in 0.2 s at 500 Hz (a loaded machine: fewer)
+        assert [c.q for c in robot.low[-1].motor_cmd] == pytest.approx(q1, abs=1e-6)
+        q2 = [q + 0.05 for q in q1]
+        io.send(q2, [0.0] * 14, GRIP)
+        time.sleep(0.1)                                    # reached one period (10 ms) later, then held
+        assert [c.q for c in robot.low[-1].motor_cmd] == pytest.approx(q2, abs=1e-6)
+        assert [c.dq for c in robot.low[-1].motor_cmd] == pytest.approx([0.0] * 14, abs=1e-9)
+        between = [m.motor_cmd[0].q for m in robot.low[n:]]
+        assert any(q1[0] + 1e-4 < q < q2[0] - 1e-4 for q in between)  # and on the way there, in between
     finally:
         io.close()
 
