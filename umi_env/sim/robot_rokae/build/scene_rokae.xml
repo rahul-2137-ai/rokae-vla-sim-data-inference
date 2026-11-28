@@ -55,14 +55,12 @@
     <material name="m_task_0" texture="t_task_0" emission="0.78" specular="0" shininess="0" reflectance="0" />
   <mesh name="yubi_adapter_0" file="../../../../test/sim/robot/vis/yubi_adapter_0.obj" />
     <material name="m_yubi_adapter_0" rgba="0.522 0.541 0.559 1" specular="0.4" shininess="0.5" />
-    <mesh name="yubi_base_0" file="../../../../test/sim/robot/vis/yubi_base_0.obj" />
+    <mesh name="yubi_base_0" file="../src/meshes/yubi_base_0_trim.obj" />
     <material name="m_yubi_base_0" rgba="0.182 0.195 0.207 1" specular="0.4" shininess="0.5" />
     <mesh name="yubi_base_1" file="../../../../test/sim/robot/vis/yubi_base_1.obj" />
     <material name="m_yubi_base_1" rgba="0.219 0.219 0.229 1" specular="0.4" shininess="0.5" />
-    <mesh name="yubi_base_2" file="../../../../test/sim/robot/vis/yubi_base_2.obj" />
+    <mesh name="yubi_base_2" file="../src/meshes/yubi_base_2_trim.obj" />
     <material name="m_yubi_base_2" rgba="0.715 0.731 0.744 1" specular="0.4" shininess="0.5" />
-    <mesh name="yubi_base_3" file="../../../../test/sim/robot/vis/yubi_base_3.obj" />
-    <material name="m_yubi_base_3" rgba="0.151 0.182 0.219 1" specular="0.4" shininess="0.5" />
     <mesh name="yubi_left_0" file="../../../../test/sim/robot/vis/yubi_left_0.obj" />
     <material name="m_yubi_left_0" rgba="0.715 0.731 0.744 1" specular="0.4" shininess="0.5" />
     <mesh name="yubi_left_1" file="../../../../test/sim/robot/vis/yubi_left_1.obj" />
@@ -1034,13 +1032,11 @@
                           <geom class="vis" mesh="yubi_base_0" material="m_yubi_base_0" pos="0 0 0.012" />
                           <geom class="vis" mesh="yubi_base_1" material="m_yubi_base_1" pos="0 0 0.012" />
                           <geom class="vis" mesh="yubi_base_2" material="m_yubi_base_2" pos="0 0 0.012" />
-                          <geom class="vis" mesh="yubi_base_3" material="m_yubi_base_3" pos="0 0 0.012" />
                           <geom class="col" type="cylinder" size="0.026 0.006" pos="0 0 0.006" />
                           <geom class="col" type="box" size="0.042 0.058 0.024" pos="0 0.012 0.036" />
                           <site name="left_tcp" pos="0 0.00975 0.14514" size="0.008" rgba="1 0.3 0.1 1" group="4" />
-                          <camera name="left_wrist_cam" pos="0.00000 -0.08800 0.05400" xyaxes="1.00000 0.00000 -0.00000 0.00000 -0.89934 0.43725" fovy="108.064" />
-                          <geom class="vis" type="box" size="0.014 0.009 0.012" pos="0 -0.092 0.039" rgba="0.08 0.08 0.09 1" />
-                          <body name="left_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
+                          <camera name="left_wrist_cam" pos="0.00000 -0.07000 0.05000" xyaxes="1.00000 0.00000 0.00000 0.00000 -0.89934 0.43725" fovy="108.064" />
+                          <geom class="vis" type="box" size="0.022 0.003 0.018" pos="0 -0.050 0.033" rgba="0.12 0.12 0.13 1" name="left_wrist_cam_plate" /><geom class="vis" type="box" size="0.009 0.0105 0.009" pos="0 -0.0625 0.040" rgba="0.12 0.12 0.13 1" name="left_wrist_cam_standoff" /><geom class="vis" type="box" size="0.015 0.010 0.007" pos="0.00000 -0.07306 0.04370" xyaxes="1.00000 0.00000 0.00000 0.00000 -0.89934 0.43725" rgba="0.04 0.04 0.045 1" name="left_wrist_cam_housing" /><geom class="vis" type="cylinder" size="0.006 0.002" pos="0.00000 -0.07044 0.04910" zaxis="0.00000 -0.43725 -0.89934" rgba="0.02 0.02 0.03 1" name="left_wrist_cam_lens" /><body name="left_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
                             <joint name="left_jaw_left" class="jaw" axis="0 1 0" range="-0.436332 0" />
                             <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
                             <geom class="vis" mesh="yubi_left_0" material="m_yubi_left_0" />
@@ -1064,13 +1060,11 @@
                           <geom class="vis" mesh="yubi_base_0" material="m_yubi_base_0" pos="0 0 0.012" />
                           <geom class="vis" mesh="yubi_base_1" material="m_yubi_base_1" pos="0 0 0.012" />
                           <geom class="vis" mesh="yubi_base_2" material="m_yubi_base_2" pos="0 0 0.012" />
-                          <geom class="vis" mesh="yubi_base_3" material="m_yubi_base_3" pos="0 0 0.012" />
                           <geom class="col" type="cylinder" size="0.026 0.006" pos="0 0 0.006" />
                           <geom class="col" type="box" size="0.042 0.058 0.024" pos="0 0.012 0.036" />
                           <site name="right_tcp" pos="0 0.00975 0.14514" size="0.008" rgba="1 0.3 0.1 1" group="4" />
-                          <camera name="right_wrist_cam" pos="0.00000 -0.08800 0.05400" xyaxes="1.00000 0.00000 -0.00000 0.00000 -0.89934 0.43725" fovy="108.064" />
-                          <geom class="vis" type="box" size="0.014 0.009 0.012" pos="0 -0.092 0.039" rgba="0.08 0.08 0.09 1" />
-                          <body name="right_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
+                          <camera name="right_wrist_cam" pos="0.00000 -0.07000 0.05000" xyaxes="1.00000 0.00000 0.00000 0.00000 -0.89934 0.43725" fovy="108.064" />
+                          <geom class="vis" type="box" size="0.022 0.003 0.018" pos="0 -0.050 0.033" rgba="0.12 0.12 0.13 1" name="right_wrist_cam_plate" /><geom class="vis" type="box" size="0.009 0.0105 0.009" pos="0 -0.0625 0.040" rgba="0.12 0.12 0.13 1" name="right_wrist_cam_standoff" /><geom class="vis" type="box" size="0.015 0.010 0.007" pos="0.00000 -0.07306 0.04370" xyaxes="1.00000 0.00000 0.00000 0.00000 -0.89934 0.43725" rgba="0.04 0.04 0.045 1" name="right_wrist_cam_housing" /><geom class="vis" type="cylinder" size="0.006 0.002" pos="0.00000 -0.07044 0.04910" zaxis="0.00000 -0.43725 -0.89934" rgba="0.02 0.02 0.03 1" name="right_wrist_cam_lens" /><body name="right_jaw_left" pos="-0.015 0.00775 0.04" gravcomp="1">
                             <joint name="right_jaw_left" class="jaw" axis="0 1 0" range="-0.436332 0" />
                             <inertial pos="0 0 0.05" mass="0.04" diaginertia="4e-5 4e-5 1e-5" />
                             <geom class="vis" mesh="yubi_left_0" material="m_yubi_left_0" />
@@ -1119,4 +1113,4 @@
   
     <position name="lift" joint="lift" kp="20000" kv="2000" ctrlrange="0 1" forcerange="-2000 2000" />
   </actuator>
-  <keyframe><key name="home" qpos="7.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 -0.190000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 23.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 0.820000 -0.240000 0.616000 0.737277 0.000000 0.000000 0.675590 15.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 8.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 8.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 24.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 24.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 0.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 0.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 16.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 16.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 0.000000 -0.660000 1.570796 0.569000 1.046879 0.816578 0.791877 2.182072 -1.750357 -0.842700 0.500532 -0.150000 0.150000 2.096467 0.813869 -0.794435 2.182077 -1.396060 0.842700 0.496247 -0.150000 0.150000" ctrl="0.000000 0.000000 0.000000 1.046879 0.816578 0.791877 2.182072 -1.750357 -0.842700 0.500532 -0.150000 2.096467 0.813869 -0.794435 2.182077 -1.396060 0.842700 0.496247 -0.150000 0.569000"/></keyframe></mujoco>
+  <keyframe><key name="home" qpos="7.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 -0.190000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 23.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 0.820000 -0.240000 0.616000 0.737277 0.000000 0.000000 0.675590 15.810000 -0.060000 0.745000 0.688355 0.000000 0.000000 0.725374 8.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 8.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 24.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 24.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 0.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 0.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 16.045000 -0.145000 0.745000 0.725374 0.000000 0.000000 0.688355 16.165000 -0.145000 0.745000 0.688355 0.000000 0.000000 0.725374 0.000000 -0.660000 1.570796 0.569000 1.046879 0.816578 0.791877 2.182072 -1.750357 -0.842700 0.500532 -0.150000 0.150000 2.096467 0.813869 -0.794435 2.182077 -1.396060 0.842700 0.496247 -0.150000 0.150000" ctrl="0.000000 0.000000 0.000000 1.046879 0.816578 0.791877 2.182072 -1.750357 -0.842700 0.500532 -0.150000 2.096467 0.813869 -0.794435 2.182077 -1.396060 0.842700 0.496247 -0.150000 0.569000" /></keyframe></mujoco>
