@@ -5,10 +5,11 @@ The model runs in openpi's policy server (scripts/serve_policy.py, config pi05_r
 on a dataset recorded with ../tele_op.sh --data. This script is the robot side; it talks to the server with the
 openpi client in ./openpi-client:
 
-    ./run_inference.sh                                    prompt "pick up the shoe", server localhost:8017
+    ./run_inference.sh                                    the default prompt, server localhost:8017
     ./run_inference.sh --prompt "pick up the shoe"        another prompt
     ./run_inference.sh --host 192.168.1.20 --port 8017    a server on another computer
-    ./run_inference.sh --max-seconds 90                   stop each run after 90 s of robot time
+    ./run_inference.sh --max-seconds 90                   stop each run after 90 s of robot time (default: no limit,
+                                                          the policy runs until Ctrl+C)
 
 What it does:
   1. moves the arms to the start pose of the training episodes (the median of their first frames; --no-start-pose
@@ -50,10 +51,11 @@ CAMERAS = {"observation/image": "umi_head_cam",
 STATE_DIM = 16                                                 # [L arm 7, L gripper, R arm 7, R gripper]
 ARM = [*range(0, 7), *range(8, 15)]                            # the 14 arm joints in the state / action
 GRIP = [7, 15]                                                 # the 2 grippers
-DEFAULT_PROMPT = "pick up the shoe"
+DEFAULT_PROMPT = "pick up the shoe and place it inside the cardboard box"
 DEFAULT_DATASET = "output/20261123_175545"
 DEFAULT_FPS = 30.0
-STALE = 0.5                   # a chunk that arrives after this part of it is already over is not used
+DEFAULT_LOG_DIR = os.path.join(HERE, "inference_log")          # inference_log/inference_1, inference_2, ...
+STALE = 0.5                  # a chunk that arrives after this part of it is already over is not used
 CAMERA_STALL_S = 3.0          # wall s without a new image set -> stop
 # what ends a run: lost robot / cameras, a bad answer (RuntimeError), a broken or timed-out server connection
 SERVER_ERRORS = (RuntimeError, OSError, websockets.exceptions.ConnectionClosed)
@@ -63,6 +65,12 @@ def to_state(arm_q, grip_q):
     """Robot joints (14 arm, 2 grippers) -> the 16-dim state the model was trained on."""
     a, g = np.asarray(arm_q, dtype=float), np.asarray(grip_q, dtype=float)
     return np.concatenate([a[0:7], g[0:1], a[7:14], g[1:2]]).astype(np.float32)
+
+
+def _show(path):
+    """A path as typed from here: relative below the current folder, else absolute."""
+    rel = os.path.relpath(path)
+    return path if rel.startswith("..") else rel
 
 
 def grip_word(g, cfg):
@@ -205,8 +213,10 @@ class Runner:
         # the inferences run here, so the robot keeps getting commands meanwhile
         self.pool = executor or concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="policy")
         self.q_cmd = self.g_cmd = self.t_cmd = None          # the last command sent
+        self.dq_cmd = None
         self._last_fid = -1
-        self._pending = None                                 # (future, robot time of its observation)
+        self.last_headers = {}                               # {camera: frame header} of the last observation
+        self._pending = None                                 # (future, robot time of its observation, wall, log no.)
 
     # -- observations
     def observe(self):
@@ -218,6 +228,7 @@ class Runner:
         if fid <= self._last_fid:
             return None
         self._last_fid = fid
+        self.last_headers = {cam: frames[cam][1] for cam in CAMERAS.values()}
         obs = {key: np.ascontiguousarray(frames[cam][0], dtype=np.uint8) for key, cam in CAMERAS.items()}
         obs["observation/state"] = to_state(self.robot.arm_q(), self.robot.gripper_q())
         obs["prompt"] = self.prompt
@@ -252,7 +263,7 @@ class Runner:
         dq = np.clip(np.asarray(dq, dtype=float), -self.max_speed, self.max_speed)
         g = np.clip(np.asarray(g, dtype=float), self.glo, self.ghi)
         self.robot.send(q, dq, g)
-        self.q_cmd, self.g_cmd, self.t_cmd = q, g, t
+        self.q_cmd, self.dq_cmd, self.g_cmd, self.t_cmd = q, dq, g, t
         return limited
 
     def hold(self):
@@ -275,10 +286,13 @@ class Runner:
             print(("\r\033[K" if self.live else "") + text, end="\n" if end else "", file=self.out, flush=True)
 
     # -- running
-    def run(self, seconds):
-        """Run the policy for `seconds` of robot time (Ctrl+C stops it too: KeyboardInterrupt goes through). The
-        robot holds its last pose afterwards. Returns {"seconds", "wall", "chunks", "latency_ms", "latency_max_ms",
-        "stale", "limited"}."""
+    def run(self, seconds=None, log=None):
+        """Run the policy for `seconds` of robot time; None or 0 = no limit, until Ctrl+C (KeyboardInterrupt goes
+        through). The robot holds its last pose afterwards. Returns {"seconds", "wall", "chunks", "latency_ms",
+        "latency_max_ms", "stale", "limited"}. log: an inference_log.InferenceLog that gets every tick, observation
+        and answer (the caller closes it)."""
+        limit = seconds if seconds and seconds > 0 else None
+        of = f" / {limit:g}" if limit else ""
         if self._pending is not None:                          # an answer for an earlier run: not for this one
             concurrent.futures.wait([self._pending[0]], timeout=60)
             self._pending = None
@@ -287,6 +301,7 @@ class Runner:
             self.g_cmd = np.array(self.robot.gripper_q(), dtype=float)
         plan = Hold(self.q_cmd, self.g_cmd)
         chunk, chunks, stale, limited, lat = None, 0, 0, 0, []
+        following = -1                                         # log number of the chunk being followed
         t_start, w_start = self.clock(), self.wall()
         self.t_cmd = t_start
         last_obs_w, last_print, dt = w_start, -1.0, 1.0 / self.rate
@@ -294,18 +309,21 @@ class Runner:
         try:
             while True:
                 t = self.clock()
-                if t - t_start >= seconds:
+                if limit is not None and t - t_start >= limit:
                     break
                 if self.robot.state_age() > 0.5:
                     raise RuntimeError("no robot state for 0.5 s - is the sim still running?")
                 # a new chunk came back: blend it in
                 if self._pending is not None and self._pending[0].done():
-                    fut, t_obs, w_sent = self._pending
+                    fut, t_obs, w_sent, k = self._pending
                     self._pending = None
                     actions = check_actions(fut.result())
                     lat.append(self.wall() - w_sent)
                     new = Chunk(actions, t_obs, self.fps)
-                    if t - t_obs > STALE * (new.end - new.t0):
+                    late = t - t_obs > STALE * (new.end - new.t0)
+                    if log is not None and k is not None:
+                        log.answer(k, actions, t, self.wall(), used=not late)
+                    if late:
                         stale += 1
                         if stale == 1 or stale % 10 == 0:
                             self._progress(f"[pi0.5]   the policy answered {t - t_obs:.2f} s (robot time) after its "
@@ -314,22 +332,27 @@ class Runner:
                     else:
                         chunk, chunks = new, chunks + 1
                         plan = Blend(plan, chunk, t, self.blend)
+                        following = k if k is not None else following
                 # time for the next observation: after `replan` actions of the current chunk
                 if self._pending is None and (chunk is None or t - chunk.t0 >= self.replan / self.fps):
                     o = self.observe()
                     if o is not None:
                         last_obs_w = self.wall()
-                        self._pending = (self.pool.submit(self.policy.infer, o[0]), o[1], last_obs_w)
+                        k = log.observation(o[0], o[1], last_obs_w, self.last_headers) if log is not None else None
+                        self._pending = (self.pool.submit(self.policy.infer, o[0]), o[1], last_obs_w, k)
                     elif self.wall() - last_obs_w > CAMERA_STALL_S:
                         raise RuntimeError(f"no new camera images for {CAMERA_STALL_S:g} s - is the sim running "
                                            "with its cameras?")
                 q, dq, g = plan.at(t)
-                limited += self._send(q, dq, g, t)
+                cut = self._send(q, dq, g, t)
+                limited += cut
+                if log is not None:
+                    log.step(t, self.wall(), self.robot, self.q_cmd, self.dq_cmd, self.g_cmd, cut, following)
                 if t - last_print >= 0.25:
                     last_print = t
                     speed = (t - t_start) / max(self.wall() - w_start, 1e-9)
                     ms = f"{np.mean(lat[-20:]) * 1e3:.0f} ms" if lat else "-"
-                    self._progress(f"[pi0.5]   {t - t_start:5.1f} / {seconds:g} s | {chunks} chunks, {ms} each | "
+                    self._progress(f"[pi0.5]   {t - t_start:5.1f}{of} s | {chunks} chunks, {ms} each | "
                                    f"sim {speed:.2f}x real time | grippers L {grip_word(self.g_cmd[0], self.cfg)} "
                                    f"R {grip_word(self.g_cmd[1], self.cfg)}")
                 next_w += dt
@@ -392,8 +415,9 @@ def main(argv=None):
     ap.add_argument("--prompt", default=DEFAULT_PROMPT, help="the task for the model (default: \"%(default)s\")")
     ap.add_argument("--host", default="localhost", help="policy server host (default %(default)s)")
     ap.add_argument("--port", type=int, default=8017, help="policy server port (default %(default)s)")
-    ap.add_argument("--max-seconds", type=float, default=60.0,
-                    help="each run stops after this much robot time (default %(default)s s; Ctrl+C stops earlier)")
+    ap.add_argument("--max-seconds", type=float, default=0.0,
+                    help="stop each run after this much robot time (default 0 = no limit: the policy runs until "
+                         "Ctrl+C)")
     ap.add_argument("--replan", type=int, default=15,
                     help="send the next observation after this many of the chunk's 50 actions "
                          "(default %(default)s = 0.5 s)")
@@ -409,6 +433,10 @@ def main(argv=None):
     ap.add_argument("--interface", default=rokae_config.SIM_INTERFACE, help="network interface (default %(default)s)")
     ap.add_argument("--cam-host", default="127.0.0.1", help="camera stream host (default %(default)s)")
     ap.add_argument("--cam-port", type=int, default=DEFAULT_PORT, help="camera stream port (default %(default)s)")
+    ap.add_argument("--log-dir", default=DEFAULT_LOG_DIR,
+                    help="each run is recorded to <log-dir>/inference_<N>/ (robot state, commands, every inference "
+                         "with its images and actions, the camera videos, the prompt; default %(default)s)")
+    ap.add_argument("--no-log", action="store_true", help="do not record the runs")
     args = ap.parse_args(argv)
     if not args.prompt.strip():
         raise SystemExit("--prompt is empty")
@@ -416,6 +444,8 @@ def main(argv=None):
         raise SystemExit("--replan must be between 1 and 50 (a chunk has 50 actions)")
     if not 0 <= args.blend <= 1.0:
         raise SystemExit("--blend must be between 0 and 1 s")
+    if args.max_seconds < 0:
+        raise SystemExit("--max-seconds must be 0 (no limit) or more")
 
     fps, pose = DEFAULT_FPS, None
     try:
@@ -468,23 +498,44 @@ def main(argv=None):
         print(" Between runs put the objects back: Backspace in the sim window resets the scene.")
         print("-" * 78)
         interactive = sys.stdin.isatty()
+        settings = {k: getattr(args, k) for k in ("host", "port", "max_seconds", "replan", "blend", "max_speed",
+                                                  "dataset", "no_start_pose", "domain", "interface")}
+        settings.update(action_fps=fps, actions_per_chunk_expected=50,
+                        start_pose=None if pose is None or args.no_start_pose else
+                        {"arm": pose[0], "grippers": pose[1], "from": where or "the teleop's INIT_POSE"},
+                        send_rate=C.SEND_RATE, control_rate=C.RATE)
         run = 0
         while True:
             run += 1
-            how, ran = "time is up", False
+            how, ran, failed, log = "time is up", False, False, None
             try:
                 if pose is not None and not args.no_start_pose:
                     T, speed = runner.move_to(*pose)
                     slow = f" - the sim runs at {speed:.2f}x real time" if speed and speed < 0.9 else ""
                     print(f"[pi0.5] run {run}: moved to the start pose ({T:.1f} s robot time){slow}")
-                print(f"[pi0.5] run {run}: \"{args.prompt}\" - the policy drives the robot for up to "
-                      f"{args.max_seconds:g} s (robot time); Ctrl+C stops it")
+                span = (f"for up to {args.max_seconds:g} s (robot time)" if args.max_seconds > 0 else
+                        "until you press Ctrl+C")
+                if not args.no_log:
+                    from inference_log import InferenceLog
+                    log = InferenceLog(args.log_dir, {"prompt": args.prompt, "session_run": run, "settings": settings,
+                                                      "policy_server": policy.get_server_metadata(),
+                                                      "image_size": [h, w]},
+                                       cam, CAMERAS, runner.clock(), default_fps=fps)
+                    print(f"[pi0.5] run {run}: recording to {_show(log.folder)}/")
+                print(f"[pi0.5] run {run}: \"{args.prompt}\" - the policy drives the robot {span}; Ctrl+C stops it")
                 ran = True
-                runner.run(args.max_seconds)
+                runner.run(args.max_seconds, log=log)
             except KeyboardInterrupt:
                 how = "stopped (Ctrl+C)"
             except SERVER_ERRORS as e:
                 print(f"[pi0.5] run {run} stopped: {e}")
+                how, failed = f"error: {e}", True
+            if log is not None:
+                print(f"[pi0.5] run {run}: saving the recording (videos, images, joints) ...")
+                log.close(how, getattr(runner, "stats", None) if ran else None)
+                print(f"[pi0.5] run {run}: recorded to {_show(log.folder)}/ - "
+                      f"see summary.txt there, the data in steps.npz / chunks.npz / videos/")
+            if failed:
                 break
             if ran:
                 s = runner.stats

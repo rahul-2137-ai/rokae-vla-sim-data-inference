@@ -201,7 +201,7 @@ def test_observation_has_the_keys_the_server_reads():
     o = policy.obs[0]
     assert set(o) == {"observation/image", "observation/left_wrist_image", "observation/right_wrist_image",
                       "observation/state", "prompt"}
-    assert o["prompt"] == "pick up the shoe"
+    assert o["prompt"] == P.DEFAULT_PROMPT
     for k in P.CAMERAS:
         assert o[k].dtype == np.uint8 and o[k].shape == (48, 64, 3)
     np.testing.assert_allclose(o["observation/state"], P.to_state(INIT, [OPEN, OPEN]), atol=1e-6)
@@ -282,6 +282,20 @@ def test_lost_robot_or_cameras_stop_the_run_and_hold():
     clock.hooks.append(lambda: setattr(cam, "stalled", True) if clock.robot() > 0.4 else None)
     with pytest.raises(RuntimeError, match="no new camera images"):
         runner.run(10.0)
+
+
+@pytest.mark.parametrize("seconds", [None, 0])
+def test_without_a_time_limit_the_run_goes_on_until_ctrl_c(seconds):
+    runner, robot, _, _, clock = make()
+
+    def ctrl_c():
+        if clock.robot() > 120.0:                                        # long past the old 60 s default
+            raise KeyboardInterrupt
+    clock.hooks.append(ctrl_c)
+    with pytest.raises(KeyboardInterrupt):
+        runner.run(seconds)
+    assert runner.stats["seconds"] > 120.0
+    assert not robot.sent[-1][2].any()                                 # the last command: hold
 
 
 def test_warm_up_sends_no_command_and_runs_continue_from_the_last_command():

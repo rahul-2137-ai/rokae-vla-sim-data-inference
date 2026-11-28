@@ -25,7 +25,7 @@ sim (../../rokae_sim.sh)  --cameras + joints-->  run_inference.sh  --websocket--
 4. Run:
    ```bash
    cd /mnt/drive2/shoe_factory_simulation/data_collection_ws/inference_on_sim
-   ./run_inference.sh                                # prompt "pick up the shoe", server localhost:8017
+   ./run_inference.sh                                # the default prompt, server localhost:8017
    ```
 
 The terminal shows:
@@ -36,21 +36,22 @@ The terminal shows:
 [pi0.5] first inference (the server compiles the model on its first one: up to a minute) ...
 [pi0.5]   answered in 95 ms
 [pi0.5] run 1: moved to the start pose (3.0 s robot time) - the sim runs at 0.33x real time
-[pi0.5] run 1: "pick up the shoe" - the policy drives the robot for up to 60 s (robot time); Ctrl+C stops it
-[pi0.5]    12.3 / 60 s | 25 chunks, 92 ms each | sim 0.33x real time | grippers L open R closed
+[pi0.5] run 1: "pick up the shoe and place it inside the cardboard box" - the policy drives the robot until you press Ctrl+C; Ctrl+C stops it
+[pi0.5]    12.3 s | 25 chunks, 92 ms each | sim 0.33x real time | grippers L open R closed
 ```
 
-- **Ctrl+C** stops the policy and the robot holds its pose. Then press **Enter** to run again from the start pose
-  (put the objects back first: **Backspace** in the sim window resets the scene), or **q** to quit.
-- A run also stops after `--max-seconds` (default 60 s of robot time; the training episodes were 6-40 s long).
+- The policy keeps running until you press **Ctrl+C**; then the robot holds its pose. Press **Enter** to run again
+  from the start pose (put the objects back first: **Backspace** in the sim window resets the scene), or **q** to quit.
+- `--max-seconds S` makes each run stop by itself after S s of robot time instead (the training episodes were
+  6-40 s long).
 
 ## Options
 
 | Option | Default | What it does |
 |---|---|---|
-| `--prompt "..."` | `pick up the shoe` | the task for the model (it was trained only on "pick up the shoe") |
+| `--prompt "..."` | `pick up the shoe and place it inside the cardboard box` | the task for the model: use the one it was trained on (the model trained on `output/20261123_175545` knows only "pick up the shoe") |
 | `--host`, `--port` | `localhost`, `8017` | where the policy server is |
-| `--max-seconds S` | `60` | each run stops after S s of robot time |
+| `--max-seconds S` | `0` (no limit) | each run stops after S s of robot time; 0 = runs until Ctrl+C |
 | `--replan N` | `15` | send the next observation after N of the chunk's 50 actions (15 = 0.5 s). Smaller = reacts faster |
 | `--blend S` | `0.15` | a new chunk takes over from the last one over S s (smooth, no jumps) |
 | `--max-speed R` | `4.0` | no arm joint is commanded faster than R rad/s (a safety limit; the dataset's fastest is ~3.6) |
@@ -58,6 +59,8 @@ The terminal shows:
 | `--no-start-pose` | off | start the policy from wherever the robot is |
 | `--domain`, `--interface` | `1`, `lo` | the robot's DDS domain and network interface |
 | `--cam-host`, `--cam-port` | `127.0.0.1`, `5555` | the camera stream |
+| `--log-dir PATH` | `inference_log` (in this folder) | each run is recorded to `PATH/inference_<N>/` (see below) |
+| `--no-log` | off | do not record the runs |
 
 ## What it sends and gets back
 
@@ -69,7 +72,7 @@ These match the training config `pi05_rokae_shoe_lora` (openpi: `src/openpi/poli
 | `observation/left_wrist_image` | `left_hand_cam` | `observation.images.left_hand_cam` |
 | `observation/right_wrist_image` | `right_hand_cam` | `observation.images.right_hand_cam` |
 | `observation/state` | 16 measured joints: left J1-J7, left gripper, right J1-J7, right gripper (rad) | `observation.state` |
-| `prompt` | `"pick up the shoe"` | the task |
+| `prompt` | `"pick up the shoe and place it inside the cardboard box"` | the task |
 
 The server sends back `actions`: 50 x 16, absolute joint targets in the same order, one per 1/30 s (1.67 s). The
 server turns the model's arm deltas into absolute targets itself.
@@ -86,6 +89,35 @@ server turns the model's arm deltas into absolute targets itself.
   new chunk, so there is no lag. A chunk that comes back after more than half of it is already over is not used.
 - Arm joints are kept inside their limits and below `--max-speed`; grippers between open and closed.
 
+## Every run is recorded (`inference_log/`)
+
+Each run (start pose -> the policy drives the robot -> time is up / Ctrl+C / an error) is saved to its own folder,
+`inference_log/inference_1`, `inference_2`, ... (the number keeps counting across sessions). The terminal shows
+`[pi0.5] run 1: recording to inference_log/inference_1/`; saving at the end takes a few seconds (the videos).
+
+| File | What |
+|---|---|
+| `summary.txt` | the prompt, how the run ended, robot / real time, inferences asked / used / too late, latency, how closely the robot followed, the largest motor torque |
+| `meta.json` | the same numbers, plus every setting, the policy server's metadata, the cameras, the joint names, what each file holds |
+| `steps.npz` | every control tick (100 Hz): `t` (robot s since the start), `wall`, measured `state` / `velocity` / `torque` (n x 16), the command sent `action` and its `action_velocity` (n x 16), `speed_limited`, `chunk` (the chunk being followed, -1 = none yet) |
+| `chunks.npz` | every inference: `t_obs`, `t_answered`, `latency`, `used` (1 played, 0 too late, -1 no answer), the `state` sent, the camera `frame_id` / `image_t`, all `actions` (k x 50 x 16) |
+| `observations/` | the 3 images each inference got: `<chunk>_<camera>.jpg` |
+| `videos/` | `umi_head_cam.mp4`, `left_hand_cam.mp4`, `right_hand_cam.mp4`: the whole run at 30 fps of robot time; `frames.npz`: each video frame's camera `frame_id` and robot time |
+
+The 16 joints are in the model's order (left J1-J7, left gripper, right J1-J7, right gripper). The torque is the
+motor torque the sim reports, gravity compensation included. To look at a run in Python:
+
+```python
+import numpy as np
+s = np.load("inference_log/inference_1/steps.npz")        # s["t"], s["state"], s["action"], s["torque"], ...
+c = np.load("inference_log/inference_1/chunks.npz")       # c["actions"][k] = the 50 actions of inference k
+k = s["chunk"][500]                                         # the chunk the robot followed at tick 500 ...
+print(c["t_obs"][k], c["actions"][k][:, 0])                 # ... when it was asked, its left J1 targets
+```
+
+`inference_log/` is not in git. Delete old runs by hand when you no longer need them (a minute of robot time takes
+about 35 MB: 15 MB of videos, 18 MB of observation images, 2 MB of joints).
+
 ## Check it without the robot
 
 ```bash
@@ -99,7 +131,9 @@ cd /mnt/drive2/shoe_factory_simulation/data_collection_ws
 |---|---|
 | `run_inference.sh` | installs what is missing into `../.venv`, then runs `pi05_inference.py` |
 | `pi05_inference.py` | the script: policy client, observations, action playing, start pose |
-| `tests/test_pi05_inference.py` | tests |
+| `inference_log.py` | the recording of each run (`inference_log/inference_<N>/`) |
+| `tests/test_pi05_inference.py`, `tests/test_inference_log.py` | tests |
+| `inference_log/` | the recorded runs (not in git) |
 | `openpi-client/` | openpi's client library (installed with `--no-deps`: it pins numpy<2, which the teleop's environment does not use) |
 
 ## Troubleshooting

@@ -30,6 +30,7 @@ test/tools/
 data_collection_ws/output/
 data_collection_ws/debug_logs/
 data_collection_ws/logs/
+data_collection_ws/inference_on_sim/inference_log/
 *.log
 
 # ---- generated builds and renders ----------------------------------------------------------------------------------
