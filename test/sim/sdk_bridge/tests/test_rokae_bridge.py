@@ -1,5 +1,6 @@
 """The ROKAE AR5 simulation (umi_env/sim/physics_v2) behind the robot_sdk topics."""
 import copy
+import itertools
 import math
 
 import mujoco
@@ -9,7 +10,8 @@ import pytest
 from robot_sdk import rokae_config as rc
 from robot_sdk.idl.geometry_msgs.msg.dds_ import Twist_
 from robot_sdk.idl.robot_msgs.msg.dds_ import GripperCmd_, HeightCmd_, LowCmd_
-from sim_bridge import ROKAE_MOBILE_SCENE, ROKAE_SCENE, SimBridge, load_sim
+from sim_bridge import (BOX_FLAPS_FOLDED, ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, ROKAE_SCENE, ShoeRandomizer, SimBridge,
+                        load_sim)
 
 
 @pytest.fixture(scope="module")
@@ -20,6 +22,17 @@ def loaded():
 @pytest.fixture
 def sim(loaded):
     m, d = copy.deepcopy(loaded[0]), copy.deepcopy(loaded[1])      # loading + settling takes a few seconds
+    return m, d, SimBridge(m, d, rc)
+
+
+@pytest.fixture(scope="module")
+def original_loaded():
+    return load_sim(robot="rokae", layout="original")
+
+
+@pytest.fixture
+def original_sim(original_loaded):
+    m, d = copy.deepcopy(original_loaded[0]), copy.deepcopy(original_loaded[1])
     return m, d, SimBridge(m, d, rc)
 
 
@@ -151,10 +164,10 @@ def test_low_cmd_torque_is_clipped_to_each_joints_own_limit(sim, index, joint, l
 def test_low_cmd_position_target_moves_left_arm_joint1(sim):
     m, d, bridge = sim
     cmd = hold_cmd(m, d)
-    cmd.motor_cmd[0].q = home(m, "left_joint1") + 0.3
+    cmd.motor_cmd[0].q = home(m, "left_joint1") - 0.3              # (+0.3 lowers the gripper onto the left shoe)
     bridge.on_low_cmd(cmd)
     run(m, d, bridge, 1.5)
-    assert qpos(m, d, "left_joint1") == pytest.approx(home(m, "left_joint1") + 0.3, abs=0.01)
+    assert qpos(m, d, "left_joint1") == pytest.approx(home(m, "left_joint1") - 0.3, abs=0.01)
     assert qpos(m, d, "right_joint1") == pytest.approx(home(m, "right_joint1"), abs=0.01)
 
 
@@ -203,8 +216,8 @@ def test_fixed_base_reports_its_pose_and_ignores_cmd_vel_and_height(sim, capsys)
 
 
 # ---- sleeping objects wake when the robot touches them ----------------------------------------------------------
-def test_gripper_pushing_the_sleeping_box_wakes_it_and_moves_it(sim):
-    m, d, bridge = sim
+def test_gripper_pushing_the_sleeping_box_wakes_it_and_moves_it(original_sim):
+    m, d, bridge = original_sim                    # the original layout: the box right under the left gripper
     box = m.body("umi_brown_box").id
     assert d.tree_asleep[m.body_treeid[box]] >= 0
     p0 = d.xpos[box].copy()
@@ -295,3 +308,171 @@ def test_reset_of_the_mobile_ar5_returns_base_and_lift_and_drops_old_commands(mo
     s = bridge.base_state()
     assert [s.x, s.y, s.yaw, s.height] == pytest.approx([s0.x, s0.y, s0.yaw, s0.height], abs=0.002)
     assert abs(s.vx) < 1e-3 and abs(s.vy) < 1e-3
+
+
+# ---- where the objects start (run_sim.py --layout) -----------------------------------------------------------------
+TABLE_X, TABLE_Y, TABLE_Z = 0.332, 0.31, 0.745                          # table top: x +-0.332, y +-0.31, at z 0.745
+
+
+def _below(m, b, root):
+    while b != 0:
+        if b == root:
+            return True
+        b = m.body_parentid[b]
+    return False
+
+
+def collision_bounds(m, d, body):
+    """World axis-aligned bounds of a body's collision geoms, its child bodies (the box's walls and flaps) included."""
+    root, pts = m.body(body).id, []
+    for g in range(m.ngeom):
+        if _below(m, m.geom_bodyid[g], root) and (m.geom_contype[g] or m.geom_conaffinity[g]):
+            c, h = m.geom_aabb[g][:3], m.geom_aabb[g][3:]
+            R, p = d.geom_xmat[g].reshape(3, 3), d.geom_xpos[g]
+            pts += [p + R @ (c + np.array(s) * h) for s in itertools.product((-1, 1), repeat=3)]
+    return np.min(pts, axis=0), np.max(pts, axis=0)
+
+
+def test_bimanual_layout_has_the_box_in_the_middle_and_a_shoe_on_each_side(loaded):
+    m, d = loaded
+    for body, (x, y, yaw) in ROKAE_LAYOUTS["bimanual"].items():
+        b = m.body(body).id
+        R = d.xmat[b].reshape(3, 3)
+        assert d.xpos[b][:2] == pytest.approx([x, y], abs=0.005)              # it settled where it was put ...
+        assert math.degrees(math.acos(min(R[2, 2], 1.0))) < 2.0             # ... flat ...
+        d_yaw = (math.degrees(math.atan2(R[1, 0], R[0, 0])) - yaw + 180) % 360 - 180
+        assert abs(d_yaw) < 2.0                                              # (180 and -180 are the same turn)
+        assert d.tree_asleep[m.body_treeid[b]] >= 0                           # ... and at rest
+        lo, hi = collision_bounds(m, d, body)
+        assert -TABLE_X < lo[0] and hi[0] < TABLE_X and -TABLE_Y < lo[1] and hi[1] < TABLE_Y   # on the table
+        assert lo[2] == pytest.approx(TABLE_Z, abs=0.01)
+    box, left, right = (collision_bounds(m, d, n) for n in ("umi_brown_box", "umi_sneaker_L", "umi_sneaker_R"))
+    assert box[0][0] < 0 < box[1][0]                                         # the box in the middle, at the back, ...
+    assert box[1][1] > TABLE_Y - 0.03
+    assert box[1][1] - box[0][1] > box[1][0] - box[0][0]                     # ... lengthwise (long side toward the robot)
+    assert left[1][0] < 0 < right[0][0]                                      # the left shoe on robot-left (-x) ...
+    assert left[1][1] < box[0][1] - 0.015 and right[1][1] < box[0][1] - 0.015   # ... both in front of the box
+    assert box[1][2] < TABLE_Z + 0.11                                        # flaps folded: nothing above the walls
+    for joint, (_, rest) in BOX_FLAPS_FOLDED.items():
+        assert m.qpos_spring[m.jnt_qposadr[m.joint(joint).id]] == rest
+
+
+def test_the_original_layout_is_the_scene_as_built(original_loaded):
+    m, d = original_loaded
+    assert d.xpos[m.body("umi_brown_box").id][:2] == pytest.approx([-0.19, -0.06], abs=0.01)
+    assert d.xpos[m.body("umi_sneaker_L").id][:2] == pytest.approx([0.045, -0.145], abs=0.01)
+    assert d.xpos[m.body("umi_sneaker_R").id][:2] == pytest.approx([0.165, -0.145], abs=0.01)
+    assert collision_bounds(m, d, "umi_brown_box")[1][2] > TABLE_Z + 0.2   # its far flap stands up, as built
+
+
+def test_an_unknown_layout_is_refused():
+    with pytest.raises(ValueError, match="layout"):
+        load_sim(robot="rokae", layout="sideways")
+
+
+# ---- random shoe starts (run_sim.py: at launch and on Backspace) ----------------------------------------------------
+SHOES = ShoeRandomizer.SHOES
+
+
+def shoe_contacts(m, d):
+    """Contacts of a shoe with anything but the table (world) and itself."""
+    out = []
+    for i in range(d.ncon):
+        c = d.contact[i]
+        b1, b2 = m.body(m.geom_bodyid[c.geom1]).name, m.body(m.geom_bodyid[c.geom2]).name
+        if (b1.startswith("umi_sneaker") or b2.startswith("umi_sneaker")) and "world" not in (b1, b2) \
+                and b1[:13] != b2[:13]:
+            out.append((b1, b2))
+    return out
+
+
+def test_random_shoe_starts_stay_near_their_spots_on_the_table_clear_of_the_box_and_swap_half_the_time(sim):
+    m, d, bridge = sim
+    r = bridge.randomize_shoes(jitter=0.03, yaw=20.0, seed=5)
+    swaps, turns = 0, []
+    for _ in range(40):
+        bridge.reset()
+        swapped, poses = bridge.last_reset
+        swaps += swapped
+        slots = r.slots[::-1] if swapped else r.slots
+        for n, (x0, y0, yaw0) in zip(SHOES, slots):
+            x, y, yaw = poses[n]
+            assert abs(x - x0) <= 0.03 + 1e-9 and abs(y - y0) <= 0.03 + 1e-9
+            turn = math.degrees((yaw - yaw0 + math.pi) % (2 * math.pi) - math.pi)
+            assert abs(turn) <= 20.0 + 1e-9
+            turns.append(abs(turn))
+            b = m.body(n).id
+            assert d.xpos[b][:2] == pytest.approx([x, y], abs=1e-6)       # placed there, awake, flat, on the table
+            assert d.tree_asleep[m.body_treeid[b]] < 0
+            lo, hi = collision_bounds(m, d, n)
+            assert -TABLE_X < lo[0] and hi[0] < TABLE_X and -TABLE_Y < lo[1] and hi[1] < TABLE_Y
+        assert not shoe_contacts(m, d)                                     # not in the box, not in each other
+    assert 10 <= swaps <= 30                                               # half of the time
+    assert max(turns) > 10 and np.mean(turns) > 3                          # the turns are used, not all tiny
+
+
+def test_by_default_the_shoes_start_turned_as_far_as_fits_in_front_of_the_box(sim):
+    m, d, bridge = sim
+    r = bridge.randomize_shoes(seed=9)
+    assert r.yaw == pytest.approx(math.pi)
+    turns = []
+    for _ in range(40):
+        bridge.reset()
+        swapped, poses = bridge.last_reset
+        for n, (_, _, yaw0) in zip(SHOES, r.slots[::-1] if swapped else r.slots):
+            turns.append(abs(math.degrees((poses[n][2] - yaw0 + math.pi) % (2 * math.pi) - math.pi)))
+        assert not shoe_contacts(m, d)
+        for n in SHOES:
+            lo, hi = collision_bounds(m, d, n)
+            assert -TABLE_X < lo[0] and hi[0] < TABLE_X and -TABLE_Y < lo[1] and hi[1] < TABLE_Y
+    turns = np.array(turns)
+    # in front of the lengthwise box a shoe fits crosswise, turned up to ~30 deg either way, or the same the other
+    # way round (toe left / toe right): both ways come up, and the turns are used
+    assert np.all((turns <= 48) | (turns >= 132))
+    assert (turns >= 132).sum() >= 15 and (turns <= 48).sum() >= 15
+    assert np.sum((turns > 10) & (turns < 170)) >= 20
+
+
+def test_random_shoes_settle_where_they_were_put_and_fall_asleep(sim):
+    m, d, bridge = sim
+    bridge.randomize_shoes(seed=7)
+    bridge.reset()
+    swapped, poses = bridge.last_reset
+    robot_q = d.qpos[bridge._qadr].copy()
+    run(m, d, bridge, 1.5)
+    for n in SHOES:
+        b = m.body(n).id
+        assert d.xpos[b][:2] == pytest.approx(poses[n][:2], abs=0.003)     # it did not slide or tip
+        assert d.xpos[b][2] == pytest.approx(TABLE_Z, abs=0.005)
+        assert d.tree_asleep[m.body_treeid[b]] >= 0                        # asleep again: costs nothing
+    assert not shoe_contacts(m, d)
+    assert d.qpos[bridge._qadr] == pytest.approx(robot_q, abs=0.01)         # the robot held its start pose
+
+
+def test_the_same_seed_gives_the_same_tables_and_swapping_can_be_turned_off(loaded):
+    m, d = loaded
+    a = ShoeRandomizer(m, d, seed=11)
+    b = ShoeRandomizer(m, d, seed=11)
+    draws_a = [a.draw() for _ in range(5)]
+    draws_b = [b.draw() for _ in range(5)]
+    for (sa, pa), (sb, pb) in zip(draws_a, draws_b):
+        assert sa == sb and all(pa[n] == pb[n] for n in SHOES)
+    assert any(s for s, _ in draws_a) or any(s for s, _ in [a.draw() for _ in range(20)])
+    c = ShoeRandomizer(m, d, swap=False, seed=11)
+    assert not any(c.draw()[0] for _ in range(30))
+    assert "swapped" in a.describe(draws_a[0]) and "cm" in a.describe(draws_a[0])
+
+
+def test_an_impossible_randomization_falls_back_to_the_layout_spots(loaded):
+    m, d = loaded
+    r = ShoeRandomizer(m, d, jitter=0.5, yaw=90.0, seed=1)                 # nothing fits: the shoes would leave the table
+    r.TRIES = 20
+    swapped, poses = r.draw()
+    assert not swapped and all(poses[n] == slot for n, slot in zip(SHOES, r.slots))
+
+
+def test_a_plain_reset_still_puts_the_shoes_back_exactly(sim):
+    m, d, bridge = sim
+    start = d.qpos.copy()
+    bridge.reset()
+    assert bridge.last_reset is None and np.array_equal(d.qpos, start)

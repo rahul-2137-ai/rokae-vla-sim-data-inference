@@ -14,6 +14,7 @@ with --robot rokae umi_head_cam (the UMI head camera) instead of head_cam
 (view it with robot_sdk_python/example/cam_client.py).
 """
 import argparse
+import math
 import threading
 import time
 
@@ -24,7 +25,7 @@ from robot_sdk.robot_config import SIM_DOMAIN_ID, SIM_INTERFACE        # the sam
 from robot_sdk.camera import DEFAULT_HOST, DEFAULT_PORT, FPS, HEIGHT, WIDTH
 from robot_sdk.core.channel import ChannelFactoryInitialize
 from camera_server import CAMERAS_BY_ROBOT, CameraServer
-from sim_bridge import DEFAULT_SCENES, ROKAE_MOBILE_SCENE, SimBridge, load_sim
+from sim_bridge import DEFAULT_LAYOUT, DEFAULT_SCENES, ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, SimBridge, load_sim
 
 ROBOT_TITLES = {"nero": "LinearBot + Nero arms (shoe factory)", "rokae": "LinearBot + ROKAE AR5 arms (UMI table room)"}
 
@@ -36,6 +37,23 @@ def main():
     ap.add_argument("--mobile", action="store_true",
                     help="rokae only: the version with a moving base and lift (default: base and lift fixed in place)")
     ap.add_argument("--scene", default=None, help="MuJoCo scene file (default: the robot's scene)")
+    ap.add_argument("--layout", choices=list(ROKAE_LAYOUTS), default=DEFAULT_LAYOUT,
+                    help="rokae only: where the objects start on the table. bimanual (default): the box lengthwise "
+                         "at the back (flaps folded down), the left shoe in front of it on the left, the right shoe in "
+                         "front of it on the right, for both arms; "
+                         "original: the box on the left, both shoes together right of the middle (the layout the "
+                         "datasets before 2026-11-27 were recorded in)")
+    rnd = ap.add_argument_group("random shoe starts (rokae only): at launch and at every Backspace in the viewer, each "
+                                "shoe starts within --shoe-jitter cm of its layout spot, turned as far as fits on the "
+                                "table (up to --shoe-yaw degrees), and the two shoes are swapped half of the time (the "
+                                "box stays)")
+    rnd.add_argument("--no-randomize", action="store_true", help="the shoes always start exactly at their layout spots")
+    rnd.add_argument("--shoe-jitter", type=float, default=3.0, help="cm, each way (default %(default)s)")
+    rnd.add_argument("--shoe-yaw", type=float, default=180.0,
+                     help="degrees, each way (default %(default)s = any direction; e.g. 20 = nearly as laid out)")
+    rnd.add_argument("--no-swap", action="store_true", help="never swap the two shoes")
+    rnd.add_argument("--seed", type=int, default=None, help="random seed: the same seed gives the same sequence of "
+                                                           "tables (default: different every launch)")
     ap.add_argument("--domain", type=int, default=SIM_DOMAIN_ID, help="DDS domain id (default %(default)s)")
     ap.add_argument("--interface", default=SIM_INTERFACE, help="network interface (default %(default)s)")
     ap.add_argument("--headless", action="store_true", help="run without the viewer window")
@@ -60,20 +78,38 @@ def main():
     args = ap.parse_args()
     if args.mobile and args.robot != "rokae":
         ap.error("--mobile is for --robot rokae (the Nero scene always has a moving base)")
+    if args.layout != DEFAULT_LAYOUT and args.robot != "rokae":
+        ap.error("--layout is for --robot rokae")
     rc = load_robot_config(args.robot)
     scene = args.scene or (ROKAE_MOBILE_SCENE if args.mobile else DEFAULT_SCENES[args.robot])
 
     ChannelFactoryInitialize(args.domain, args.interface)
     print(f"loading {ROBOT_TITLES[args.robot]} ...", flush=True)
-    m, d = load_sim(scene, robot=args.robot)
+    m, d = load_sim(scene, robot=args.robot, layout=args.layout)
     if args.fast:
         m.opt.noslip_iterations = 0; m.opt.cone = mujoco.mjtCone.mjCONE_PYRAMIDAL; m.opt.impratio = 1
     bridge = SimBridge(m, d, rc)
+    if args.robot == "rokae" and not args.no_randomize:
+        bridge.randomize_shoes(jitter=args.shoe_jitter / 100, yaw=args.shoe_yaw, swap=not args.no_swap, seed=args.seed)
+        bridge.reset()                                            # the first random table (the clock stays at 0)
     bridge.start_dds()
     every = max(1, round(1.0 / (args.state_hz * m.opt.timestep)))
     print(f"robot sim running: {ROBOT_TITLES[args.robot]} | robot_sdk config: robot_sdk.{rc.__name__.split('.')[-1]}")
     print(f"  DDS domain {args.domain} on '{args.interface}' | state at {1 / (every * m.opt.timestep):.0f} Hz")
     print(f"  publishes : {rc.TOPIC_LOW_STATE}, {rc.TOPIC_GRIPPER_STATE}, {rc.TOPIC_BASE_STATE}")
+    if args.robot == "rokae":
+        print(f"  layout    : {args.layout}" + (" - the box lengthwise at the back, the left shoe in front of it on the "
+                                                 "left, the right shoe on the right" if args.layout == "bimanual" else
+                                                 " - the box on the left, both shoes right of the middle"))
+        if bridge.randomizer is not None:
+            r = bridge.randomizer
+            turn = "any direction" if r.yaw >= math.pi - 1e-9 else f"+-{math.degrees(r.yaw):g} deg"
+            print(f"  shoes     : random start, +-{r.jitter * 100:g} cm, {turn}"
+                  f"{', swapped half of the time' if r.swap else ', never swapped'}"
+                  f" (seed {r.seed if r.seed is not None else 'random'}); Backspace in the viewer draws a new table")
+            print(f"              now: {r.describe()}")
+        else:
+            print("  shoes     : always at their layout spots (--no-randomize)")
     if bridge.mobile:
         print(f"  listens to: {rc.TOPIC_LOW_CMD}, {rc.TOPIC_GRIPPER_CMD}, {rc.TOPIC_CMD_VEL}, {rc.TOPIC_CONTROL_HEIGHT}")
     else:
@@ -119,7 +155,11 @@ def main():
                     # the viewer's Reset (Backspace, Reset button or Load key) ran inside sync: it zeroes every joint,
                     # which puts the robot inside the table. Restore the start state instead; the clock keeps counting
                     bridge.reset(time=t_before)
-                    print("viewer reset: robot and objects are back at their start pose", flush=True)
+                    if bridge.last_reset is not None:
+                        print(f"viewer reset: robot back at its start pose; new table: {bridge.randomizer.describe()}",
+                              flush=True)
+                    else:
+                        print("viewer reset: robot and objects are back at their start pose", flush=True)
             if args.duration and d.time - t_start_sim >= args.duration:
                 break
             ahead = (d.time - t_sim0) - (now - t_wall0)        # keep sim time in step with wall-clock time

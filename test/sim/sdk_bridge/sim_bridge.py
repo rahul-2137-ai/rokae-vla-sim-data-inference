@@ -36,7 +36,32 @@ LIFT_ZERO_Z = 0.526      # LinearBot: height of the lift body above the robot fr
 # This right-arm pose (solved by IK) puts the right gripper exactly where the mirror image of the left one is,
 # within all joint limits and without contact.
 RIGHT_ARM_START = [-2.0444, 0.7444, -0.7606, 1.9703, -2.5133, 0.7002, 0.7507]
-_ACTUATORS = [f"left_joint{k}" for k in range(1, 8)] + [f"right_joint{k}" for k in range(1, 8)] + ["left_gripper", "right_gripper"]
+
+# Where the objects start on the table in the ROKAE AR5 scene (run_sim.py --layout). World frame: the robot stands at
+# y = -0.66 facing +y, so robot-left is -x; the table top is x +-0.33, y +-0.31 at z = 0.745. Each entry: body ->
+# (x, y, yaw in degrees); the height is the one the scene rests it at.
+#   bimanual: the box lengthwise at the back of the table (its long side pointing at the robot, flaps folded down
+#             along its outside walls: open, the four flaps would reach out 12 cm), the left shoe in front of it on
+#             the robot's left, the right shoe in front of it on the robot's right, both lying crosswise (pointing
+#             left / right): each arm picks up the shoe on its side and puts it into its half of the box. In front
+#             of the box there are 23 cm of table, so a shoe can turn up to ~30 deg from crosswise (ShoeRandomizer
+#             draws only what fits); pointing at the robot it would not fit. Every point of a shoe and the arm's
+#             half of the box can be reached with the gripper pointing straight down and turned 0-90 deg (teleop
+#             IK); the box's far wall is a stretch (6 mm / 27 deg short).
+#   original: as the scene is built: the box on the left, both shoes together right of the middle.
+ROKAE_LAYOUTS = {
+    "bimanual": {"umi_brown_box": (0.0, 0.115, 90.0),
+                 "umi_sneaker_L": (-0.165, -0.19, 0.0),
+                 "umi_sneaker_R": (0.165, -0.19, 180.0)},
+    "original": {},
+}
+DEFAULT_LAYOUT = "bimanual"
+# Folded-down flaps of umi_brown_box: joint -> (start angle, spring rest angle). The spring rest is the hinge's limit
+# (folded flat against the outside of the wall); the start is where the flap tip is 1 mm above the table, so the
+# spring lays it onto the table instead of starting it inside the table.
+BOX_FLAPS_FOLDED = {"umi_brown_box_flap0": (2.6084, 2.8274), "umi_brown_box_flap1": (-1.0373, -1.2566),
+                    "umi_brown_box_flap2": (-1.1003, -1.3439), "umi_brown_box_flap3": (0.0, 0.2095)}
+_ACTUATORS =[f"left_joint{k}" for k in range(1, 8)] + [f"right_joint{k}" for k in range(1, 8)] + ["left_gripper", "right_gripper"]
 
 
 # NVIDIA's OpenGL driver draws a mesh with more than ~1M vertices about 30x slower. The baked factory mesh
@@ -100,21 +125,25 @@ def _apply_split(spec, plan):
                           pos=p["pos"], quat=p["quat"])
 
 
-def load_sim(scene: str = None, robot: str = "nero"):
+def load_sim(scene: str = None, robot: str = "nero", layout: str = None):
     """Load a scene for the robot (default scene per robot) and reset it to the 'home' keyframe.
 
     nero : physics settings as in native/pack_bimanual.py; the right arm starts at RIGHT_ARM_START.
-    rokae: physics settings come from the scene file. MuJoCo's sleeping is switched on and the loose objects are
-           left to settle (and fall asleep) before this returns, with the clock then reset to 0.
+    rokae: physics settings come from the scene file. The objects are put where `layout` says (ROKAE_LAYOUTS, default
+           DEFAULT_LAYOUT). MuJoCo's sleeping is switched on and the loose objects are left to settle (and fall asleep)
+           before this returns, with the clock then reset to 0.
     """
     if robot not in DEFAULT_SCENES:
         raise ValueError(f"unknown robot {robot!r}; choose one of: {', '.join(DEFAULT_SCENES)}")
+    layout = layout or DEFAULT_LAYOUT
+    if robot == "rokae" and layout not in ROKAE_LAYOUTS:
+        raise ValueError(f"unknown layout {layout!r}; choose one of: {', '.join(ROKAE_LAYOUTS)}")
     scene = scene or DEFAULT_SCENES[robot]
     spec = mujoco.MjSpec.from_file(scene)
     _apply_split(spec, _split_plan(scene))
     m = spec.compile()
     if robot == "rokae":
-        return _prepare_rokae(m)
+        return _prepare_rokae(m, layout)
     m.opt.timestep = 0.002; m.opt.iterations = 50; m.opt.ls_iterations = 20
     m.opt.cone = mujoco.mjtCone.mjCONE_ELLIPTIC; m.opt.impratio = 10; m.opt.noslip_iterations = 4
     box = m.body("shoebox_001_base").id                 # empty shoebox ~0.25 kg, cardboard-on-ply friction
@@ -133,13 +162,151 @@ def load_sim(scene: str = None, robot: str = "nero"):
     return m, d
 
 
-def _prepare_rokae(m, settle_max=3.0):
-    # The UMI room has 24 loose objects (18 are spare shoe/box variants parked metres away) resting in ~600 contacts,
+def _apply_layout(m, d, layout):
+    """Put the objects of ROKAE_LAYOUTS[layout] in place (bodies the scene does not have are skipped); with the box
+    in the middle, fold its flaps down. Call after resetting to the keyframe, before settling."""
+    placed = ROKAE_LAYOUTS[layout]
+    for body, (x, y, yaw) in placed.items():
+        b = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, body)
+        if b < 0 or m.body_jntnum[b] < 1 or m.jnt_type[m.body_jntadr[b]] != mujoco.mjtJoint.mjJNT_FREE:
+            continue
+        a = m.jnt_qposadr[m.body_jntadr[b]]
+        h = math.radians(yaw) / 2
+        d.qpos[a:a + 2] = (x, y)                              # the height stays: the scene rests it on the table
+        d.qpos[a + 3:a + 7] = (math.cos(h), 0.0, 0.0, math.sin(h))
+        d.qvel[m.jnt_dofadr[m.body_jntadr[b]]:][:6] = 0.0
+    if "umi_brown_box" in placed:
+        for joint, (start, rest) in BOX_FLAPS_FOLDED.items():
+            if _has_joint(m, joint):
+                a = m.jnt_qposadr[m.joint(joint).id]
+                d.qpos[a], m.qpos_spring[a] = start, rest
+
+
+def _subtree_corners(m, d, body, collide_only=True):
+    """The world corners of the bounding boxes of a body's geoms, its child bodies included (n x 3)."""
+    root, pts = m.body(body).id, []
+    for g in range(m.ngeom):
+        b = m.geom_bodyid[g]
+        while b != 0 and b != root:
+            b = m.body_parentid[b]
+        if b != root or (collide_only and not (m.geom_contype[g] or m.geom_conaffinity[g])):
+            continue
+        c, h = m.geom_aabb[g][:3], m.geom_aabb[g][3:]
+        R, p = d.geom_xmat[g].reshape(3, 3), d.geom_xpos[g]
+        pts += [p + R @ (c + np.array(s) * h) for s in ((-1, -1, -1), (-1, -1, 1), (-1, 1, -1), (-1, 1, 1),
+                                                         (1, -1, -1), (1, -1, 1), (1, 1, -1), (1, 1, 1))]
+    return np.array(pts)
+
+
+def _subtree_bounds(m, d, body, collide_only=True):
+    """World axis-aligned bounds of a body's geoms, its child bodies included (lo, hi)."""
+    pts = _subtree_corners(m, d, body, collide_only)
+    return pts.min(axis=0), pts.max(axis=0)
+
+
+def _rect_corners(c, h, yaw):
+    """The 4 corners of a rectangle with centre c, half sizes h, turned by yaw (rad)."""
+    cs, sn = math.cos(yaw), math.sin(yaw)
+    R = np.array([[cs, -sn], [sn, cs]])
+    return np.array([np.asarray(c) + R @ (np.array(s) * h) for s in ((-1, -1), (-1, 1), (1, 1), (1, -1))])
+
+
+def _rects_apart(a, b, gap):
+    """True if two rectangles ((centre, half sizes, yaw) each) are at least `gap` apart (separating axes)."""
+    pa, pb = _rect_corners(*a), _rect_corners(*b)
+    for yaw in (a[2], b[2]):
+        for axis in (np.array([math.cos(yaw), math.sin(yaw)]), np.array([-math.sin(yaw), math.cos(yaw)])):
+            qa, qb = pa @ axis, pb @ axis
+            if qa.max() + gap <= qb.min() or qb.max() + gap <= qa.min():
+                return True
+    return False
+
+
+class ShoeRandomizer:
+    """A new random start for the two shoes at every reset (run_sim.py: at launch and on Backspace; off with
+    --no-randomize): each shoe lands within +-jitter m of its layout spot (x and y), turned by up to +-yaw degrees
+    (180 = any direction), and half of the time the two shoes are swapped (the left shoe starts on the right spot and
+    the right one on the left). A draw that would put a shoe over the table edge, into the box or into the other shoe
+    is thrown away and drawn again; the box stays where it is. Same seed, same sequence of tables."""
+
+    SHOES = ("umi_sneaker_L", "umi_sneaker_R")
+    BOX = "umi_brown_box"
+    TABLE_MARGIN, BOX_GAP, SHOE_GAP = 0.01, 0.005, 0.01         # m kept to the table edge / the box / the other shoe
+    TRIES = 500             # (bimanual layout, +-3 cm, any direction: about 1 draw in 6 fits)
+
+    def __init__(self, m, d_start, jitter=0.03, yaw=180.0, swap=True, seed=None):
+        self.m, self.jitter, self.yaw, self.swap = m, float(jitter), math.radians(yaw), bool(swap)
+        self.seed = seed
+        self.rng = np.random.default_rng(seed)
+        self.slots, self.half, self._adr = [], {}, {}
+        for n in self.SHOES:
+            b = m.body(n).id
+            a = m.jnt_qposadr[m.body_jntadr[b]]
+            self._adr[n] = (a, m.jnt_dofadr[m.body_jntadr[b]])
+            x, y, _, qw, qx, qy, qz = d_start.qpos[a:a + 7]
+            self.slots.append((float(x), float(y), math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))))
+            pts = _subtree_corners(m, d_start, n)                            # footprint in the shoe's own frame
+            R, p = d_start.xmat[b].reshape(3, 3), d_start.xpos[b]
+            loc = (pts - p) @ R
+            self.half[n] = np.array([max(-loc[:, 0].min(), loc[:, 0].max()), max(-loc[:, 1].min(), loc[:, 1].max())])
+        t = m.geom("col_umi_table_top_0").id
+        self.table = (d_start.geom_xpos[t][:2].copy(), m.geom_size[t][:2].copy())
+        lo, hi = _subtree_bounds(m, d_start, self.BOX)
+        self.box = ((lo[:2] + hi[:2]) / 2, (hi[:2] - lo[:2]) / 2, 0.0)
+        self.last = None                                          # (swapped, {shoe: (x, y, yaw)}) of the last apply()
+
+    def fits(self, poses):
+        """True if the shoes at `poses` {shoe: (x, y, yaw)} are on the table, clear of the box and of each other."""
+        rects = {n: (np.array(p[:2]), self.half[n], p[2]) for n, p in poses.items()}
+        c, size = self.table
+        for r in rects.values():
+            corners = _rect_corners(*r) - c
+            if np.any(np.abs(corners) > size - self.TABLE_MARGIN) or not _rects_apart(r, self.box, self.BOX_GAP):
+                return False
+        return _rects_apart(rects[self.SHOES[0]], rects[self.SHOES[1]], self.SHOE_GAP)
+
+    def draw(self):
+        """(swapped, {shoe: (x, y, yaw)}): a random start that fits; the layout's own if none fits in TRIES draws."""
+        for _ in range(self.TRIES):
+            swapped = self.swap and self.rng.random() < 0.5
+            slots = self.slots[::-1] if swapped else self.slots
+            poses = {}
+            for n, (x, y, yaw) in zip(self.SHOES, slots):
+                dx, dy, dyaw = self.rng.uniform(-1, 1, 3) * (self.jitter, self.jitter, self.yaw)
+                poses[n] = (x + dx, y + dy, yaw + dyaw)
+            if self.fits(poses):
+                return swapped, poses
+        return False, dict(zip(self.SHOES, self.slots))
+
+    def apply(self, d):
+        """Put the shoes at a new draw in `d` (the height stays; at rest). Returns (swapped, poses)."""
+        self.last = swapped, poses = self.draw()
+        for n, (x, y, yaw) in poses.items():
+            a, v = self._adr[n]
+            d.qpos[a:a + 2] = (x, y)
+            d.qpos[a + 3:a + 7] = (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
+            d.qvel[v:v + 6] = 0.0
+        return self.last
+
+    def describe(self, result=None):
+        """One line about a draw (default: the last one), e.g. for the terminal."""
+        swapped, poses = result or self.last
+        parts = ["shoes swapped (L on the right)" if swapped else "shoes not swapped"]
+        slots = self.slots[::-1] if swapped else self.slots
+        for n, (x, y, yaw), (x0, y0, yaw0) in zip(self.SHOES, (poses[k] for k in self.SHOES), slots):
+            turn = math.degrees((yaw - yaw0 + math.pi) % (2 * math.pi) - math.pi)
+            parts.append(f"{n[-1]} shoe at ({x * 100:+.1f}, {y * 100:+.1f}) cm turned {turn:+.0f} deg")
+        return ", ".join(parts)
+
+
+def _prepare_rokae(m, layout=DEFAULT_LAYOUT, settle_max=3.0):
+    # The UMI room has 24 loose objects (20 are spare shoe/box variants parked metres away) resting in ~600 contacts,
     # which cost ~6 ms per 2 ms step: a third of real time. Asleep, an object costs nothing; it wakes on the step
     # something awake (a gripper, a pushed shoe) touches it. The flag must be set before any MjData is created.
     m.opt.enableflags |= mujoco.mjtEnableBit.mjENBL_SLEEP
     d = mujoco.MjData(m)
     mujoco.mj_resetDataKeyframe(m, d, m.key("home").id)
+    _apply_layout(m, d, layout)
     mujoco.mj_forward(m, d)
     never = sum(1 for t in range(m.ntree) if m.tree_sleep_policy[t] in (mujoco.mjtSleepPolicy.mjSLEEP_AUTO_NEVER,
                                                                          mujoco.mjtSleepPolicy.mjSLEEP_NEVER))
@@ -186,6 +353,14 @@ class SimBridge:
             self._robot_body, self._lift_body = m.body("robot").id, m.body("lift").id
         self._height0 = self._height
         self._start = copy.copy(d)                               # the start state, for reset()
+        self.randomizer = None                                   # a ShoeRandomizer: new shoe poses at every reset()
+        self.last_reset = None                                   # what the last reset() drew (swapped, poses), or None
+
+    def randomize_shoes(self, jitter=0.03, yaw=180.0, swap=True, seed=None):
+        """From now on every reset() (and the first call of it) puts the shoes at a new random start: see
+        ShoeRandomizer. Returns the randomizer."""
+        self.randomizer = ShoeRandomizer(self.m, self._start, jitter=jitter, yaw=yaw, swap=swap, seed=seed)
+        return self.randomizer
 
     def _hold_current_pose(self):
         """Command arrays (mode, q, dq, tau, kp, kd) for the 16 motors that hold the current pose, default gains."""
@@ -194,7 +369,8 @@ class SimBridge:
                     kp=self._kp0.copy(), kd=self._kd0.copy())
 
     def reset(self, time=None):
-        """Put the robot and every object back to the start state and hold the start pose, as at launch.
+        """Put the robot and every object back to the start state and hold the start pose, as at launch; with
+        randomize_shoes() on, the shoes get a new random start instead (self.last_reset says where).
 
         Commands received before the reset are dropped (a client that keeps publishing takes over again).
         The clock is set to `time` (default: unchanged) rather than back to 0, so state ticks and camera frame ids
@@ -204,6 +380,10 @@ class SimBridge:
         t = d.time if time is None else time
         mujoco.mj_copyData(d, self.m, self._start)             # also restores which objects are asleep
         d.time = t
+        self.last_reset = None
+        if self.randomizer is not None:
+            self.last_reset = self.randomizer.apply(d)         # the moved shoes wake up here and settle (<1 s) live
+            mujoco.mj_forward(self.m, d)
         with self._lock:
             self._cmd = self._hold_current_pose()
             self._vel = None

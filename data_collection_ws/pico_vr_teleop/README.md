@@ -21,6 +21,21 @@ Terminal 1, from the project root (`shoe_factory_simulation/`):
 ./rokae_sim.sh --mobile     # or: the version where the base and lift can move
 ```
 
+On the table: the box lengthwise at the back (its long side pointing at the robot, flaps folded down), the left shoe
+in front of it on the robot's left, the right shoe in front of it on its right, both lying crosswise, so each arm
+picks up the shoe on its side and puts it into its half of the box. `--layout original` gives the
+earlier table (the box on the left, both shoes together right of the middle), on which the datasets before
+2026-11-27 were recorded.
+
+**The shoes start somewhere a little different every time**, so the recorded episodes vary: at launch and at every
+**Backspace** in the sim window (the reset between episodes), each shoe lands up to 3 cm from its spot in any
+direction, turned as far as fits (in front of the box there are 23 cm of table, so a shoe lies crosswise, toe left
+or toe right, turned up to about 30 degrees either way), and half of the time the two shoes are swapped (the left
+shoe on the right spot and the right one on the left). The box does not move. The sim's terminal says what each
+table is, e.g. `shoes swapped (L on the right), L shoe at (+17.4, -18.2) cm turned +163 deg, R shoe at ...`. Options:
+`./rokae_sim.sh --no-randomize` (always the exact spots), `--seed 7` (the same tables again), `--shoe-jitter 2
+--shoe-yaw 20 --no-swap` (smaller changes: turns within 20 degrees).
+
 ### Step 2: run `./tele_op.sh`
 
 Terminal 2:
