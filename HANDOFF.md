@@ -60,7 +60,7 @@
 # Requirements:
 #   Blender 3.6.23 in tools/blender-3.6.23-linux-x64/
 #   KTX-Software 4.4.2 in tools/ktx/KTX-Software-4.4.2-Linux-x86_64/
-#   Python 3 with mujoco 3.10–3.11 and numpy 2.x; ffmpeg; Node 22
+#   Python 3 with mujoco 4.1 (Python >= 3.11) and numpy 2.x; ffmpeg; Node 22
 #   Playwright chromium in ~/.cache/ms-playwright (for screenshots and cine)
 
 # Full static-scene bake (preview|medium|final) and publish to the viewer
@@ -100,7 +100,7 @@ ffmpeg -framerate 30 -i /tmp/frames/f%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv4
 `episode.json` is the body poses from the `_poses.json` of a successful run: per frame, `[x,y,z,qw,qx,qy,qz]` per body in the MuJoCo world frame. To refresh it, regenerate it from that file.
 
 **MuJoCo Warp (RL)**
-- Install: create a plain `python3 -m venv .venv`, then `pip install mujoco==3.10.0 mujoco-warp warp-lang`. (Use a plain venv; do not rely on the uv snap.)
+- Install: create a plain `python3.11 -m venv .venv`, then `pip install mujoco==4.1.0 mujoco-warp warp-lang`. (Use a plain venv; do not rely on the uv snap.)
 - Throughput: about 3M steps/s on the lean scene.
 - The batch renderer needs `refit_bvh()` before rendering, and `get_rgb` takes the index among the *active* cameras.
 
@@ -143,7 +143,7 @@ ffmpeg -framerate 30 -i /tmp/frames/f%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv4
   RL and render packages, the final recordings and the published viewer assets. Old bakes, debug output, logs, backups
   and `node_modules` were left out on purpose.
 - Tools are in place: Blender 3.6.23 in `test/tools/blender-3.6.23-linux-x64/` and KTX-Software 4.4.2 in `test/tools/ktx/`.
-- Not set up yet: a Python environment (mujoco 3.10-3.11, numpy 2.x; plus mujoco-warp and warp-lang for RL), Node 22 with
+- Not set up yet: a Python environment (mujoco 4.1 on Python >= 3.11, numpy 2.x; plus mujoco-warp and warp-lang for RL), Node 22 with
   `npm ci` in `test/sim/web`, Playwright chromium for `shot.mjs` / `cine.mjs`, ffmpeg.
 - `test/sim/robot/robot_abs.xml` and `ref_assembly.xml` are generated files that were not copied: run
   `python3 assemble_ref.py` in `test/sim/robot` before `build_scene.py`.

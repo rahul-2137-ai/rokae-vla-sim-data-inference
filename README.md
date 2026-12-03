@@ -19,17 +19,36 @@ git clone --recursive https://github.com/rahul-2137-ai/rokae-vla-sim-data-infere
 git submodule update --init
 ```
 
-## Setup (Python 3.10)
+## Setup
+
+The simulation runs MuJoCo 4.1 on Python 3.11. The data collection / inference environment stays on Python 3.10.
 
 ```bash
-# simulation environment
-python3.10 -m venv .venv
-.venv/bin/pip install mujoco==3.10.0 cyclonedds==0.10.2 pyzmq numpy scipy opencv-python-headless pillow pytest
+# simulation environment (MuJoCo 4 needs Python >= 3.11)
+tools/build_cyclonedds_wheel.sh     # once: cyclonedds 0.10.2 for Python 3.11, written to .wheels/ (see the script)
+python3.11 -m venv .venv
+.venv/bin/pip install .wheels/cyclonedds-0.10.2-*.whl
+.venv/bin/pip install mujoco==4.1.0 pyzmq numpy scipy opencv-python-headless pillow pytest
 .venv/bin/pip install -e robot_sdk_python
 
 # data collection / inference environment (tele_op.sh, replay.sh, run_inference.sh install the rest on first run)
 python3.10 -m venv data_collection_ws/.venv
 ```
+
+### MuJoCo 4 migration
+
+The sim moved from MuJoCo 3.10 (Python 3.10) to MuJoCo 4.1 (Python 3.11). No simulation code or MJCF changes were
+needed: the APIs the sim uses (`mj_step`, `mj_forward`, `mjv_updateScene`, `mjr_render`, `Renderer`, ...) behave the same.
+
+- **Why the cyclonedds wheel:** MuJoCo 4 needs Python >= 3.11, but cyclonedds 0.10.2 (the version robot_sdk and all
+  clients speak) has no wheel for 3.11, and cyclonedds 11 does not talk to 0.10.x. `tools/build_cyclonedds_wheel.sh`
+  builds 0.10.2 from source with type/topic discovery on, and bundles its own `libddsc` so a system copy is not loaded.
+- **Checked on 4.1:** `umi_env/sim/robot_rokae/test_ar5.py` and `test_rokae_scene.py` run cleanly (home-hold drift ~8e-7),
+  and `robot_sdk_python` tests pass. The same 2000-step rollout of `scene_rokae.xml` matches 3.10 (same contact count,
+  joint drift within 0.1 %), and runs about 2.5x faster (~6.2k vs ~2.3k steps/s).
+- **Rolling back:** keep a MuJoCo 3 environment next to the new one (`.venv-*/` is git-ignored), e.g.
+  `python3.10 -m venv .venv-py310-mujoco3 && .venv-py310-mujoco3/bin/pip install mujoco==3.10.0 cyclonedds==0.10.2 ...`
+- The data collection / inference environment (`data_collection_ws/.venv`) is unchanged and still runs Python 3.10.
 
 Teleop also needs the XRoboToolkit PC service (`/opt/apps/roboticsservice`) and `ffmpeg` for `--data`; see
 [data_collection_ws/pico_vr_teleop/README.md](data_collection_ws/pico_vr_teleop/README.md).

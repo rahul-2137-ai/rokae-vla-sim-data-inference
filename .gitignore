@@ -5,6 +5,8 @@
 
 # ---- Python / Node environments and caches -------------------------------------------------------------------------
 .venv/
+.venv-*/
+.wheels/
 __pycache__/
 *.py[cod]
 .pytest_cache/

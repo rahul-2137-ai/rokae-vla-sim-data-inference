@@ -1,6 +1,6 @@
 # ROKAE AR5 arms for the shoe-packaging sim
 
-This folder adds a MuJoCo 3.10 model of the ROKAE Humanoid Force-Controlled Arm AR, 5 kg version (AR5), as a single arm and as
+This folder adds a MuJoCo model (built with 3.10, runs on 4.1) of the ROKAE Humanoid Force-Controlled Arm AR, 5 kg version (AR5), as a single arm and as
 a dual-arm LinearBot variant that replaces the two Nero arms. It is self-contained. Nothing outside this folder was modified:
 the existing robot, the scene, collect*/ and /mnt/drive2 data are only read.
 
