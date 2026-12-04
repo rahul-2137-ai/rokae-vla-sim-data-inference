@@ -1,22 +1,30 @@
 #!/usr/bin/env bash
-# ROKAE AR5 dual-arm robot in the UMI table room (umi_env/sim/physics_v2), driven through robot_sdk:
+# ROKAE AR5 dual-arm robot in the UMI table room (umi_env/sim/physics_v3, built from physics_v2), driven through robot_sdk:
 #   publishes rt/low_state, rt/gripper_state, rt/base_state (250 Hz) on DDS domain 1, interface lo
 #   listens to rt/low_cmd, rt/gripper_cmd (and rt/cmd_vel, rt/control_height with --mobile)
 #   streams umi_head_cam (the UMI head camera), left_hand_cam, right_hand_cam at 640x480, 30 fps on zmq
 #   tcp://127.0.0.1:5555
 #
 #   ./rokae_sim.sh               # with the MuJoCo viewer; base and lift fixed (the scene used for data collection)
-#                                # table: the box lengthwise at the back, the left shoe in front of it on the left, the
-#                                # right shoe on the right (each arm picks up the shoe on its side, puts it in the box)
-#                                # every launch and every Backspace in the viewer gives a new random table: each shoe
-#                                # up to 3 cm from its spot, turned as far as fits (crosswise +-30 deg, toe left or
-#                                # right), the two shoes swapped half the time
-#   ./rokae_sim.sh --no-randomize      # the shoes always exactly at their spots
-#   ./rokae_sim.sh --seed 7            # the same sequence of random tables every time
-#   ./rokae_sim.sh --shoe-jitter 2 --shoe-yaw 20 --no-swap   # smaller changes (turns within 20 deg), no swapping
-#   ./rokae_sim.sh --layout original   # the earlier table: the box on the left, both shoes right of the middle
+#                                # table: the box on the left, lengthwise (long side pointing at the robot, lid on its
+#                                # inner side), both shoes on the right; the shoes always start at the same spots
+#                                # (Backspace in the viewer puts everything back there)
+#                                # the box is the real shoe box (30.5 x 18 x 11.5 cm, 148 g, photo print), segmented:
+#                                # rigid strips on fitted spring hinges (the team's box from sim_tests, umi_env/sim/physics_v3);
+#                                # real time; the scene runs integrator discrete, no noslip. Ctrl + right-drag on the box in
+#                                # the viewer pulls it like a hand
+#   ./rokae_sim.sh --box-type max      # the worn box: lid and flaps lie flat (the back flap reaches past the table edge)
+#   ./rokae_sim.sh --box shell         # the real box as one bendable cardboard shell (umi_env/sim/real_box)
+#   ./rokae_sim.sh --box shell --box-mesh 20 --time-scale 0.2   # ... at the mesh tested in sim_tests, in slow motion
+#   ./rokae_sim.sh --box old           # the earlier box: rigid walls on hinges, flaps folded down (noslip grasping)
+#   ./rokae_sim.sh --randomize         # random shoe starts: each shoe up to 3 cm from its spot, turned as far as
+#                                      # fits, the two swapped half the time; a new table at every Backspace
+#   ./rokae_sim.sh --randomize --seed 7   # the same sequence of random tables every time
+#   ./rokae_sim.sh --randomize --shoe-jitter 2 --shoe-yaw 20 --no-swap   # smaller changes, no swapping
+#   ./rokae_sim.sh --layout bimanual   # the box lengthwise in the middle at the back, one shoe on each side
+#   ./rokae_sim.sh --layout original   # the box at the back on the left, across the table
 #   ./rokae_sim.sh --headless    # no window
-#   ./rokae_sim.sh --mobile      # AR5 version with a moving base and lift
+#   ./rokae_sim.sh --mobile      # AR5 version with a moving base and lift (earlier box, or --box shell)
 #   ./rokae_sim.sh --show-ui     # viewer with MuJoCo's option panels (or press Tab / Shift+Tab in the window)
 #   ./rokae_sim.sh --help        # every option (camera port, DDS domain, ...)
 #

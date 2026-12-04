@@ -3,7 +3,9 @@
     cd test/sim/sdk_bridge
     ../../../.venv/bin/python run_sim.py              # Nero arms in the shoe factory, with the MuJoCo viewer
     ../../../.venv/bin/python run_sim.py --headless   # no window
-    ../../../.venv/bin/python run_sim.py --robot rokae            # ROKAE AR5 arms in the UMI table room
+    ../../../.venv/bin/python run_sim.py --robot rokae            # ROKAE AR5 arms in the UMI table room, real box (segmented)
+    ../../../.venv/bin/python run_sim.py --robot rokae --box shell   # ... the real box as one bendable cardboard shell
+    ../../../.venv/bin/python run_sim.py --robot rokae --box old     # ... the earlier rigid box
     ../../../.venv/bin/python run_sim.py --robot rokae --mobile   # ... with a moving base and lift
 (rokae_sim.sh in the project root runs the ROKAE version.)
 
@@ -15,6 +17,8 @@ with --robot rokae umi_head_cam (the UMI head camera) instead of head_cam
 """
 import argparse
 import math
+import os
+import sys
 import threading
 import time
 
@@ -25,7 +29,9 @@ from robot_sdk.robot_config import SIM_DOMAIN_ID, SIM_INTERFACE        # the sam
 from robot_sdk.camera import DEFAULT_HOST, DEFAULT_PORT, FPS, HEIGHT, WIDTH
 from robot_sdk.core.channel import ChannelFactoryInitialize
 from camera_server import CAMERAS_BY_ROBOT, CameraServer
-from sim_bridge import DEFAULT_LAYOUT, DEFAULT_SCENES, ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, SimBridge, load_sim
+import real_box
+from sim_bridge import (BOX_TYPES, BOXES, DEFAULT_BOX, DEFAULT_BOX_TYPE, DEFAULT_LAYOUT, DEFAULT_SCENES, PHYSICS_V3,
+                        ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, SEG_ROOT, SimBridge, load_sim, rokae_box_scene)
 
 ROBOT_TITLES = {"nero": "LinearBot + Nero arms (shoe factory)", "rokae": "LinearBot + ROKAE AR5 arms (UMI table room)"}
 
@@ -36,24 +42,46 @@ def main():
                     help="nero: Nero arms in the shoe factory (default); rokae: ROKAE AR5 arms in the UMI table room")
     ap.add_argument("--mobile", action="store_true",
                     help="rokae only: the version with a moving base and lift (default: base and lift fixed in place)")
-    ap.add_argument("--scene", default=None, help="MuJoCo scene file (default: the robot's scene)")
+    ap.add_argument("--scene", default=None, help="MuJoCo scene file (default: the robot's scene; overrides --box)")
     ap.add_argument("--layout", choices=list(ROKAE_LAYOUTS), default=DEFAULT_LAYOUT,
-                    help="rokae only: where the objects start on the table. bimanual (default): the box lengthwise "
-                         "at the back (flaps folded down), the left shoe in front of it on the left, the right shoe in "
-                         "front of it on the right, for both arms; "
-                         "original: the box on the left, both shoes together right of the middle (the layout the "
-                         "datasets before 2026-11-27 were recorded in)")
-    rnd = ap.add_argument_group("random shoe starts (rokae only): at launch and at every Backspace in the viewer, each "
+                    help="rokae only: where the objects start on the table. box_left (default): the box on the left, "
+                         "lengthwise (long side pointing at the robot, lid on its inner side), both shoes together on the "
+                         "right; original: the box at the back on the left, across the table, both shoes in front, right "
+                         "of the middle; bimanual: the box lengthwise "
+                         "at the back, the left shoe in front of it on the left, the right shoe in front of it on the "
+                         "right, for both arms")
+    rnd = ap.add_argument_group("random shoe starts (rokae only, off by default): with --randomize, at launch and at "
+                                "every Backspace in the viewer, each "
                                 "shoe starts within --shoe-jitter cm of its layout spot, turned as far as fits on the "
                                 "table (up to --shoe-yaw degrees), and the two shoes are swapped half of the time (the "
                                 "box stays)")
-    rnd.add_argument("--no-randomize", action="store_true", help="the shoes always start exactly at their layout spots")
+    rnd.add_argument("--randomize", action="store_true",
+                     help="random shoe starts (default: the shoes always start exactly at their layout spots)")
+    rnd.add_argument("--no-randomize", action="store_true", help=argparse.SUPPRESS)   # the default now; kept for old scripts
     rnd.add_argument("--shoe-jitter", type=float, default=3.0, help="cm, each way (default %(default)s)")
     rnd.add_argument("--shoe-yaw", type=float, default=180.0,
                      help="degrees, each way (default %(default)s = any direction; e.g. 20 = nearly as laid out)")
     rnd.add_argument("--no-swap", action="store_true", help="never swap the two shoes")
     rnd.add_argument("--seed", type=int, default=None, help="random seed: the same seed gives the same sequence of "
                                                            "tables (default: different every launch)")
+    ap.add_argument("--box", choices=BOXES, default=DEFAULT_BOX,
+                    help="rokae only, the box on the table (all: the real shoe box, 30.5 x 18 x 11.5 cm, 148 g, photo print, "
+                         "except old). seg (default): rigid strips on fitted spring hinges, real time (umi_env/sim/physics_v3, "
+                         "from sim_tests). shell: one bendable cardboard shell, flaps fold and spring back (real_box.py). "
+                         "old: the earlier rigid box with its flaps folded down. seg and shell run integrator 'discrete' "
+                         "without noslip; old runs implicitfast with noslip")
+    ap.add_argument("--box-type", choices=BOX_TYPES, default=DEFAULT_BOX_TYPE,
+                    help="--box seg: the box's open angles: min (new box, lid 80 deg, default) or max (worn box, lid 220 "
+                         "deg, flaps flat: in the bimanual layout the back flap reaches past the table edge)")
+    ap.add_argument("--box-mesh", type=float, default=real_box.MESH * 1000,
+                    help="--box shell: mesh size in mm (default %(default)g; 20 = as tested in sim_tests, but ~5x slower "
+                         "than real time while the box is touched: use with --time-scale 0.2)")
+    ap.add_argument("--time-scale", type=float, default=1.0,
+                    help="sim seconds per wall-clock second (default %(default)s). If the sim cannot keep up it runs as "
+                         "fast as it can and prints the speed reached. Robot state and camera frames are stamped in sim time")
+    ap.add_argument("--normal-grab", action="store_true",
+                    help="viewer: MuJoCo's usual Ctrl+right-drag pull (default: on the real box the pull acts like a hand "
+                         "holding the whole box; MuJoCo's own pull is too weak to move it)")
     ap.add_argument("--domain", type=int, default=SIM_DOMAIN_ID, help="DDS domain id (default %(default)s)")
     ap.add_argument("--interface", default=SIM_INTERFACE, help="network interface (default %(default)s)")
     ap.add_argument("--headless", action="store_true", help="run without the viewer window")
@@ -80,16 +108,29 @@ def main():
         ap.error("--mobile is for --robot rokae (the Nero scene always has a moving base)")
     if args.layout != DEFAULT_LAYOUT and args.robot != "rokae":
         ap.error("--layout is for --robot rokae")
+    if args.box != DEFAULT_BOX and args.robot != "rokae":
+        ap.error("--box is for --robot rokae")
+    if args.time_scale <= 0:
+        ap.error("--time-scale must be > 0")
     rc = load_robot_config(args.robot)
-    scene = args.scene or (ROKAE_MOBILE_SCENE if args.mobile else DEFAULT_SCENES[args.robot])
+    box = args.box if args.robot == "rokae" else None
+    if args.mobile and box == "seg":
+        box = "old"                  # the segmented box is built for the fixed-base scene only (physics_v3)
+        print("note: --mobile has no segmented-box scene; using the earlier box (--box shell also works with --mobile)")
+    if args.robot == "rokae" and not args.mobile:
+        scene = args.scene or rokae_box_scene(box, args.box_type)
+    else:
+        scene = args.scene or (ROKAE_MOBILE_SCENE if args.mobile else DEFAULT_SCENES[args.robot])
+    time_scale = args.time_scale
 
     ChannelFactoryInitialize(args.domain, args.interface)
     print(f"loading {ROBOT_TITLES[args.robot]} ...", flush=True)
-    m, d = load_sim(scene, robot=args.robot, layout=args.layout)
+    m, d = load_sim(scene, robot=args.robot, layout=args.layout, box=box if box == "shell" else None,
+                    box_mesh=args.box_mesh / 1000)
     if args.fast:
         m.opt.noslip_iterations = 0; m.opt.cone = mujoco.mjtCone.mjCONE_PYRAMIDAL; m.opt.impratio = 1
     bridge = SimBridge(m, d, rc)
-    if args.robot == "rokae" and not args.no_randomize:
+    if args.robot == "rokae" and args.randomize and not args.no_randomize:
         bridge.randomize_shoes(jitter=args.shoe_jitter / 100, yaw=args.shoe_yaw, swap=not args.no_swap, seed=args.seed)
         bridge.reset()                                            # the first random table (the clock stays at 0)
     bridge.start_dds()
@@ -98,9 +139,26 @@ def main():
     print(f"  DDS domain {args.domain} on '{args.interface}' | state at {1 / (every * m.opt.timestep):.0f} Hz")
     print(f"  publishes : {rc.TOPIC_LOW_STATE}, {rc.TOPIC_GRIPPER_STATE}, {rc.TOPIC_BASE_STATE}")
     if args.robot == "rokae":
-        print(f"  layout    : {args.layout}" + (" - the box lengthwise at the back, the left shoe in front of it on the "
-                                                 "left, the right shoe on the right" if args.layout == "bimanual" else
-                                                 " - the box on the left, both shoes right of the middle"))
+        print(f"  layout    : {args.layout} - " + {
+            "box_left": "the box on the left, lengthwise (lid on its inner side), both shoes on the right",
+            "original": "the box at the back on the left, across the table, both shoes in front on the right",
+            "bimanual": "the box lengthwise at the back, the left shoe in front of it on the left, the right shoe on "
+                        "the right"}[args.layout])
+        physics = (f"integrator {mujoco.mjtIntegrator(m.opt.integrator).name[6:].lower()}, "
+                   f"noslip {m.opt.noslip_iterations}")
+        if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, SEG_ROOT) >= 0:
+            seg = m.body(SEG_ROOT).id
+            grams = (m.body_subtreemass[seg] + m.body_subtreemass[m.body("umi_brown_box").id]) * 1000
+            print(f"  box       : the real shoe box, segmented ({args.box_type}: "
+                  f"{'new box, lid 80 deg' if args.box_type == 'min' else 'worn box, lid 220 deg'}, {grams:.0f} g); "
+                  f"{physics}")
+        elif real_box.flex_id(m) >= 0:
+            print(f"  box       : the real shoe box, bendable cardboard shell ({args.box_mesh:g} mm mesh, "
+                  f"{m.flex_vertnum[real_box.flex_id(m)]} points, {m.body_mass[real_box.bodies(m)].sum() * 1000:.0f} g); "
+                  f"{physics}")
+        else:
+            print(f"  box       : the earlier rigid box with hinged flaps; {physics}")
+        print(f"  scene     : {os.path.relpath(scene)} | sim speed target {time_scale:g}x real time")
         if bridge.randomizer is not None:
             r = bridge.randomizer
             turn = "any direction" if r.yaw >= math.pi - 1e-9 else f"+-{math.degrees(r.yaw):g} deg"
@@ -109,7 +167,7 @@ def main():
                   f" (seed {r.seed if r.seed is not None else 'random'}); Backspace in the viewer draws a new table")
             print(f"              now: {r.describe()}")
         else:
-            print("  shoes     : always at their layout spots (--no-randomize)")
+            print("  shoes     : always at their layout spots (--randomize for random starts)")
     if bridge.mobile:
         print(f"  listens to: {rc.TOPIC_LOW_CMD}, {rc.TOPIC_GRIPPER_CMD}, {rc.TOPIC_CMD_VEL}, {rc.TOPIC_CONTROL_HEIGHT}")
     else:
@@ -123,19 +181,44 @@ def main():
         cams.start()
         print(f"  cameras   : {', '.join(rc.CAMERA_NAMES)} | {WIDTH}x{HEIGHT} {args.cam_encoding} "
               f"at {args.cam_fps:g} fps | zmq tcp://{args.cam_host}:{args.cam_port}")
+    grab = None
+    if not args.headless and not args.normal_grab and args.robot == "rokae":
+        if PHYSICS_V3 not in sys.path:
+            sys.path.insert(0, PHYSICS_V3)
+        from grab import HandGrab                                   # Ctrl+right-drag on the box pulls like a hand
+        if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, SEG_ROOT) >= 0:
+            grab = HandGrab(m)                                      # pieces rbox_*, name holder umi_brown_box
+        elif real_box.flex_id(m) >= 0:
+            grab = HandGrab(m, prefix=real_box.NAME, holder="")     # shell vertices umi_brown_box_<i>
+        if grab is not None and not grab.box.size:
+            grab = None
     if not args.headless:
         print("  viewer    : Backspace puts the robot and objects back at their start pose | "
-              "Tab / Shift+Tab show the option panels")
+              "Tab / Shift+Tab show the option panels"
+              + (" | Ctrl+right-drag on the box pulls it like a hand" if grab is not None else ""))
     print("  Ctrl+C to stop", flush=True)
+
+    def wait_for_camera():
+        """slow motion: before a new camera capture slot begins, let the render thread take the previous capture
+        (otherwise frames are dropped: the render thread runs in wall time)"""
+        if cams is None or time_scale >= 1.0 or int(d.time * cams.fps + 1e-6) == cams._last_fid:
+            return
+        t0 = time.perf_counter()
+        while cams._new.is_set() and time.perf_counter() - t0 < 1.0:
+            time.sleep(0.0005)
 
     def loop(viewer):
         step, t_wall0, t_sim0, last_sync, last_warn = 0, time.perf_counter(), d.time, 0.0, 0.0
+        rep_wall, rep_sim = time.perf_counter(), d.time                # for the achieved-speed report
         t_start_sim = d.time                     # for --duration (t_sim0 is re-based whenever the sim falls behind)
         t_start, last_cam_check = time.perf_counter(), time.perf_counter()
         while viewer is None or viewer.is_running():
+            if grab is not None:
+                grab.from_viewer(d, viewer.perturb)
             bridge.apply()
             mujoco.mj_step(m, d)
             if cams is not None:
+                wait_for_camera()
                 cams.maybe_capture(d)
             step += 1
             if step % every == 0:
@@ -162,13 +245,19 @@ def main():
                         print("viewer reset: robot and objects are back at their start pose", flush=True)
             if args.duration and d.time - t_start_sim >= args.duration:
                 break
-            ahead = (d.time - t_sim0) - (now - t_wall0)        # keep sim time in step with wall-clock time
-            if ahead > 0.5:                                    # the clock jumped: re-base instead of sleeping it off
+            if time_scale != 1.0 and now - rep_wall >= 10.0:  # achieved speed over the last 10 s of wall time
+                achieved = (d.time - rep_sim) / (now - rep_wall)
+                if achieved < 0.95 * time_scale:
+                    print(f"sim speed: {achieved:.3f}x real time (target {time_scale:g}x): running as fast as it can",
+                          flush=True)
+                rep_wall, rep_sim = now, d.time
+            ahead = (d.time - t_sim0) - time_scale * (now - t_wall0)   # keep sim time at time_scale x wall-clock time
+            if ahead > 0.5 * time_scale:                       # the clock jumped: re-base instead of sleeping it off
                 t_wall0, t_sim0 = now, d.time
             elif ahead > 0:
-                time.sleep(ahead)
-            elif ahead < -0.25:
-                if now - last_warn > 10:
+                time.sleep(ahead / time_scale)
+            elif ahead < -0.25 * time_scale:
+                if now - last_warn > 10 and time_scale == 1.0:
                     print("warning: simulation is running slower than real time (try --fast or --headless)", flush=True)
                     last_warn = now
                 t_wall0, t_sim0 = now, d.time

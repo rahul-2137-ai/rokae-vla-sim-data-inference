@@ -1,0 +1,214 @@
+{
+ "_comment": "Tier T (fast hinge box) crease values for umi_brown_box, FITTED TO THE TIER F SHELL BOX, not to real data. Re-run experiments/T008-box/fit_tierT.py after the cardboard card is refitted (T009).",
+ "card_version": 1,
+ "fitted_to": {
+  "tier_F_card": "params/cards/cardboard_TEMPLATE.json",
+  "box": "params/boxes/umi_brown_box.json",
+  "shell_mesh_m": 0.025,
+  "targets": "experiments/T008-box/results/box_tests_shell_2ms.json",
+  "tests": "flap bend 60 deg and release; wall push 5 N at the rim; box held down by a 5 kg weight"
+ },
+ "model": "MuJoCo 4.0.1 hinge joints of the physics_v2 box: flap crease = spring + springyield (ideal elasto-plastic), wall crease = spring; integrator discrete, noslip 0",
+ "iterations": 2,
+ "fit_error_pct": {
+  "umi_brown_box_flap0": {
+   "moment_pct": 0.22,
+   "spring_back_pct": -0.822
+  },
+  "umi_brown_box_flap1": {
+   "moment_pct": 0.001,
+   "spring_back_pct": 0.0
+  },
+  "umi_brown_box_flap2": {
+   "moment_pct": -0.001,
+   "spring_back_pct": -0.0
+  },
+  "umi_brown_box_flap3": {
+   "note": "no valid shell target (the box lifts when this flap is folded back up): values copied from umi_brown_box_flap2"
+  },
+  "umi_brown_box_wall2": {
+   "deflection_pct": 3.369
+  },
+  "umi_brown_box_wall1": {
+   "deflection_pct": 947.799,
+   "abs_error_mm": 0.111,
+   "note": "target is below what the hinge box can show: its rim moves about 0.1 mm from the box rocking on its table contact; stiffness kept analytic"
+  },
+  "umi_brown_box_wall4": {
+   "deflection_pct": 607.968,
+   "abs_error_mm": 0.114,
+   "note": "target is below what the hinge box can show: its rim moves about 0.1 mm from the box rocking on its table contact; stiffness kept analytic"
+  },
+  "umi_brown_box_wall3": {
+   "deflection_pct": 131.447,
+   "abs_error_mm": 0.114,
+   "note": "target is below what the hinge box can show: its rim moves about 0.1 mm from the box rocking on its table contact; stiffness kept analytic"
+  }
+ },
+ "substituted_targets": {
+  "umi_brown_box_flap3": "umi_brown_box_flap2"
+ },
+ "joints": {
+  "umi_brown_box_flap0": {
+   "stiffness": {
+    "value": 13.905911611793895,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "springyield": {
+    "value": 0.18245366588260042,
+    "units": "rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 0.6952955805896948,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   },
+   "frictionloss": {
+    "value": 0.0,
+    "units": "N.m",
+    "source": "not fitted: 0, the plastic spring carries the holding moment"
+   },
+   "springref": {
+    "value": 0.0,
+    "units": "rad",
+    "source": "0: the v2 value pre-compensated the gravity sag of the 0.08 N.m/rad spring; with the fitted stiffness the sag is below 0.1 deg"
+   }
+  },
+  "umi_brown_box_flap1": {
+   "stiffness": {
+    "value": 12.29557284461427,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "springyield": {
+    "value": 0.3004415684626402,
+    "units": "rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 0.6147786422307135,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   },
+   "frictionloss": {
+    "value": 0.0,
+    "units": "N.m",
+    "source": "not fitted: 0, the plastic spring carries the holding moment"
+   },
+   "springref": {
+    "value": 0.0,
+    "units": "rad",
+    "source": "0: the v2 value pre-compensated the gravity sag of the 0.08 N.m/rad spring; with the fitted stiffness the sag is below 0.1 deg"
+   }
+  },
+  "umi_brown_box_flap2": {
+   "stiffness": {
+    "value": 16.58224336701962,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "springyield": {
+    "value": 0.30389313326631345,
+    "units": "rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 0.829112168350981,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   },
+   "frictionloss": {
+    "value": 0.0,
+    "units": "N.m",
+    "source": "not fitted: 0, the plastic spring carries the holding moment"
+   },
+   "springref": {
+    "value": 0.0,
+    "units": "rad",
+    "source": "0: the v2 value pre-compensated the gravity sag of the 0.08 N.m/rad spring; with the fitted stiffness the sag is below 0.1 deg"
+   }
+  },
+  "umi_brown_box_flap3": {
+   "stiffness": {
+    "value": 16.58224336701962,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "springyield": {
+    "value": 0.30389313326631345,
+    "units": "rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 0.829112168350981,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   },
+   "frictionloss": {
+    "value": 0.0,
+    "units": "N.m",
+    "source": "not fitted: 0, the plastic spring carries the holding moment"
+   },
+   "springref": {
+    "value": 0.0,
+    "units": "rad",
+    "source": "0: the v2 value pre-compensated the gravity sag of the 0.08 N.m/rad spring; with the fitted stiffness the sag is below 0.1 deg"
+   }
+  },
+  "umi_brown_box_wall2": {
+   "stiffness": {
+    "value": 271.31955170024094,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 3.3914943962530115,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   }
+  },
+  "umi_brown_box_wall1": {
+   "stiffness": {
+    "value": 4605.404892438763,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 57.56756115548454,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   }
+  },
+  "umi_brown_box_wall4": {
+   "stiffness": {
+    "value": 2875.3579307640985,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 35.94197413455123,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   }
+  },
+  "umi_brown_box_wall3": {
+   "stiffness": {
+    "value": 621.7224771994352,
+    "units": "N.m/rad",
+    "source": "fitted to the shell box (T008 step 6)"
+   },
+   "damping": {
+    "value": 7.771530964992939,
+    "units": "N.m.s/rad",
+    "source": "not fitted: v2 value scaled with stiffness (same time constant); assumed"
+   }
+  }
+ },
+ "limits": [
+  "one stiffness per wall cannot reproduce the shell's panel bending or its dependence on where the wall is pushed",
+  "flap rest angle shifts by plastic yield only at the crease; panels stay rigid",
+  "collect4/episode_v2.py pre-loads flap springs through qpos_spring, which a plastic joint ignores after reset (its reference lives in mjData.plastic): episodes with this card need the adapter to set d.plastic"
+ ]
+}

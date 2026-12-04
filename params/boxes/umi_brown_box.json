@@ -1,0 +1,25 @@
+{
+ "_comment": "Geometry of the brown box. FROM THE SIM ASSET (physics_v2 build); TO BE REPLACED BY ON-SITE MEASUREMENTS. Units: m, kg, deg. Box frame: origin at the centre of the floor's underside, x = long side, z = up.",
+ "name": "umi_brown_box",
+ "source": "rokae_sim/umi_env/sim/physics_v2/build_fixed/scene.xml (colliders colh_umi_brown_box_*, joints) and build_report.json (flaps); read 2026-11-27",
+ "outer_length_x": {"value": 0.300, "units": "m", "source": "floor collider w0: x -150..150 mm"},
+ "outer_width_y": {"value": 0.225, "units": "m", "source": "floor collider w0: y -112.5..112.5 mm"},
+ "wall_height": {"value": 0.104, "units": "m", "source": "wall colliders: z 0..104 mm above the wall base at z = 1 mm; rim at z = 0.105"},
+ "wall_base_z": {"value": 0.001, "units": "m", "source": "wall body z"},
+ "wall_mid_x": {"value": 0.1487, "units": "m", "source": "wall1/wall2 body x (mid-surface of the 2.6 mm collider)"},
+ "wall_mid_y": {"value": 0.1113, "units": "m", "source": "wall3/wall4 body y"},
+ "board_thickness_collider": {"value": 0.0026, "units": "m", "source": "collider thickness; physics_v2 README says 3 mm board (assumed)"},
+ "floor": {"size_xy": [0.300, 0.225], "thickness": 0.0026, "mass": 0.0405, "source": "collider w0; mass = 0.6 kg/m2 x area"},
+ "areal_density": {"value": 0.6, "units": "kg/m^2", "source": "physics_v2 build_report params.flap.areal_density (assumed)"},
+ "subtree_mass": {"value": 0.1719, "units": "kg", "source": "model, sum of all parts (assumed density)"},
+ "flap_angle_convention": "angle 0 = straight up, 90 = flat outwards, 180 = down along the outside of the wall; hinge joint q (rad) -> angle_deg = rest_angle_deg + sign * degrees(q)",
+ "flaps": [
+  {"name": "umi_brown_box_flap0", "side": "+x", "wall": "umi_brown_box_wall2", "width": 0.215, "length": 0.1075, "rest_angle_deg": 10.0, "sign": 1.0, "mass": 0.0139},
+  {"name": "umi_brown_box_flap1", "side": "-x", "wall": "umi_brown_box_wall1", "width": 0.215, "length": 0.1075, "rest_angle_deg": 100.0, "sign": -1.0, "mass": 0.0139},
+  {"name": "umi_brown_box_flap2", "side": "+y", "wall": "umi_brown_box_wall4", "width": 0.290, "length": 0.1085, "rest_angle_deg": 95.0, "sign": -1.0, "mass": 0.0189},
+  {"name": "umi_brown_box_flap3", "side": "-y", "wall": "umi_brown_box_wall3", "width": 0.290, "length": 0.1065, "rest_angle_deg": 160.0, "sign": 1.0, "mass": 0.0185}
+ ],
+ "creases_hinge_model_v2": {"flap": {"stiffness_Nm_per_rad": 0.08, "damping": 0.004, "frictionloss": 0.008, "armature": 2e-05}, "wall": {"stiffness_Nm_per_rad": 20.0, "damping": 0.25, "range_rad": 0.2, "armature": 0.002}, "source": "scene.xml joints (assumed, physics_v2 README)"},
+ "shell_mesh": {"element_size": 0.025, "flap_width_mode": "exact", "note": "T008: 25 mm is the mesh used in the robot scene (12.5 mm costs 63 ms per step, 25 mm 5 ms; experiments/T008-box/logs/exp_world_shell.log). T006: results depend on mesh size; a material card is only valid with the mesh it was fitted on"},
+ "to_measure_on_site": ["outer length, width, height (mm)", "board thickness (stack of 5 strips)", "each flap: width, length, slot width at the corners", "flap rest angles as the box stands on the table", "empty box mass (g)", "flute direction on walls and flaps"]
+}

@@ -1,0 +1,19 @@
+{
+  "box": "real brown box 1 (Aaptus footwear shoe box, tuck-top mailer with crash-lock bottom)",
+  "measured_by": "user (on site), 2026-11-28",
+  "scale_resolution_g": 1,
+  "total_mass_g": 150,
+  "face_mass_g": {
+    "bottom_incl_crash_lock_flaps": {"value": 40, "photo": "bottom_face_w_40gm.jpg"},
+    "long_side_each (front, back)": {"value": 20, "photo": "long_side_face_w_20gm.jpg"},
+    "short_side_each (+x, -x)": {"value": 10, "photo": "sort_side_face_w_10gm.jpg"},
+    "lid_without_tuck_flap": {"value": 30, "photo": "top_lid_without_flap_w_30gm.jpg"},
+    "tuck_flap": {"value": 6, "photo": "top_lid_flap_w_6gm.jpg"},
+    "dust_flap_each": {"value": 6, "photo": "side_dust_flap_w_6gm.jpg"}
+  },
+  "sum_of_faces_g": 148,
+  "unaccounted_g": {"value": 2, "note": "probably the glued/stapled manufacturer joint; within the 1 g scale resolution"},
+  "geometry_cm": {"L": 30.5, "B": 18, "H": 11.5, "t_mm": 2.5, "dust_flap": "18 x 8 (trapezoid in reality)", "tuck_flap": "3.2 deep, 30.5 at fold -> 27.5 at tip", "lid": "30.5 x 18"},
+  "printed_marking": "12x7x4.3#1.2 (inches: 30.5 x 17.8 x 10.9 cm, nominal size)",
+  "assumption": "both long sides weigh the same (one weighed), both short sides the same, both dust flaps the same"
+}

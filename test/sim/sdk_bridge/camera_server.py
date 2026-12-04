@@ -121,6 +121,8 @@ class CameraServer:
                     fid, tick, qpos = self._snap
                 data.qpos[:] = qpos
                 mujoco.mj_kinematics(m, data); mujoco.mj_comPos(m, data); mujoco.mj_camlight(m, data)
+                if m.nflex:                     # flex vertices (the real shell box) are not placed by mj_kinematics
+                    mujoco.mj_flex(m, data)
                 for name, cam_id in self._cam_ids.items():
                     cam.fixedcamid = cam_id
                     mujoco.mjv_updateScene(m, data, opt, None, cam, mujoco.mjtCatBit.mjCAT_ALL, scn)

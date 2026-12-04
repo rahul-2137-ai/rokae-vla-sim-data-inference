@@ -1,0 +1,366 @@
+{
+ "_comment": "Shoe card. TEMPLATE: copy to shoe_<model>.json and fill after the on-site dissection and tests (T010). Every value: units, uncertainty (1 sigma), the probe it comes from (experiments/T007-shoes/probes/), date, fit error (sim vs measurement), source. physics_v3/shoe_tierT.py reads the 'value' fields.",
+ "card_version": 1,
+ "model": {
+  "name": null,
+  "size_label": null,
+  "applies_to": [],
+  "length_m": {
+   "value": null,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "ruler",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "total_mass": {
+  "value": null,
+  "units": "kg",
+  "uncertainty": null,
+  "probe": "weight_com.md",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "com_from_heel": {
+  "value": null,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "weight_com.md (balance on an edge, along the length)",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "com_height": {
+  "value": null,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "weight_com.md (balance on its side)",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "inertia": {
+  "value": null,
+  "units": "kg.m^2",
+  "uncertainty": null,
+  "probe": "optional swing test",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "frame": {
+  "note": "x from the heel end to the toe tip, z up from the table; fractions are of the shoe length",
+  "ball_line_fraction": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "sole_bend.md: mark where the sole folds",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: typical position of the forefoot flex line (about 70% of the length from the heel)"
+  },
+  "toe_box_from_fraction": {
+   "value": 0.8,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: front 20% of the upper"
+  },
+  "heel_counter_to_fraction": {
+   "value": 0.2,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rear 20% of the upper, below the collar"
+  },
+  "outsole_thickness": {
+   "value": 0.006,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "caliper on the cut sole",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rubber layer 6 mm"
+  }
+ },
+ "parts": {
+  "outsole": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "midsole": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "insole": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "toe_box": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "heel_counter": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "collar": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "tongue": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "upper": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "laces": {
+   "mass": {
+    "value": null,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  }
+ },
+ "joints": {
+  "sole_bend": {
+   "stiffness": {
+    "value": null,
+    "units": "N.m/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "damping": {
+    "value": null,
+    "units": "N.m.s/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md (release and video)",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "range": {
+    "value": null,
+    "units": "rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "hinge_height": {
+    "value": null,
+    "units": "m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "toe_box": {
+   "stiffness": {
+    "value": null,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "toe press (squeeze.md)",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "damping": {
+    "value": null,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "travel": {
+    "value": null,
+    "units": "m",
+    "uncertainty": null,
+    "probe": "toe press",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "heel_counter": {
+   "stiffness": {
+    "value": null,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "squeeze.md",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "damping": {
+    "value": null,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "collar": {
+   "stiffness": {
+    "value": null,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "squeeze.md",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "damping": {
+    "value": null,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  },
+  "tongue": {
+   "stiffness": {
+    "value": null,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "tongue_press.md",
+    "date": null,
+    "fit_error": null,
+    "source": null
+   },
+   "damping": {
+    "value": null,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": null
+   }
+  }
+ },
+ "friction": {
+  "sole_table": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "upper_pad": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "sole_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "upper_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "lab_conditions": {
+  "date": null,
+  "tester": null,
+  "pair": null
+ }
+}

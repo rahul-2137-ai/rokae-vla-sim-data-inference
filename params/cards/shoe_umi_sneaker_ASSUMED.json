@@ -1,0 +1,372 @@
+{
+ "_comment": "Shoe card. ASSUMED start values for the table sneaker (umi_sneaker_L/R): nothing here is measured. Every value: units, uncertainty (1 sigma), the probe it comes from (experiments/T007-shoes/probes/), date, fit error (sim vs measurement), source. physics_v3/shoe_tierT.py reads the 'value' fields.",
+ "card_version": 1,
+ "model": {
+  "name": "umi sneaker (the user's real shoe model)",
+  "size_label": null,
+  "applies_to": [
+   "umi_sneaker_L",
+   "umi_sneaker_R"
+  ],
+  "length_m": {
+   "value": 0.2588,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "ruler",
+   "date": null,
+   "fit_error": null,
+   "source": "visual mesh extent (sim asset)"
+  }
+ },
+ "total_mass": {
+  "value": 0.225,
+  "units": "kg",
+  "uncertainty": null,
+  "probe": "weight_com.md",
+  "date": null,
+  "fit_error": null,
+  "source": "ASSUMED: today's scene value (physics_v2: 0.25 kg at 26.8 cm scaled with length^3)"
+ },
+ "com_from_heel": {
+  "value": null,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "weight_com.md (balance on an edge, along the length)",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "com_height": {
+  "value": null,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "weight_com.md (balance on its side)",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "inertia": {
+  "value": null,
+  "units": "kg.m^2",
+  "uncertainty": null,
+  "probe": "optional swing test",
+  "date": null,
+  "fit_error": null,
+  "source": null
+ },
+ "frame": {
+  "note": "x from the heel end to the toe tip, z up from the table; fractions are of the shoe length",
+  "ball_line_fraction": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "sole_bend.md: mark where the sole folds",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: typical position of the forefoot flex line (about 70% of the length from the heel)"
+  },
+  "toe_box_from_fraction": {
+   "value": 0.8,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: front 20% of the upper"
+  },
+  "heel_counter_to_fraction": {
+   "value": 0.2,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rear 20% of the upper, below the collar"
+  },
+  "outsole_thickness": {
+   "value": 0.006,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "caliper on the cut sole",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rubber layer 6 mm"
+  }
+ },
+ "parts": {
+  "outsole": {
+   "mass": {
+    "value": 0.0675,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 30% of the total (rubber layer, the densest part); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "midsole": {
+   "mass": {
+    "value": 0.0585,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 26% of the total (EVA foam, large volume, low density); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "insole": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (thin foam footbed); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "toe_box": {
+   "mass": {
+    "value": 0.01125,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 5% of the total (front 20% of the upper with its stiffener); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "heel_counter": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (rear 20% of the upper with its stiffener); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "collar": {
+   "mass": {
+    "value": 0.009,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 4% of the total (padded ring); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "tongue": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (padded pad); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "upper": {
+   "mass": {
+    "value": 0.0315,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 14% of the total (the remaining knit/synthetic skin); today's model splits only 62% sole / 38% upper"
+   }
+  },
+  "laces": {
+   "mass": {
+    "value": 0.00675,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 3% of the total (6 lace bars and eyelets); today's model splits only 62% sole / 38% upper"
+   }
+  }
+ },
+ "joints": {
+  "sole_bend": {
+   "stiffness": {
+    "value": 5.9,
+    "units": "N.m/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md",
+    "date": null,
+    "fit_error": null,
+    "source": "LITERATURE: low end of 5.9-17 N.m/rad for 239-346 g adult running shoes (research/survey_shoes.md section 3, [S] not opened); a kids' knit sneaker is probably softer"
+   },
+   "damping": {
+    "value": 0.05,
+    "units": "N.m.s/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md (release and video)",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED"
+   },
+   "range": {
+    "value": [
+     -0.15,
+     0.7
+    ],
+    "units": "rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: toe up to 40 deg, down 9 deg"
+   },
+   "hinge_height": {
+    "value": 0.0,
+    "units": "m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "MODEL CHOICE (T007): hinge at the underside of the outsole, so the forefoot rolls up on the table. At mid-sole height (12 mm) the sole slice that straddles the ball line is pressed into the table with 22 N when the toe lifts, and the bend reads 247 instead of 5.9 N.m/rad (experiments/T007-shoes/logs)"
+   }
+  },
+  "toe_box": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "toe press (squeeze.md)",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: same as today's collar pieces"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED"
+   },
+   "travel": {
+    "value": 0.006,
+    "units": "m",
+    "uncertainty": null,
+    "probe": "toe press",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED"
+   }
+  },
+  "heel_counter": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "squeeze.md",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value (physics_v2)"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value"
+   }
+  },
+  "collar": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "squeeze.md",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value (physics_v2)"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value"
+   }
+  },
+  "tongue": {
+   "stiffness": {
+    "value": 700.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "tongue_press.md",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value (physics_v2)"
+   },
+   "damping": {
+    "value": 6.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value"
+   }
+  }
+ },
+ "friction": {
+  "sole_table": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: today's sole value (the scene's table has 1.0 and MuJoCo uses the larger of the two)"
+  },
+  "upper_pad": {
+   "value": 0.5,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: today's upper value (the pads have 0.9; the larger applies)"
+  },
+  "sole_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "upper_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "lab_conditions": {
+  "date": null,
+  "tester": null,
+  "pair": null
+ }
+}

@@ -59,6 +59,9 @@ Teleop also needs the XRoboToolkit PC service (`/opt/apps/roboticsservice`) and 
 ./rokae_sim.sh                      # sim with viewer (fixed base), DDS domain 1, cameras on tcp://127.0.0.1:5555
 ./rokae_sim.sh --headless           # no window
 ./rokae_sim.sh --mobile             # moving base + lift
+./rokae_sim.sh --box-type max      # the worn real box (lid and flaps flat) instead of the new one
+./rokae_sim.sh --box shell         # the real box as one bendable cardboard shell
+./rokae_sim.sh --box old           # the earlier rigid box
 
 cd data_collection_ws
 ./tele_op.sh                        # PICO VR teleop
@@ -75,8 +78,10 @@ cd inference_on_sim
 |---|---|
 | `rokae_sim.sh` | Starts the ROKAE sim through the SDK bridge |
 | `test/sim/sdk_bridge/` | MuJoCo ↔ robot_sdk bridge (DDS state/commands, zmq camera server) |
-| `umi_env/sim/physics_v2/` | ROKAE scene: `build_fixed/` (data-collection scene), `build/` (mobile), build + physics tests |
+| `umi_env/sim/physics_v2/` | ROKAE scene source: `build_fixed/` (robot and room; `physics_v3` is built from it), `build/` (mobile), build + physics tests |
 | `umi_env/sim/robot_rokae/` | AR5 arm model (URDF/meshes, colliders, builder) |
+| `umi_env/sim/physics_v3/`, `params/` | The default AR5 scene: the real shoe box, segmented (the team's box from `sim_tests`), built from `physics_v2` by `build_v3.py`; material cards and box geometry in `params/` ([README](umi_env/sim/physics_v3/README.md)) |
+| `umi_env/sim/real_box/`, `test/sim/sdk_bridge/real_box.py` | The real shoe box as one bendable cardboard shell, `--box shell` ([README](umi_env/sim/real_box/README.md)) |
 | `umi_env/sim/build/room_dr_final/mjcf/` | Room, props, shoe and box meshes/textures used by the scene (only the files it loads) |
 | `umi_env/sim/collect*/`, `umi_env/scripts/` | Scripted episode generation and scene-building scripts |
 | `test/sim/native/`, `test/sim/robot/` | Earlier Nero-arm factory scene and robot model sources |

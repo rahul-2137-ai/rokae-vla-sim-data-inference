@@ -1,0 +1,218 @@
+{
+ "_comment": "The user's real shoe box 1 (tuck-top mailer). Units m, kg, deg. Box frame: origin at the centre of the bottom's underside, x = long side, -y = front (faces the robot, no flap), +y = back (lid crease), z up.",
+ "name": "real_brown_box",
+ "type": "tuck-top mailer, crash-lock bottom (the double bottom layer is not modelled as geometry, only as mass)",
+ "outer": {
+  "L": {
+   "value": 0.305,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "B": {
+   "value": 0.18,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "H": {
+   "value": 0.115,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  }
+ },
+ "board_thickness": {
+  "value": 0.002,
+  "units": "m",
+  "source": "user, 2026-12-02 (corrects the 2.5 mm of 2026-11-28)"
+ },
+ "mid_surface_mapping": {
+  "note": "T016: the numbers in this note were written for t = 2.5 mm; with t = 2 mm: mid-surface 0.303 x 0.178, rims at H - 1.5 t = 0.112, lid depth B_mid - t = 0.176. T013 decision. The shell is the board's mid-surface, drawn and collided with radius t/2. Walls: inset t/2 from the outer faces (mid-surface 0.3025 x 0.1775). Bottom at z = t/2. All wall rims (and the dust-flap folds) at z = H - 1.5 t = 0.11125. With hinge creases the lid fold line lies one thickness higher (z = H - 0.5 t), on its own vertices tied to the back rim by the crease bar, so the closed lid lies flat on the folded dust flaps and the front/side rims with its top face at H. (With the lid fold at rim height the lid could not close: it levered the flaps down next to its hinge, T013 log 2026-11-29.) With crease=continuous the lid shares the back rim vertices (one shell), so that offset is absent. Lid depth = B_mid - t = 0.175 so the tuck flap hangs one thickness inside the front wall. Tuck fold width = L_mid - 2*0.005 = 0.2925 (clear of the side walls); measured 0.305 at the fold is the outer length."
+ },
+ "lid": {
+  "width": {
+   "value": 0.305,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "depth": {
+   "value": 0.18,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "hinged_on": "top edge of the back wall (+y)"
+ },
+ "tuck_flap": {
+  "depth": {
+   "value": 0.032,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "width_at_fold": {
+   "value": 0.305,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "width_at_tip": {
+   "value": 0.275,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "taper_each_side": {
+   "value": 0.015,
+   "source": "measured widths: (0.305 - 0.275) / 2"
+  },
+  "finger_notch": "at the fold; not modelled",
+  "rows": 4
+ },
+ "dust_flaps": {
+  "depth": {
+   "value": 0.08,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "width": {
+   "value": 0.18,
+   "source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json)"
+  },
+  "shape": "trapezoid: fold edge 18 cm (minus the corner reliefs), front edge cut diagonally, back edge nearly square",
+  "taper_front": {
+   "value": 0.045,
+   "source": "ESTIMATED from the photo side_dust_flap_w_6gm.jpg scaled by the 18 cm fold edge (+-5 mm), front/back side from context_6.jpg; to be measured on site"
+  },
+  "taper_back": {
+   "value": 0.01,
+   "source": "ESTIMATED from the photo side_dust_flap_w_6gm.jpg scaled by the 18 cm fold edge (+-5 mm), front/back side from context_6.jpg; to be measured on site"
+  },
+  "corner_relief": "the fold line stops mesh.side_margin (5 mm) short of each corner; numerical/geometry choice so the flap's corner cannot wedge against the lid's corner (T013 log 2026-11-29)"
+ },
+ "open_angles_deg": {
+  "convention": "lid and dust flaps: 0 = folded in (closed, horizontal), 90 = upright, >90 = leaning outwards; tuck: 0 = in the lid's plane, 90 = folded down towards the inside",
+  "lid": {
+   "value": 120.0,
+   "source": "ESTIMATED from the photos (leans about 30 deg past upright); the user will measure"
+  },
+  "dust_flaps": {
+   "value": 105.0,
+   "source": "ESTIMATED from the photos (about 15 deg outwards); the user will measure"
+  },
+  "tuck": {
+   "value": 0.0,
+   "source": "ASSUMED flat with the lid"
+  },
+  "ranges": {
+   "lid": {
+    "min": 80.0,
+    "max": 220.0
+   },
+   "dust_flaps": {
+    "min": 80.0,
+    "max": 220.0
+   },
+   "tuck": {
+    "min": 60.0,
+    "max": 100.0
+   },
+   "tuck_note": "user's angle between the lid's inside surface and the tuck flap is 80-120 deg; tuck fold = 180 - that angle",
+   "source": "user, 2026-12-01, research/measurements/2026-12-01_open_angles/ (README + open_box_1..6.jpg), measured on new and much-used boxes like box 1"
+  },
+  "presets": {
+   "_comment": "build with --open photo|min|max (build_v3.py, bench, viewer). The top-level lid / dust_flaps / tuck values above are the 'photo' preset (T013, kept so T013 stays reproducible).",
+   "photo": {
+    "lid": 120.0,
+    "dust_flaps": 105.0,
+    "tuck": 0.0,
+    "source": "T013 estimate from the photos (= the top-level values)"
+   },
+   "min": {
+    "lid": 80.0,
+    "dust_flaps": 80.0,
+    "tuck": 100.0,
+    "source": "user, 2026-12-01, research/measurements/2026-12-01_open_angles/ (README + open_box_1..6.jpg), measured on new and much-used boxes like box 1; tuck 100 = 80 deg between the lid's inside surface and the tuck"
+   },
+   "max": {
+    "lid": 220.0,
+    "dust_flaps": 220.0,
+    "tuck": 60.0,
+    "source": "user, 2026-12-01, research/measurements/2026-12-01_open_angles/ (README + open_box_1..6.jpg), measured on new and much-used boxes like box 1; tuck 60 = 120 deg between surfaces"
+   },
+   "pairing": "ASSUMPTION (review session, 2026-12-01): min lid with min dust flaps and min tuck angle between surfaces (tuck fold 100); max with max (tuck fold 60). Not measured as pairs."
+  },
+  "limits": {
+   "lid": {
+    "min": -5.0,
+    "max": 255.0
+   },
+   "dust_flaps": {
+    "min": -5.0,
+    "max": 255.0
+   },
+   "note": "crease joint range for --open min|max (T014): a flap or the lid cannot rotate into the outside of its own wall (the wall lies at 270 deg; 255 leaves 15 deg for the overshoot measured in experiments/T014-box-realtime/results/limits_test.json). -5 deg lets a closed flap be pressed slightly below horizontal, as in the closing test. Not applied to --open photo, so T013's builds stay byte-identical."
+  }
+ },
+ "mass": {
+  "total": {
+   "value": 0.148,
+   "source": "user, 2026-12-02 (it was 0.150 kg from the scale on 2026-11-28; the weighed faces sum to 0.148 kg)"
+  },
+  "faces": {
+   "bottom": 0.04,
+   "front": 0.02,
+   "back": 0.02,
+   "side_px": 0.01,
+   "side_mx": 0.01,
+   "lid": 0.03,
+   "tuck": 0.006,
+   "dust_px": 0.006,
+   "dust_mx": 0.006
+  },
+  "faces_source": "measured (user, 2026-11-28, research/measurements/2026-11-28_box1/measurements.json); front/back and the two sides and the two dust flaps assumed equal (one of each weighed)",
+  "sum_of_faces": 0.148,
+  "unaccounted": {
+   "value": 0.0,
+   "note": "T016: total = sum of faces = 0.148 kg (user, 2026-12-02). Before: 0.002 kg from the 0.150 kg scale reading. The hinge-crease version (real_box.py, crease=hinge) still adds 0.0016 kg in its four crease bars."
+  },
+  "modes": {
+   "faces": "each face gets its measured mass, spread over its vertices by area",
+   "uniform": "0.148 kg spread evenly over the board area"
+  }
+ },
+ "placement": {
+  "xy": [
+   -0.19,
+   -0.06
+  ],
+  "yaw_deg": 0.0,
+  "note": "where today's brown box stands; long side along world x, front (-y) towards the robot",
+  "robot_scene_t015": {
+   "xy": [
+    -0.108,
+    0.0945
+   ],
+   "yaw_deg": 3.0,
+   "move_in_box_frame_m": [
+    0.15,
+    -0.09
+   ],
+   "turn_deg": 270,
+   "source": "T015 Part A (experiments/T015-box/placement.py): the smallest move of the physics_v2 box pose (-0.19, -0.06, yaw 93.00 deg) that puts both box types (--open min, max) >= 25 mm from every robot collider at the home pose (20 mm required + margin for the rounded creases) and >= 20 mm from the table shoes and printed lid, with the tray >= 20 mm inside every table edge and flaps overhanging only the edge behind the box. No pure move within +-0.20 m works (moving the lid away from the left hand puts the box on the left shoe); the first solution turns the box 270 deg, so the lid hinge faces the far table edge. Used by build_v3 --crease sheet --open min|max; --open photo keeps T013's placement."
+  }
+ },
+ "mesh": {
+  "element_size": 0.02,
+  "side_margin": 0.005,
+  "note": "one mesh size; a card fitted later is valid with this mesh only (T006). side_margin: narrow columns at both ends of the long side so the tuck flap ends 5 mm inside the side walls"
+ },
+ "textures": {
+  "folder": "rokae_sim/umi_env/sim/physics_v3/boxes/real_brown_box",
+  "source_photos": "research/measurements/2026-11-28_box1/",
+  "faces": {
+   "lid": "top_lid_without_flap_w_30gm.jpg",
+   "tuck": "top_lid_flap_w_6gm.jpg",
+   "front": "long_side_face_w_20gm.jpg",
+   "back": "long_side_face_w_20gm.jpg",
+   "side_px": "sort_side_face_w_10gm.jpg",
+   "side_mx": "sort_side_face_w_10gm.jpg",
+   "bottom": "bottom_face_w_40gm.jpg",
+   "dust_px": "side_dust_flap_w_6gm.jpg",
+   "dust_mx": "side_dust_flap_w_6gm.jpg"
+  },
+  "note": "one photo per weighed face; the back wall and the second side / dust flap reuse the photo of their twin (not photographed separately). Inside: plain kraft."
+ },
+ "to_measure_on_site": [
+  "open angles of the lid and dust flaps as the box stands",
+  "dust flap trapezoid: width at the tip",
+  "flap and lid crease test (moment to turn, spring-back)",
+  "table tilt angle at which the box slides (friction)",
+  "strip tests of T006 on this board"
+ ]
+}

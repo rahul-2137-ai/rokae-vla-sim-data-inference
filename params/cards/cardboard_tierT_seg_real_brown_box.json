@@ -1,0 +1,238 @@
+{
+ "_comment": "Tier T with segmented long walls and lid (physics_v3/real_seg.py). T017: the box is built from the T016 one-sheet Tier F geometry (2 mm board) and every spring below is fitted to that box (cardboard_real_brown_box_ASSUMED.json with crease_sheet and contact_sheet, experiments/T016-sheet results). T014 values (2.5 mm, fitted to the T013 hinge Tier F) are kept under 'history_T014'.",
+ "card_version": 1,
+ "model": "tierT_seg_rigid_strips_hinge_springs",
+ "tier_F_card": "params/cards/cardboard_real_brown_box_ASSUMED.json",
+ "thickness": {
+  "value": 0.002,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "stack of 5 strips / caliper",
+  "date": null,
+  "fit_error": null,
+  "source": "user, 2026-12-02 (corrects the 2.5 mm of 2026-11-28)"
+ },
+ "friction": {
+  "board_table": {
+   "value": 0.45,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test (not in T006)",
+   "date": null,
+   "fit_error": null,
+   "source": "assumed (scene value)"
+  },
+  "board_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_shoe_sole": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_gripper_pad": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "crease": {
+  "_comment": "Tier T crease: hinge joint per crease with stiffness, springyield, damping per metre of crease, as in Tier F's crease bars. Fitted to Tier F bench tests (dust, lid, tuck); see fit_summary.",
+  "stiffness_per_m": {
+   "value": 3.456,
+   "units": "N.m/rad per m of crease",
+   "uncertainty": null,
+   "probe": "flap crease test",
+   "date": null,
+   "fit_error": "see fit_summary_T017",
+   "source": "FITTED to the T016 one-sheet Tier F (T017): an ideal-plastic hinge holds k*L*yield and springs back by the yield angle; mean of k = hold / (spring-back * L) for the dust flap (min box: 0.0202 N.m, 1.95 deg, L 0.165 m -> 3.60) and the tuck (max box: 0.0367 N.m, 2.19 deg, L 0.290 m -> 3.31)"
+  },
+  "yield_angle": {
+   "value": 0.0361,
+   "units": "rad",
+   "uncertainty": null,
+   "probe": "flap crease test (spring-back)",
+   "date": null,
+   "fit_error": "see fit_summary_T017",
+   "source": "FITTED to the T016 one-sheet Tier F (T017): mean of the dust flap (1.95 deg) and tuck (2.19 deg) spring-back"
+  },
+  "damping_per_m": {
+   "value": 0.002,
+   "units": "N.m.s/rad per m",
+   "uncertainty": null,
+   "probe": "flap release video",
+   "date": null,
+   "fit_error": "see fit_summary",
+   "source": "T013 value, unchanged (not fitted)"
+  }
+ },
+ "wall_joint": {
+  "_comment": "walls stand on hinge joints at the bottom edge only so that the lid and tuck can collide with them (MuJoCo filters parent-child contacts across welded bodies). The spring stands in for the glued box body. NOT fitted (outside the brief's fit list: dust, lid, tuck).",
+  "stiffness": {
+   "value": 20.0,
+   "units": "N.m/rad",
+   "source": "reused: physics_v2 umi_brown_box wall joints (stiffness 20)"
+  },
+  "damping": {
+   "value": 0.25,
+   "units": "N.m.s/rad",
+   "source": "reused: physics_v2 umi_brown_box wall joints (damping 0.25)"
+  }
+ },
+ "fit_summary": {
+  "date": "2026-11-30",
+  "method": "same bench tests (experiments/T013-box/tests.py dust, lid, tuck) on Tier F (real_box.py, crease=hinge) and Tier T (real_hinge.py); error = (T - F) / F",
+  "dust_flap": {
+   "holding_moment_Nm": [
+    0.0145,
+    0.0146,
+    "+0.7%"
+   ],
+   "springback_deg": [
+    5.0,
+    5.03,
+    "+0.6%"
+   ],
+   "released_angle_deg": [
+    20.57,
+    20.61,
+    "+0.2%"
+   ],
+   "median_moment_during_fold_Nm_2ms": [
+    0.0179,
+    0.0158,
+    "-11.7% (Tier F itself: 0.0179 at 2 ms, 0.0160 at 1 ms; at 1 ms T vs F -2.5%)"
+   ]
+  },
+  "lid": {
+   "median_moment_during_close_Nm": [
+    0.0232,
+    0.0255,
+    "+9.9%"
+   ],
+   "closed_and_released_deg": [
+    [
+     0.0,
+     0.02
+    ],
+    [
+     -0.1,
+     0.0
+    ]
+   ]
+  },
+  "tuck": {
+   "holding_moment_Nm": [
+    0.0278,
+    0.0254,
+    "-8.6%"
+   ],
+   "springback_deg": [
+    6.19,
+    5.6,
+    "-9.5%"
+   ],
+   "released_angle_deg": [
+    87.17,
+    86.67,
+    "-0.6%"
+   ]
+  },
+  "result": "within 10% on all static measures with the Tier F crease values unchanged; walls not fitted",
+  "note": "values after the switch of the bottom panel's free joint to 3 slides + ball (2026-11-30)"
+ },
+ "tier_T_card": "params/cards/cardboard_tierT_real_brown_box.json",
+ "segments": {
+  "wall_strips": 3,
+  "lid_strips": 2,
+  "wall_strip_stiffness": {
+   "value": 110.0,
+   "units": "N.m/rad (each long-wall strip's lower piece about the bottom edge)",
+   "source": "FITTED (T017) together with wall_row_stiffness to the T016 sheet: front-wall rim deflection under 5 N (5.486 mm) and the long-wall bulge with both shoes in the box frame (3.99 / 2.83 mm); grid in experiments/T017-sbox/results/fit_grid_rows2.jsonl",
+   "fit_error": "wall -2.7 %, bulge +1.8 % / -3.2 %"
+  },
+  "lid_seam_stiffness": {
+   "value": 1.316,
+   "units": "N.m/rad (seam between the lid strips)",
+   "source": "FITTED (T017) to the T016 sheet: lid free-edge deflection under 1 N, lid upright, first rows held (6.078 mm); 1.355 gave 5.904 mm, scaled linearly",
+   "fit_error": "to be checked"
+  },
+  "damping": {
+   "value": 0.01,
+   "units": "N.m.s/rad",
+   "source": "ASSUMED (numerical: damps the strip modes; not a material value); unchanged"
+  },
+  "wall_rows": 2,
+  "wall_row_stiffness": {
+   "value": 2.3,
+   "units": "N.m/rad (upper piece about the lower piece, hinge at mid-height)",
+   "source": "FITTED (T017), see wall_strip_stiffness. Two rows are needed: a rigid full-height strip turns about the bottom edge, so the shoes' push low on the wall is magnified at the rim (bulge 11-12 mm against 4.4-4.7 mm)",
+   "fit_error": "see wall_strip_stiffness"
+  }
+ },
+ "segments_fit_summary": {
+  "date": "2026-12-01",
+  "target_tierF": {
+   "wall_mm": 2.604,
+   "lid_mm": 4.916
+  },
+  "iterations": [
+   {
+    "k_wall": 26.6849,
+    "k_lid": 2.03701,
+    "wall_mm": 2.601,
+    "lid_mm": 5.109,
+    "wall_err_pct": -0.12,
+    "lid_err_pct": 3.93,
+    "warnings": 0
+   },
+   {
+    "k_wall": 26.6541,
+    "k_lid": 2.11698,
+    "wall_mm": 2.603,
+    "lid_mm": 4.932,
+    "wall_err_pct": -0.04,
+    "lid_err_pct": 0.33,
+    "warnings": 0
+   }
+  ],
+  "method": "start = half of a first fit that had used double the lever arm (test bug, T014 log); corrected by the measured ratio until both errors < 2%",
+  "note": "force applied at the point with mj_applyFT (the first fit, 53.37 / 4.074, used the marker's xipos: double lever arm; discarded)"
+ },
+ "history_T014": {
+  "thickness": 0.0025,
+  "crease": {
+   "stiffness_per_m": 1.0,
+   "yield_angle": 0.1,
+   "damping_per_m": 0.002
+  },
+  "segments": {
+   "wall_strips": 3,
+   "lid_strips": 2,
+   "wall_strip_stiffness": 26.6541,
+   "lid_seam_stiffness": 2.11698,
+   "damping": 0.01
+  }
+ },
+ "contact_tested_T017": {
+  "solref": "-1000000 -2000",
+  "solimp": "0.95 0.99 0.001 0.5 2",
+  "units": "solref direct format: -stiffness (1/s^2), -damping (1/s)",
+  "source": "T017, numerical setting with its measurement (experiments/T017-sbox/results/wall_speed_fixes.txt): the scene default solref 0.004 1 (MuJoCo limits it to 2 timesteps) lets a gripper jaw hitting a long wall at 1.1 m/s sink 2.4 mm; direct -1e6 -2000 (the one-sheet box's contact_sheet value) keeps it at 1.3 mm up to 1.4 m/s (3.0 mm at 1.8 m/s). Docs: 'If negative it is in the direct (-stiffness, -damping) format' (MuJoCo modeling guide, solver parameters). Bench tests re-run with it (run_b2.sh).",
+  "result": "NOT adopted: with it the shoe-bulge test throws the shoes (bulge 108 mm), the max box no longer closes (lid stuck at 193 deg) and close_shoes_firm min fails (experiments/T017-sbox/logs/run_b2_contact.log). The box keeps the scene's rigid-panel contact (real_hinge.CONTACT, solref 0.004 1)."
+ }
+}

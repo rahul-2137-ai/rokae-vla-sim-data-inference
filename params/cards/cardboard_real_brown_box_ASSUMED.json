@@ -1,0 +1,193 @@
+{
+ "_comment": "Cardboard card for the user's real brown box 1. ASSUMED: the T006 literature card with the measured thickness, plus crease placeholders. Nothing here is fitted. coupon-style readers use the 'value' fields.",
+ "card_version": 1,
+ "grade": {
+  "value": "real brown box 1 (Aaptus shoe box), single-wall board, t 2 mm (user, 2026-12-02)",
+  "units": "-",
+  "note": "e.g. 'single-wall B flute, 32 ECT', from the box print and the flute count"
+ },
+ "model": {
+  "value": "MuJoCo 4.0.1 flexcomp grid dim=2, elastic2d=both, yield='0 eps_y', integrator=discrete, solver=Newton",
+  "mesh_h_m": 0.02,
+  "note": "Fitted young depends on mesh size (T006: shell is softer than theory near pinned clamps). Use the card with this mesh."
+ },
+ "thickness": {
+  "value": 0.002,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "stack of 5 strips / caliper",
+  "date": null,
+  "fit_error": null,
+  "source": "user, 2026-12-02 (corrects the 2.5 mm of 2026-11-28)"
+ },
+ "areal_density": {
+  "value": 0.55,
+  "units": "kg/m^2",
+  "uncertainty": null,
+  "probe": "mass.md",
+  "date": null,
+  "fit_error": null,
+  "source": "measured face masses / face areas: single-layer faces 0.50-0.59 kg/m^2 (bottom 0.75 effective); the box model uses the per-face masses, not this value"
+ },
+ "young": {
+  "value": 1392719063.007555,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md (primary), cantilever.md (check)",
+  "date": null,
+  "fit_error": null,
+  "source": "ASSUMED: T006 card value (derived there for 3 mm B-flute); kept unchanged for the 2 mm board (T016; before: 2.5 mm). derived: geometric mean of MD 2.15e+09 Pa and CD 9.03e+08 Pa bending-equivalent moduli; D_MD = 5158 N.mm (Mrowczynski, Pozorska, Garbowski, Pozorski 2023, BioResources 18(4) 7611, Table 3, B flute, FE"
+ },
+ "young_A": {
+  "value": null,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md direction A",
+  "date": null,
+  "fit_error": null,
+  "source": "per-direction effective isotropic value, flutes across the strip; literature MD-equivalent start 2.15e+09 Pa"
+ },
+ "young_F": {
+  "value": null,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md direction F",
+  "date": null,
+  "fit_error": null,
+  "source": "per-direction effective isotropic value, flutes along the strip; literature CD-equivalent start 9.03e+08 Pa (UNVERIFIED which of A/F is stiffer)"
+ },
+ "poisson": {
+  "value": 0.25,
+  "units": "-",
+  "uncertainty": null,
+  "probe": "not identifiable from these probes (weak effect, see T006 parameter map); keep literature",
+  "date": null,
+  "fit_error": null,
+  "source": "Allaoui et al. arXiv 1110.5417 Table 3: experimental nu_xy = 0.251 (homogenised corrugated board)"
+ },
+ "damping": {
+  "value": 0.001,
+  "units": "s",
+  "uncertainty": null,
+  "probe": "fold.md video (spring-back settling time)",
+  "date": null,
+  "fit_error": null,
+  "source": "assumed: 0.001 s Rayleigh stiffness-proportional (no literature value in MuJoCo's definition)"
+ },
+ "yield_bend": {
+  "value": 0.004,
+  "units": "-",
+  "uncertainty": null,
+  "probe": "fold.md permanent set; three_point.md residual set",
+  "date": null,
+  "fit_error": null,
+  "source": "assumed: 0.004 outer-fibre strain (paper/board stress-strain curves turn non-linear at a few 1e-3; Allaoui Fig. 3a shows a linear part then a non-linear part; exact onset UNVERIFIED)"
+ },
+ "friction": {
+  "board_table": {
+   "value": 0.45,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test (not in T006)",
+   "date": null,
+   "fit_error": null,
+   "source": "assumed (scene value)"
+  },
+  "board_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_shoe_sole": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_gripper_pad": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "lab_conditions": {
+  "temp_C": null,
+  "RH_pct": null,
+  "date": null,
+  "tester": null
+ },
+ "fit_summary": {
+  "probe_errors": {},
+  "note": "T009 fills this: sim vs lab error per probe and direction"
+ },
+ "crease": {
+  "_comment": "Pre-creased fold lines, modelled as hinges (physics_v3/real_box.py): a hinge joint per crease with stiffness and ideal plastic yield (springyield). Moment plateau = stiffness x yield_angle; spring-back = yield_angle. PLACEHOLDERS until the user's flap crease test; never fitted to make a test pass.",
+  "stiffness_per_m": {
+   "value": 1.0,
+   "units": "N.m/rad per m of crease",
+   "uncertainty": null,
+   "probe": "flap crease test",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED placeholder. With yield_angle it gives a holding moment of 0.1 N.m per m: about twice the 0.052 N.m per m needed to hold the open lid leaning 30 deg as photographed (36 g, centre 0.09 m from the crease)"
+  },
+  "yield_angle": {
+   "value": 0.1,
+   "units": "rad",
+   "uncertainty": null,
+   "probe": "flap crease test (spring-back)",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED placeholder (5.7 deg of spring-back: 'little')"
+  },
+  "damping_per_m": {
+   "value": 0.002,
+   "units": "N.m.s/rad per m",
+   "uncertainty": null,
+   "probe": "flap release video",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED placeholder"
+  }
+ },
+ "contact_sheet": {
+  "_comment": "T016 numerical contact setting of the one-sheet box (not a material value).",
+  "solref": "-1000000 -2000",
+  "units": "direct format: -stiffness (1/s^2), -damping (1/s)",
+  "source": "chosen from measurement (experiments/T016-sheet/pinch_test.py): with the time-constant format MuJoCo limits the contact to 2 timesteps, and a finger pressed on the 2 mm sheet on a table sinks 0.63 mm at 100 N and squeezes the sheet completely at 250 N. Direct -1e6 -2000: 0.23 mm at 100 N, 0.53 at 250 N, 1.03 at 500 N; all bench tests unchanged within a few percent, 0 solver warnings (solref_k1M/). Docs: 'If negative it is in the direct (-stiffness, -damping) format' (MuJoCo modeling, solver parameters)."
+ },
+ "crease_sheet": {
+  "_comment": "One-sheet Tier F (physics_v3/real_sheet.py, --crease sheet), T016 geometry: every fold is a thin crease band of the same board, `width` wide, `rows` element rows, built pre-deformed at the box type's angles, with one fixed-width panel row (`transition_row`) on both sides. Crease softness: the flex_bending of every edge inside a band x alpha^3 (effective crease thickness alpha*t; plate bending ~ t^3). Yield strain and thickness stay the flex's (MuJoCo has them per flex), so a crease yields at the board's curvature 2*eps_y/t. ALL ASSUMED placeholders until the user's crease test; never fitted to a test.",
+  "width": {
+   "value": 0.004,
+   "units": "m",
+   "source": "ASSUMED: 2 x board thickness (brief T016: a real crease band is about 1-2 board thicknesses wide; to be measured from photos). A 90 deg fold then has a mid-surface radius 2*width/pi = 2.5 mm, inside radius about 1.5 mm. T015 used 0.008 (2 rows of 4 mm) only to avoid rest self-contacts."
+  },
+  "alpha": {
+   "value": 0.3,
+   "units": "-",
+   "source": "ASSUMED from the user's measured open angles, not fitted to a test: the boxes stand open at lid 80-220 deg (research/measurements/2026-12-01_open_angles), so a crease must hold its own flap's weight. Unchanged in T016. With t = 2 mm and the 4 mm one-row band the plateau is 0.150 N.m per m (experiments/T016-sheet/strip_proto.py), x 0.29 m = 0.043 N.m against the lid's weight moment ~0.027 N.m at 120 deg (1.6x; T015: 2x)."
+  },
+  "rows": {
+   "value": 1,
+   "units": "element rows across the band",
+   "source": "T016, numerical construction with its measurement: MuJoCo's flex self-collision skips only element pairs that share a vertex (experiments/T016-sheet/selfcontact_rule.py), so any row narrower than about 2 contact radii (= t) collides with itself, even flat. One 4 mm row (2 t) gives 0 rest self-contacts up to a 180 deg fold; two 2 mm rows give 88."
+  },
+  "transition_row": {
+   "value": 0.004,
+   "units": "m",
+   "source": "T016 construction: flat panel row of the crease's own width on each side (not softened). Makes crease moment and spring-back independent of the panel mesh (20 vs 10 mm: 0.0 % / 0.2 %, strip_proto.py) and keeps rows wider than 2 contact radii. Without it spring-back is 5.6 vs 3.4 deg."
+  }
+ }
+}

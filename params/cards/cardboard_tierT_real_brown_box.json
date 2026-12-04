@@ -1,0 +1,158 @@
+{
+ "_comment": "Tier T (rigid panels on hinge joints) of the real brown box, physics_v3/real_hinge.py. Linked to its Tier F card; every crease value is fitted to Tier F, never to a test target. Tier F values themselves are ASSUMED placeholders until the on-site crease tests.",
+ "card_version": 1,
+ "model": "tierT_rigid_panels_hinge_creases",
+ "tier_F_card": "params/cards/cardboard_real_brown_box_ASSUMED.json",
+ "thickness": {
+  "value": 0.0025,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "stack of 5 strips / caliper",
+  "date": null,
+  "fit_error": null,
+  "source": "measured (user, 2026-11-28)"
+ },
+ "friction": {
+  "board_table": {
+   "value": 0.45,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test (not in T006)",
+   "date": null,
+   "fit_error": null,
+   "source": "assumed (scene value)"
+  },
+  "board_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_shoe_sole": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_gripper_pad": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "crease": {
+  "_comment": "Tier T crease: hinge joint per crease with stiffness, springyield, damping per metre of crease, as in Tier F's crease bars. Fitted to Tier F bench tests (dust, lid, tuck); see fit_summary.",
+  "stiffness_per_m": {
+   "value": 1.0,
+   "units": "N.m/rad per m of crease",
+   "uncertainty": null,
+   "probe": "flap crease test",
+   "date": null,
+   "fit_error": "see fit_summary",
+   "source": "= Tier F card value (cardboard_real_brown_box_ASSUMED.json). Fit to Tier F: start value already within 10% on every static measure, so no correction was applied (see fit_summary)."
+  },
+  "yield_angle": {
+   "value": 0.1,
+   "units": "rad",
+   "uncertainty": null,
+   "probe": "flap crease test (spring-back)",
+   "date": null,
+   "fit_error": "see fit_summary",
+   "source": "= Tier F card value (cardboard_real_brown_box_ASSUMED.json). Fit to Tier F: start value already within 10% on every static measure, so no correction was applied (see fit_summary)."
+  },
+  "damping_per_m": {
+   "value": 0.002,
+   "units": "N.m.s/rad per m",
+   "uncertainty": null,
+   "probe": "flap release video",
+   "date": null,
+   "fit_error": "see fit_summary",
+   "source": "= Tier F card value (cardboard_real_brown_box_ASSUMED.json). Fit to Tier F: start value already within 10% on every static measure, so no correction was applied (see fit_summary)."
+  }
+ },
+ "wall_joint": {
+  "_comment": "walls stand on hinge joints at the bottom edge only so that the lid and tuck can collide with them (MuJoCo filters parent-child contacts across welded bodies). The spring stands in for the glued box body. NOT fitted (outside the brief's fit list: dust, lid, tuck).",
+  "stiffness": {
+   "value": 20.0,
+   "units": "N.m/rad",
+   "source": "reused: physics_v2 umi_brown_box wall joints (stiffness 20)"
+  },
+  "damping": {
+   "value": 0.25,
+   "units": "N.m.s/rad",
+   "source": "reused: physics_v2 umi_brown_box wall joints (damping 0.25)"
+  }
+ },
+ "fit_summary": {
+  "date": "2026-11-30",
+  "method": "same bench tests (experiments/T013-box/tests.py dust, lid, tuck) on Tier F (real_box.py, crease=hinge) and Tier T (real_hinge.py); error = (T - F) / F",
+  "dust_flap": {
+   "holding_moment_Nm": [
+    0.0145,
+    0.0146,
+    "+0.7%"
+   ],
+   "springback_deg": [
+    5.0,
+    5.03,
+    "+0.6%"
+   ],
+   "released_angle_deg": [
+    20.57,
+    20.61,
+    "+0.2%"
+   ],
+   "median_moment_during_fold_Nm_2ms": [
+    0.0179,
+    0.0158,
+    "-11.7% (Tier F itself: 0.0179 at 2 ms, 0.0160 at 1 ms; at 1 ms T vs F -2.5%)"
+   ]
+  },
+  "lid": {
+   "median_moment_during_close_Nm": [
+    0.0232,
+    0.0255,
+    "+9.9%"
+   ],
+   "closed_and_released_deg": [
+    [
+     0.0,
+     0.02
+    ],
+    [
+     -0.1,
+     0.0
+    ]
+   ]
+  },
+  "tuck": {
+   "holding_moment_Nm": [
+    0.0278,
+    0.0254,
+    "-8.6%"
+   ],
+   "springback_deg": [
+    6.19,
+    5.6,
+    "-9.5%"
+   ],
+   "released_angle_deg": [
+    87.17,
+    86.67,
+    "-0.6%"
+   ]
+  },
+  "result": "within 10% on all static measures with the Tier F crease values unchanged; walls not fitted",
+  "note": "values after the switch of the bottom panel's free joint to 3 slides + ball (2026-11-30)"
+ }
+}

@@ -19,6 +19,7 @@ import threading
 import mujoco
 import numpy as np
 
+import real_box
 from robot_sdk import robot_config as rc
 from robot_sdk.idl.geometry_msgs.msg.dds_ import Twist_
 from robot_sdk.idl.robot_msgs.msg.dds_ import (BaseState_, GripperCmd_, GripperState_, HeightCmd_, LowCmd_,
@@ -29,7 +30,31 @@ PROJECT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SCENE = os.path.join(HERE, "..", "native", "scene.xml")                                # Nero arms, shoe factory
 ROKAE_SCENE = os.path.join(PROJECT, "umi_env", "sim", "physics_v2", "build_fixed", "scene.xml")   # AR5, fixed base
 ROKAE_MOBILE_SCENE = os.path.join(PROJECT, "umi_env", "sim", "physics_v2", "build", "scene.xml")  # AR5, base + lift
-DEFAULT_SCENES = {"nero": SCENE, "rokae": ROKAE_SCENE}
+# The box on the table of the fixed-base AR5 scene (run_sim.py --box):
+#   seg  : the real shoe box as rigid strips on fitted spring hinges with one photo skin (the team's T017 box from
+#          sim_tests: umi_env/sim/physics_v3, built from physics_v2/build_fixed by build_v3.py; 148 g, 2 mm board).
+#          Box type min = new box (lid 80 deg), max = worn box (lid 220 deg). The default.
+#   shell: the real shoe box as one bendable cardboard shell (real_box.py), swapped into physics_v2 at load time.
+#   old  : physics_v2's rigid hinged box.
+PHYSICS_V3 = os.path.join(PROJECT, "umi_env", "sim", "physics_v3")
+BOXES = ("seg", "shell", "old")
+BOX_TYPES = ("min", "max")
+DEFAULT_BOX, DEFAULT_BOX_TYPE = "seg", "min"
+
+
+def rokae_box_scene(box=DEFAULT_BOX, box_type=DEFAULT_BOX_TYPE):
+    """The fixed-base AR5 scene file for a box choice."""
+    if box not in BOXES:
+        raise ValueError(f"unknown box {box!r}; choose one of: {', '.join(BOXES)}")
+    if box == "seg":
+        if box_type not in BOX_TYPES:
+            raise ValueError(f"unknown box type {box_type!r}; choose one of: {', '.join(BOX_TYPES)}")
+        return os.path.join(PHYSICS_V3, f"build_fixed_real_seg_{box_type}", "scene.xml")
+    return ROKAE_SCENE
+
+
+DEFAULT_SCENES = {"nero": SCENE, "rokae": rokae_box_scene()}
+SEG_ROOT = "rbox_bottom"        # the segmented box's root piece (3 slides + a ball joint); every rbox_* piece hangs on it
 LIFT_ZERO_Z = 0.526      # LinearBot: height of the lift body above the robot frame at lift = 0 (same in every scene)
 # The 'home' keyframe mirrors the left arm's joint angles onto the right arm, which puts right_joint4 at -1.97 rad,
 # outside its range [-1.01, 2.14]: the joint limit snaps it back and the right gripper hits the packing table.
@@ -48,14 +73,22 @@ RIGHT_ARM_START = [-2.0444, 0.7444, -0.7606, 1.9703, -2.5133, 0.7002, 0.7507]
 #             draws only what fits); pointing at the robot it would not fit. Every point of a shoe and the arm's
 #             half of the box can be reached with the gripper pointing straight down and turned 0-90 deg (teleop
 #             IK); the box's far wall is a stretch (6 mm / 27 deg short).
-#   original: as the scene is built: the box on the left, both shoes together right of the middle.
+#   original: as the scene is built: the box at the back on the left, both shoes together in front, right of the
+#             middle. With the segmented box the scene stands it where the team placed it clear of the robot and the
+#             shoes (T015: -0.108, 0.0945, yaw 3 deg), its long side across the table.
+#   box_left: the default (2026-12-04). As original, but the box stands lengthwise (long side pointing at the robot),
+#             turned so that its lid is hinged on the inner (+x) wall: on the outer wall the open lid of the new box
+#             (80 deg) hits the left gripper at the home pose. The spot is the best of a 2 cm grid search with the
+#             segmented box at the home pose: 40 mm from the robot, 71 mm from the shoes, 62 mm from the table edge
+#             (the team's T015 rule: >= 25 mm from the robot, >= 20 mm from the shoes).
 ROKAE_LAYOUTS = {
     "bimanual": {"umi_brown_box": (0.0, 0.115, 90.0),
                  "umi_sneaker_L": (-0.165, -0.19, 0.0),
                  "umi_sneaker_R": (0.165, -0.19, 180.0)},
     "original": {},
+    "box_left": {"umi_brown_box": (-0.16, 0.06, 270.0)},
 }
-DEFAULT_LAYOUT = "bimanual"
+DEFAULT_LAYOUT = "box_left"
 # Folded-down flaps of umi_brown_box: joint -> (start angle, spring rest angle). The spring rest is the hinge's limit
 # (folded flat against the outside of the wall); the start is where the flap tip is 1 mm above the table, so the
 # spring lays it onto the table instead of starting it inside the table.
@@ -125,8 +158,13 @@ def _apply_split(spec, plan):
                           pos=p["pos"], quat=p["quat"])
 
 
-def load_sim(scene: str = None, robot: str = "nero", layout: str = None):
+def load_sim(scene: str = None, robot: str = "nero", layout: str = None, box: str = None,
+             box_type: str = DEFAULT_BOX_TYPE, box_mesh: float = real_box.MESH):
     """Load a scene for the robot (default scene per robot) and reset it to the 'home' keyframe.
+
+    box (rokae only, see BOXES): None = what the scene file has ('seg' for the default scene). 'shell' swaps the
+           scene's rigid box for the one-sheet shell (real_box.py; mesh size box_mesh m) at load time, which switches
+           the scene to integrator 'discrete' and noslip off. To get 'seg' or 'old', load rokae_box_scene(box, box_type).
 
     nero : physics settings as in native/pack_bimanual.py; the right arm starts at RIGHT_ARM_START.
     rokae: physics settings come from the scene file. The objects are put where `layout` says (ROKAE_LAYOUTS, default
@@ -138,9 +176,13 @@ def load_sim(scene: str = None, robot: str = "nero", layout: str = None):
     layout = layout or DEFAULT_LAYOUT
     if robot == "rokae" and layout not in ROKAE_LAYOUTS:
         raise ValueError(f"unknown layout {layout!r}; choose one of: {', '.join(ROKAE_LAYOUTS)}")
+    if robot == "rokae" and box is not None and scene is None:
+        scene = rokae_box_scene(box, box_type)
     scene = scene or DEFAULT_SCENES[robot]
     spec = mujoco.MjSpec.from_file(scene)
     _apply_split(spec, _split_plan(scene))
+    if robot == "rokae" and box == "shell":
+        _swap_in_real_box(spec, layout, box_mesh)
     m = spec.compile()
     if robot == "rokae":
         return _prepare_rokae(m, layout)
@@ -162,6 +204,21 @@ def load_sim(scene: str = None, robot: str = "nero", layout: str = None):
     return m, d
 
 
+def _swap_in_real_box(spec, layout, mesh):
+    """Replace the rigid umi_brown_box with the real shoe box shell, where the layout (or else the scene) puts it."""
+    old = spec.body(real_box.NAME)
+    if real_box.NAME in ROKAE_LAYOUTS[layout]:
+        x, y, yaw = ROKAE_LAYOUTS[layout][real_box.NAME]
+        yaw = math.radians(yaw)
+    else:                                                   # where the scene has it
+        x, y = old.pos[0], old.pos[1]
+        qw, qx, qy, qz = old.quat
+        yaw = math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
+    z = old.pos[2]                                          # the table top: the rigid box's bottom rests there
+    spec.delete(old)
+    real_box.add_real_box(spec, (x, y, z), yaw, mesh=mesh)
+
+
 def _apply_layout(m, d, layout):
     """Put the objects of ROKAE_LAYOUTS[layout] in place (bodies the scene does not have are skipped); with the box
     in the middle, fold its flaps down. Call after resetting to the keyframe, before settling."""
@@ -175,11 +232,29 @@ def _apply_layout(m, d, layout):
         d.qpos[a:a + 2] = (x, y)                              # the height stays: the scene rests it on the table
         d.qpos[a + 3:a + 7] = (math.cos(h), 0.0, 0.0, math.sin(h))
         d.qvel[m.jnt_dofadr[m.body_jntadr[b]]:][:6] = 0.0
-    if "umi_brown_box" in placed:
+    if "umi_brown_box" in placed and mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, SEG_ROOT) >= 0:
+        _place_seg_box(m, d, *placed["umi_brown_box"])        # its own lid and flaps: nothing to fold
+    elif "umi_brown_box" in placed:
         for joint, (start, rest) in BOX_FLAPS_FOLDED.items():
             if _has_joint(m, joint):
                 a = m.jnt_qposadr[m.joint(joint).id]
                 d.qpos[a], m.qpos_spring[a] = start, rest
+
+
+def _place_seg_box(m, d, x, y, yaw_deg):
+    """Stand the segmented box with its bottom centre at (x, y) on the table, turned to yaw_deg (yaw 0: long side along
+    world x, lid hinged on the +y wall), and its 1 g name holder `umi_brown_box` with it (they are tied by connect
+    constraints, so they must move together). Its pieces hang on SEG_ROOT, so moving the root moves the whole box."""
+    b = m.body(SEG_ROOT).id
+    adr = m.jnt_qposadr[m.body_jntadr[b]]                    # slide x, slide y, slide z, ball (qw qx qy qz)
+    yaw0 = 2 * math.atan2(m.body_quat[b][3], m.body_quat[b][0])
+    c, s_ = math.cos(yaw0), math.sin(yaw0)                    # the slides run along the root's own (turned) x and y axes
+    dx, dy = x - m.body_pos[b][0], y - m.body_pos[b][1]
+    d.qpos[adr:adr + 3] = (c * dx + s_ * dy, -s_ * dx + c * dy, 0.0)
+    h = (math.radians(yaw_deg) - yaw0) / 2
+    d.qpos[adr + 3:adr + 7] = (math.cos(h), 0.0, 0.0, math.sin(h))
+    d.qvel[m.jnt_dofadr[m.body_jntadr[b]]:][:6] = 0.0
+    # the name holder: its free joint is already set to (x, y, yaw) by the layout loop above
 
 
 def _subtree_corners(m, d, body, collide_only=True):
@@ -199,7 +274,13 @@ def _subtree_corners(m, d, body, collide_only=True):
 
 
 def _subtree_bounds(m, d, body, collide_only=True):
-    """World axis-aligned bounds of a body's geoms, its child bodies included (lo, hi)."""
+    """World axis-aligned bounds of a body's geoms, its child bodies included (lo, hi). For the real shell box (no
+    body of that name) the bounds of its vertices, grown by half the board thickness."""
+    if body == real_box.NAME and real_box.flex_id(m) >= 0:
+        pts = real_box.points(m, d)
+        return pts.min(axis=0) - real_box.T / 2, pts.max(axis=0) + real_box.T / 2
+    if body == real_box.NAME and mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, SEG_ROOT) >= 0:
+        body = SEG_ROOT                                       # the holder carries only collision-free copies of the old box
     pts = _subtree_corners(m, d, body, collide_only)
     return pts.min(axis=0), pts.max(axis=0)
 

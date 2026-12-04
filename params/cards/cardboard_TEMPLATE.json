@@ -1,0 +1,134 @@
+{
+ "_comment": "Cardboard material card TEMPLATE (T006). Copy to cardboard_<grade>.json and fill in after the on-site tests (T009 fit). Every value has units, uncertainty (1 sigma, same units), the probe it came from, the date, the fit error (sim vs lab, % or units stated) and the source (measured / fitted / literature with link / assumed). coupon.Material.from_card() reads the 'value' fields. Values below are the T006 literature start values, NOT fitted.",
+ "card_version": 1,
+ "grade": {
+  "value": null,
+  "units": "-",
+  "note": "e.g. 'single-wall B flute, 32 ECT', from the box print and the flute count"
+ },
+ "model": {
+  "value": "MuJoCo 4.0.1 flexcomp grid dim=2, elastic2d=both, yield='0 eps_y', integrator=discrete, solver=Newton",
+  "mesh_h_m": 0.0125,
+  "note": "Fitted young depends on mesh size (T006: shell is softer than theory near pinned clamps). Use the card with this mesh."
+ },
+ "thickness": {
+  "value": 0.003,
+  "units": "m",
+  "uncertainty": null,
+  "probe": "stack of 5 strips / caliper",
+  "date": null,
+  "fit_error": null,
+  "source": "brief default 3 mm; B flute height 2.46 mm (Mrowczynski 2023 Table 1) + liners ~0.45 mm (Table 2)"
+ },
+ "areal_density": {
+  "value": 0.6,
+  "units": "kg/m^2",
+  "uncertainty": null,
+  "probe": "mass.md",
+  "date": null,
+  "fit_error": null,
+  "source": "assumed: 0.6 kg/m^2, the value used in today's scene (physics_v2/README.md, also assumed there)"
+ },
+ "young": {
+  "value": 1392719063.007555,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md (primary), cantilever.md (check)",
+  "date": null,
+  "fit_error": null,
+  "source": "derived: geometric mean of MD 2.15e+09 Pa and CD 9.03e+08 Pa bending-equivalent moduli; D_MD = 5158 N.mm (Mrowczynski, Pozorska, Garbowski, Pozorski 2023, BioResources 18(4) 7611, Table 3, B flute, FE) https://doi.org/10.15376/biores.18.4.7611-7628 ; CD/MD = liner E ratio 1895.83/4514.53 (Allaoui, Aboura, Benzeggagh, arXiv 1110.5417, Table 2) https://arxiv.org/abs/1110.5417"
+ },
+ "young_A": {
+  "value": null,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md direction A",
+  "date": null,
+  "fit_error": null,
+  "source": "per-direction effective isotropic value, flutes across the strip; literature MD-equivalent start 2.15e+09 Pa"
+ },
+ "young_F": {
+  "value": null,
+  "units": "Pa",
+  "uncertainty": null,
+  "probe": "three_point.md direction F",
+  "date": null,
+  "fit_error": null,
+  "source": "per-direction effective isotropic value, flutes along the strip; literature CD-equivalent start 9.03e+08 Pa (UNVERIFIED which of A/F is stiffer)"
+ },
+ "poisson": {
+  "value": 0.25,
+  "units": "-",
+  "uncertainty": null,
+  "probe": "not identifiable from these probes (weak effect, see T006 parameter map); keep literature",
+  "date": null,
+  "fit_error": null,
+  "source": "Allaoui et al. arXiv 1110.5417 Table 3: experimental nu_xy = 0.251 (homogenised corrugated board)"
+ },
+ "damping": {
+  "value": 0.001,
+  "units": "s",
+  "uncertainty": null,
+  "probe": "fold.md video (spring-back settling time)",
+  "date": null,
+  "fit_error": null,
+  "source": "assumed: 0.001 s Rayleigh stiffness-proportional (no literature value in MuJoCo's definition)"
+ },
+ "yield_bend": {
+  "value": 0.004,
+  "units": "-",
+  "uncertainty": null,
+  "probe": "fold.md permanent set; three_point.md residual set",
+  "date": null,
+  "fit_error": null,
+  "source": "assumed: 0.004 outer-fibre strain (paper/board stress-strain curves turn non-linear at a few 1e-3; Allaoui Fig. 3a shows a linear part then a non-linear part; exact onset UNVERIFIED)"
+ },
+ "friction": {
+  "board_table": {
+   "value": 0.45,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test (not in T006)",
+   "date": null,
+   "fit_error": null,
+   "source": "assumed (scene value)"
+  },
+  "board_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_shoe_sole": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  },
+  "board_gripper_pad": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "tilt/slide test",
+   "date": null,
+   "fit_error": null,
+   "source": null
+  }
+ },
+ "lab_conditions": {
+  "temp_C": null,
+  "RH_pct": null,
+  "date": null,
+  "tester": null
+ },
+ "fit_summary": {
+  "probe_errors": {},
+  "note": "T009 fills this: sim vs lab error per probe and direction"
+ }
+}
