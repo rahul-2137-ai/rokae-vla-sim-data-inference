@@ -389,7 +389,7 @@ def test_reset_of_the_mobile_ar5_returns_base_and_lift_and_drops_old_commands(mo
 
 
 # ---- where the objects start (run_sim.py --layout) -----------------------------------------------------------------
-TABLE_X, TABLE_Y, TABLE_Z = 0.332, 0.31, 0.745                          # table top: x +-0.332, y +-0.31, at z 0.745
+TABLE_X, TABLE_Y, TABLE_Z = 0.43, 0.31, 0.745                           # table top (widened): x +-0.43, y +-0.31, z 0.745
 
 
 def _below(m, b, root):
@@ -510,17 +510,22 @@ def test_by_default_the_box_stands_lengthwise_on_the_left_and_both_shoes_on_the_
     assert DEFAULT_LAYOUT == "box_left"
     m, d = load_sim(robot="rokae", box=box)
     bx, left, right = (collision_bounds(m, d, n) for n in ("umi_brown_box", "umi_sneaker_L", "umi_sneaker_R"))
-    assert box_xy(m, d) == pytest.approx([-0.16, 0.06], abs=0.005)          # the box on the left ...
+    assert box_xy(m, d) == pytest.approx({"seg": [-0.09, -0.10], "old": [-0.18, 0.05], "shell": [-0.16, 0.06]}[box],
+                                         abs=0.005)                          # the box on the left ...
     assert box_asleep(m, d) and d.ntree_awake == 2                           # ... settled, at rest
     assert left[0][0] > -0.01 and right[0][0] > left[1][0]                  # both shoes right of the middle
+    for n, x in (("umi_sneaker_L", 0.075), ("umi_sneaker_R", 0.195)):          # 3 cm right of where they are built
+        assert d.xpos[m.body(n).id][:2] == pytest.approx([x, -0.145], abs=0.005)
     assert -TABLE_X < bx[0][0] and bx[1][1] < TABLE_Y and -TABLE_Y < bx[0][1]   # on the table
     robot = {b for b in range(m.nbody) if m.body_rootid[b] == m.body("robot").id}
     assert not [c for c in d.contact[:d.ncon] if m.geom_bodyid[c.geom1] in robot or m.geom_bodyid[c.geom2] in robot]
     if box != "old":                                                         # (the old box is 30 x 22.5 cm)
         foot = real_box.points(m, d) if is_shell(m) else None
         R = d.xmat[m.body(SEG_ROOT).id].reshape(3, 3) if is_seg(m) else None
-        if is_seg(m):                                                        # lengthwise: long side along y
-            assert abs(R[1, 0]) == pytest.approx(1.0, abs=0.01)
+        if is_seg(m):                                                        # lengthwise: long side along y ...
+            assert R[1, 0] == pytest.approx(1.0, abs=0.01)                  # ... lid (+y in the box) on robot-left
+            lid = [b for b in range(m.nbody) if m.body(b).name.startswith("rbox_lid")]
+            assert max(d.xpos[b][0] for b in lid) < box_xy(m, d)[0]            # the open side faces the shoes
         else:
             bottom = foot[foot[:, 2] < TABLE_Z + 0.005]
             span = bottom.max(axis=0) - bottom.min(axis=0)
@@ -546,6 +551,33 @@ def test_the_default_box_is_clear_of_the_robot_and_the_shoes():
     box, robot, shoes = colliders(SEG_ROOT), colliders("robot"), colliders("umi_sneaker_L", "umi_sneaker_R")
     gap = lambda A, B: min(mujoco.mj_geomDistance(m, d, a, b, 0.3, fr) for a in A for b in B)
     assert gap(box, robot) > 0.025 and gap(box, shoes) > 0.02               # the team's T015 rule
+
+
+def test_the_table_is_widened_to_both_sides_and_its_look_follows():
+    from sim_bridge import TABLE_TOP, TABLE_WIDTH, TABLE_WIDTH_BUILT
+    built, m, d = load_sim(robot="rokae", table_width=TABLE_WIDTH_BUILT), *load_sim(robot="rokae")
+    m0, d0 = built
+    assert 2 * m.geom(TABLE_TOP).size[0] == pytest.approx(TABLE_WIDTH)
+    assert 2 * m0.geom(TABLE_TOP).size[0] == pytest.approx(TABLE_WIDTH_BUILT, abs=1e-6)
+    assert m.geom(TABLE_TOP).size[1] == pytest.approx(m0.geom(TABLE_TOP).size[1])          # front to back stays
+    grow = (TABLE_WIDTH - TABLE_WIDTH_BUILT) / 2
+    for name in ("col_umi_table_frame_0", "col_umi_table_frame_7"):                       # legs move out
+        assert abs(m.geom(name).pos[0]) == pytest.approx(abs(m0.geom(name).pos[0]) + grow, abs=1e-6)
+    def drawn_x(model, data):                                                           # the table in the room mesh
+        xs = []
+        for g in range(model.ngeom):
+            if model.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or model.geom_contype[g] or model.geom_bodyid[g]:
+                continue
+            mid = model.geom_dataid[g]
+            V = model.mesh_vert[model.mesh_vertadr[mid]:][:model.mesh_vertnum[mid]]
+            W = V @ data.geom_xmat[g].reshape(3, 3).T + data.geom_xpos[g]
+            top = W[(np.abs(W[:, 1]) < 0.3) & (np.abs(W[:, 2] - TABLE_Z) < 0.005) & (np.abs(W[:, 0]) < 0.6)]
+            xs += list(top[:, 0])
+        return min(xs), max(xs)
+    lo, hi = drawn_x(m, d)
+    assert lo == pytest.approx(-TABLE_WIDTH / 2, abs=0.005) and hi == pytest.approx(TABLE_WIDTH / 2, abs=0.005)
+    lo0, hi0 = drawn_x(m0, d0)
+    assert hi0 == pytest.approx(TABLE_WIDTH_BUILT / 2, abs=0.005)
 
 
 def test_an_unknown_layout_is_refused():

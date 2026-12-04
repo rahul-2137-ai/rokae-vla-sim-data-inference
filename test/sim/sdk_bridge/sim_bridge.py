@@ -76,17 +76,26 @@ RIGHT_ARM_START = [-2.0444, 0.7444, -0.7606, 1.9703, -2.5133, 0.7002, 0.7507]
 #   original: as the scene is built: the box at the back on the left, both shoes together in front, right of the
 #             middle. With the segmented box the scene stands it where the team placed it clear of the robot and the
 #             shoes (T015: -0.108, 0.0945, yaw 3 deg), its long side across the table.
-#   box_left: the default (2026-12-04). As original, but the box stands lengthwise (long side pointing at the robot),
-#             turned so that its lid is hinged on the inner (+x) wall: on the outer wall the open lid of the new box
-#             (80 deg) hits the left gripper at the home pose. The spot is the best of a 2 cm grid search with the
-#             segmented box at the home pose: 40 mm from the robot, 71 mm from the shoes, 62 mm from the table edge
-#             (the team's T015 rule: >= 25 mm from the robot, >= 20 mm from the shoes).
+#   box_left: the default (2026-12-04). As original, but the box stands lengthwise (long side pointing at the robot).
+#             A box entry may give a spot per box type (seg / shell / old), found by grid search at the home pose
+#             against the team's T015 rule (>= 25 mm from the robot, >= 20 mm from the shoes):
+#               seg  : lid on the outer (robot-left) side, so the side facing the shoes is open for putting them in.
+#                      Its lid (80 deg) then reaches over to the left gripper, which fixes x (27 mm from the robot,
+#                      whatever y). y -0.10 brings it 23 cm nearer the robot than the first spot (y 0.13), beside the
+#                      shoes, 43 mm from the table's front edge (about as near as the table allows); to keep the shoes
+#                      clear, both stand 3 cm right of where the scene builds them (30 mm from the box).
+#               old  : no lid (four flaps folded down): 53 mm from the robot, 40 mm from the shoes.
+#               shell: lid on the inner side: its lid leans 30 deg past upright, and on the outer side it touches the
+#                      left gripper or hangs past the table edge wherever it fits. 40 mm from the robot, 71 mm from
+#                      the shoes.
 ROKAE_LAYOUTS = {
     "bimanual": {"umi_brown_box": (0.0, 0.115, 90.0),
                  "umi_sneaker_L": (-0.165, -0.19, 0.0),
                  "umi_sneaker_R": (0.165, -0.19, 180.0)},
     "original": {},
-    "box_left": {"umi_brown_box": (-0.16, 0.06, 270.0)},
+    "box_left": {"umi_brown_box": {"seg": (-0.09, -0.10, 90.0), "old": (-0.18, 0.05, 90.0), "shell": (-0.16, 0.06, 270.0)},
+                 "umi_sneaker_L": (0.075, -0.145, 87.0),                 # as built (0.045, 0.165), 3 cm to the right
+                 "umi_sneaker_R": (0.195, -0.145, 93.0)},
 }
 DEFAULT_LAYOUT = "box_left"
 # Folded-down flaps of umi_brown_box: joint -> (start angle, spring rest angle). The spring rest is the hinge's limit
@@ -104,12 +113,94 @@ MAX_MESH_VERTICES = 300_000
 _split_cache = {}
 
 
+_compiled_cache = {}
+
+
+def _compiled(scene: str):
+    """The scene as built, compiled once per file version (read-only: mesh data for the split and table plans)."""
+    key = (os.path.abspath(scene), os.path.getmtime(scene))
+    if key not in _compiled_cache:
+        _compiled_cache[key] = mujoco.MjSpec.from_file(scene).compile()
+    return _compiled_cache[key]
+
+
+def _mesh_data(m0, mid, fa, fn):
+    return {"vert": (m0.mesh_vert[m0.mesh_vertadr[mid]:][:m0.mesh_vertnum[mid]], m0.mesh_face[fa:fa + fn]),
+            "texcoord": (m0.mesh_texcoord[m0.mesh_texcoordadr[mid]:][:m0.mesh_texcoordnum[mid]], m0.mesh_facetexcoord[fa:fa + fn]),
+            "normal": (m0.mesh_normal[m0.mesh_normaladr[mid]:][:m0.mesh_normalnum[mid]], m0.mesh_facenormal[fa:fa + fn])}
+
+
+# The UMI table in the AR5 scenes: as built 66.3 cm side to side (x +-0.3315) and 62.1 cm front to back. TABLE_WIDTH widens
+# it to both sides alike (run_sim.py --table-width): the top grows, the legs and side bars move out, the cross bars grow,
+# and the table's vertices in the baked room mesh move out with them (the rest of that mesh stays). Front to back and the
+# height stay. Nearest other furniture: a cardboard box on the floor at x <= -0.434 (11 cm high), so up to ~20 cm extra
+# nothing new touches.
+TABLE_TOP = "col_umi_table_top_0"
+TABLE_WIDTH_BUILT = 0.663
+TABLE_WIDTH = 0.86
+_table_cache = {}
+
+
+def _table_plan(scene: str, width: float):
+    """Visual mesh geoms carrying the table, with the table's vertices moved out by (width - built) / 2 per side."""
+    key = (os.path.abspath(scene), os.path.getmtime(scene), round(width, 6))
+    if key in _table_cache:
+        return _table_cache[key]
+    m0 = _compiled(scene)
+    t = mujoco.mj_name2id(m0, mujoco.mjtObj.mjOBJ_GEOM, TABLE_TOP)
+    plan = []
+    if t >= 0:
+        d0 = mujoco.MjData(m0)
+        mujoco.mj_kinematics(m0, d0)
+        c, (hx, hy, hz) = d0.geom_xpos[t], m0.geom_size[t]
+        top_z, grow = c[2] + hz, (width - 2 * hx) / 2
+        for g in range(m0.ngeom):
+            mid = m0.geom_dataid[g]
+            if (m0.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or m0.geom_contype[g] or m0.geom_conaffinity[g]
+                    or m0.geom_bodyid[g] != 0 or m0.mesh_vertnum[mid] > MAX_MESH_VERTICES):   # (split meshes: not table)
+                continue
+            R, p = d0.geom_xmat[g].reshape(3, 3), d0.geom_xpos[g]
+            data = _mesh_data(m0, mid, m0.mesh_faceadr[mid], m0.mesh_facenum[mid])
+            V = np.array(data["vert"][0]); W = V @ R.T + p
+            inside = ((np.abs(W[:, 0] - c[0]) < hx + 0.013) & (np.abs(W[:, 1] - c[1]) < hy + 0.013)
+                      & (W[:, 2] > 0.005) & (W[:, 2] < top_z + 0.013))            # the table: top, frame and legs
+            outer = inside & (np.abs(W[:, 0] - c[0]) > 0.15)                       # its outer parts move out
+            if not outer.any():
+                continue
+            W[outer, 0] += np.sign(W[outer, 0] - c[0]) * grow
+            V = (W - p) @ R
+            piece = {k: (np.array(v).ravel(), np.asarray(f, dtype=np.int32).ravel()) for k, (v, f) in data.items()}
+            piece["vert"] = (V.ravel(), piece["vert"][1])
+            plan.append({"geom": m0.geom(g).name, "mesh": m0.mesh(mid).name, "body": 0, "body_name": "",
+                         "pos": m0.geom_pos[g].copy(), "quat": m0.geom_quat[g].copy(), "pieces": [piece]})
+    _table_cache[key] = plan
+    return plan
+
+
+def _widen_table(spec, scene, width):
+    """Widen the table's collision boxes (in spec) and its look (via _table_plan) to `width` m side to side."""
+    top = spec.geom(TABLE_TOP)
+    if top is None or abs(width - 2 * top.size[0]) < 1e-6:
+        return
+    grow = (width - 2 * top.size[0]) / 2
+    cx = top.pos[0]
+    top.size = [top.size[0] + grow, top.size[1], top.size[2]]
+    for g in spec.geoms:
+        if not g.name.startswith("col_umi_table_frame_"):
+            continue
+        if g.size[0] > 0.1:                                   # bars running side to side: longer
+            g.size = [g.size[0] + grow, g.size[1], g.size[2]]
+        elif abs(g.pos[0] - cx) > 0.15:                      # legs and bars at the sides: outwards
+            g.pos = [g.pos[0] + math.copysign(grow, g.pos[0] - cx), g.pos[1], g.pos[2]]
+    _apply_split(spec, _table_plan(scene, width), suffix="w")
+
+
 def _split_plan(scene: str):
     """Per oversized visual mesh geom: its placement plus the vertex/face arrays of each piece (cached per file)."""
     key = (os.path.abspath(scene), os.path.getmtime(scene))
     if key in _split_cache:
         return _split_cache[key]
-    m0 = mujoco.MjSpec.from_file(scene).compile()
+    m0 = _compiled(scene)
     plan = []
     for g in range(m0.ngeom):
         mid = m0.geom_dataid[g]
@@ -139,28 +230,32 @@ def _split_plan(scene: str):
     return plan
 
 
-def _apply_split(spec, plan):
+def _apply_split(spec, plan, suffix="part"):
     for p in plan:
         g = spec.geom(p["geom"])
+        if g is None:                                         # (already replaced by another plan)
+            continue
         material, rgba, group = g.material, list(g.rgba), g.group
         spec.delete(g)
         if not any(other.meshname == p["mesh"] for other in spec.geoms):
             spec.delete(spec.mesh(p["mesh"]))
         body = spec.worldbody if p["body"] == 0 else spec.body(p["body_name"])
         for k, piece in enumerate(p["pieces"]):
-            name = f"{p['mesh']}_part{k}"
+            name = f"{p['mesh']}_{suffix}{k}"
             spec.add_mesh(name=name, uservert=piece["vert"][0], userface=piece["vert"][1],
                           usertexcoord=piece["texcoord"][0], userfacetexcoord=piece["texcoord"][1],
                           usernormal=piece["normal"][0], userfacenormal=piece["normal"][1],
                           inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
-            body.add_geom(name=f"{p['geom']}_part{k}", type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name,
+            body.add_geom(name=f"{p['geom']}_{suffix}{k}", type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name,
                           material=material, rgba=rgba, group=group, contype=0, conaffinity=0, mass=0,
                           pos=p["pos"], quat=p["quat"])
 
 
 def load_sim(scene: str = None, robot: str = "nero", layout: str = None, box: str = None,
-             box_type: str = DEFAULT_BOX_TYPE, box_mesh: float = real_box.MESH):
+             box_type: str = DEFAULT_BOX_TYPE, box_mesh: float = real_box.MESH, table_width: float = TABLE_WIDTH):
     """Load a scene for the robot (default scene per robot) and reset it to the 'home' keyframe.
+
+    table_width (rokae only): the UMI table's size side to side, m (TABLE_WIDTH; TABLE_WIDTH_BUILT = as built).
 
     box (rokae only, see BOXES): None = what the scene file has ('seg' for the default scene). 'shell' swaps the
            scene's rigid box for the one-sheet shell (real_box.py; mesh size box_mesh m) at load time, which switches
@@ -181,6 +276,8 @@ def load_sim(scene: str = None, robot: str = "nero", layout: str = None, box: st
     scene = scene or DEFAULT_SCENES[robot]
     spec = mujoco.MjSpec.from_file(scene)
     _apply_split(spec, _split_plan(scene))
+    if robot == "rokae":
+        _widen_table(spec, scene, table_width)
     if robot == "rokae" and box == "shell":
         _swap_in_real_box(spec, layout, box_mesh)
     m = spec.compile()
@@ -208,7 +305,7 @@ def _swap_in_real_box(spec, layout, mesh):
     """Replace the rigid umi_brown_box with the real shoe box shell, where the layout (or else the scene) puts it."""
     old = spec.body(real_box.NAME)
     if real_box.NAME in ROKAE_LAYOUTS[layout]:
-        x, y, yaw = ROKAE_LAYOUTS[layout][real_box.NAME]
+        x, y, yaw = _spot(ROKAE_LAYOUTS[layout][real_box.NAME], "shell")
         yaw = math.radians(yaw)
     else:                                                   # where the scene has it
         x, y = old.pos[0], old.pos[1]
@@ -222,7 +319,9 @@ def _swap_in_real_box(spec, layout, mesh):
 def _apply_layout(m, d, layout):
     """Put the objects of ROKAE_LAYOUTS[layout] in place (bodies the scene does not have are skipped); with the box
     in the middle, fold its flaps down. Call after resetting to the keyframe, before settling."""
-    placed = ROKAE_LAYOUTS[layout]
+    kind = ("shell" if real_box.flex_id(m) >= 0 else
+            "seg" if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, SEG_ROOT) >= 0 else "old")
+    placed = {body: _spot(spot, kind) for body, spot in ROKAE_LAYOUTS[layout].items()}
     for body, (x, y, yaw) in placed.items():
         b = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, body)
         if b < 0 or m.body_jntnum[b] < 1 or m.jnt_type[m.body_jntadr[b]] != mujoco.mjtJoint.mjJNT_FREE:
@@ -239,6 +338,11 @@ def _apply_layout(m, d, layout):
             if _has_joint(m, joint):
                 a = m.jnt_qposadr[m.joint(joint).id]
                 d.qpos[a], m.qpos_spring[a] = start, rest
+
+
+def _spot(spot, kind):
+    """A layout entry's (x, y, yaw): the same for every box type, or one per box type ({"seg": ..., "old": ...})."""
+    return spot[kind] if isinstance(spot, dict) else spot
 
 
 def _place_seg_box(m, d, x, y, yaw_deg):

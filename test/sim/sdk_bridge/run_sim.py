@@ -31,7 +31,8 @@ from robot_sdk.core.channel import ChannelFactoryInitialize
 from camera_server import CAMERAS_BY_ROBOT, CameraServer
 import real_box
 from sim_bridge import (BOX_TYPES, BOXES, DEFAULT_BOX, DEFAULT_BOX_TYPE, DEFAULT_LAYOUT, DEFAULT_SCENES, PHYSICS_V3,
-                        ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, SEG_ROOT, SimBridge, load_sim, rokae_box_scene)
+                        ROKAE_LAYOUTS, ROKAE_MOBILE_SCENE, SEG_ROOT, TABLE_TOP, TABLE_WIDTH, TABLE_WIDTH_BUILT,
+                        SimBridge, load_sim, rokae_box_scene)
 
 ROBOT_TITLES = {"nero": "LinearBot + Nero arms (shoe factory)", "rokae": "LinearBot + ROKAE AR5 arms (UMI table room)"}
 
@@ -45,7 +46,7 @@ def main():
     ap.add_argument("--scene", default=None, help="MuJoCo scene file (default: the robot's scene; overrides --box)")
     ap.add_argument("--layout", choices=list(ROKAE_LAYOUTS), default=DEFAULT_LAYOUT,
                     help="rokae only: where the objects start on the table. box_left (default): the box on the left, "
-                         "lengthwise (long side pointing at the robot, lid on its inner side), both shoes together on the "
+                         "lengthwise (long side pointing at the robot, lid on its outer side), both shoes together on the "
                          "right; original: the box at the back on the left, across the table, both shoes in front, right "
                          "of the middle; bimanual: the box lengthwise "
                          "at the back, the left shoe in front of it on the left, the right shoe in front of it on the "
@@ -76,6 +77,9 @@ def main():
     ap.add_argument("--box-mesh", type=float, default=real_box.MESH * 1000,
                     help="--box shell: mesh size in mm (default %(default)g; 20 = as tested in sim_tests, but ~5x slower "
                          "than real time while the box is touched: use with --time-scale 0.2)")
+    ap.add_argument("--table-width", type=float, default=TABLE_WIDTH * 100,
+                    help="rokae only: the table's size side to side in cm (default %(default)g; as built "
+                         f"{TABLE_WIDTH_BUILT * 100:g}); it grows to both sides alike, front to back stays 62 cm")
     ap.add_argument("--time-scale", type=float, default=1.0,
                     help="sim seconds per wall-clock second (default %(default)s). If the sim cannot keep up it runs as "
                          "fast as it can and prints the speed reached. Robot state and camera frames are stamped in sim time")
@@ -126,7 +130,7 @@ def main():
     ChannelFactoryInitialize(args.domain, args.interface)
     print(f"loading {ROBOT_TITLES[args.robot]} ...", flush=True)
     m, d = load_sim(scene, robot=args.robot, layout=args.layout, box=box if box == "shell" else None,
-                    box_mesh=args.box_mesh / 1000)
+                    box_mesh=args.box_mesh / 1000, table_width=args.table_width / 100)
     if args.fast:
         m.opt.noslip_iterations = 0; m.opt.cone = mujoco.mjtCone.mjCONE_PYRAMIDAL; m.opt.impratio = 1
     bridge = SimBridge(m, d, rc)
@@ -140,7 +144,7 @@ def main():
     print(f"  publishes : {rc.TOPIC_LOW_STATE}, {rc.TOPIC_GRIPPER_STATE}, {rc.TOPIC_BASE_STATE}")
     if args.robot == "rokae":
         print(f"  layout    : {args.layout} - " + {
-            "box_left": "the box on the left, lengthwise (lid on its inner side), both shoes on the right",
+            "box_left": "the box on the left, lengthwise (lid on its outer side), both shoes on the right",
             "original": "the box at the back on the left, across the table, both shoes in front on the right",
             "bimanual": "the box lengthwise at the back, the left shoe in front of it on the left, the right shoe on "
                         "the right"}[args.layout])
@@ -158,6 +162,9 @@ def main():
                   f"{physics}")
         else:
             print(f"  box       : the earlier rigid box with hinged flaps; {physics}")
+        top = m.geom(TABLE_TOP).size
+        print(f"  table     : {top[0] * 200:.0f} x {top[1] * 200:.0f} cm (side to side x front to back; built "
+              f"{TABLE_WIDTH_BUILT * 100:.0f} x {top[1] * 200:.0f})")
         print(f"  scene     : {os.path.relpath(scene)} | sim speed target {time_scale:g}x real time")
         if bridge.randomizer is not None:
             r = bridge.randomizer

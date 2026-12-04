@@ -62,6 +62,7 @@ Teleop also needs the XRoboToolkit PC service (`/opt/apps/roboticsservice`) and 
 ./rokae_sim.sh --box-type max      # the worn real box (lid and flaps flat) instead of the new one
 ./rokae_sim.sh --box shell         # the real box as one bendable cardboard shell
 ./rokae_sim.sh --box old           # the earlier rigid box
+./rokae_sim.sh --table-width 66     # the table at its built width (default 86 cm: 10 cm wider on each side)
 
 cd data_collection_ws
 ./tele_op.sh                        # PICO VR teleop

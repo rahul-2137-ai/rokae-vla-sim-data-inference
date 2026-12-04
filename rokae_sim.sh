@@ -6,13 +6,15 @@
 #   tcp://127.0.0.1:5555
 #
 #   ./rokae_sim.sh               # with the MuJoCo viewer; base and lift fixed (the scene used for data collection)
-#                                # table: the box on the left, lengthwise (long side pointing at the robot, lid on its
-#                                # inner side), both shoes on the right; the shoes always start at the same spots
+#                                # table: 86 cm wide (the built 66 cm table widened 10 cm on each side); the box on the
+#                                # left, lengthwise (long side pointing at the robot, lid on its outer side) close to the
+#                                # robot, both shoes on the right; everything always starts at the same spots
 #                                # (Backspace in the viewer puts everything back there)
 #                                # the box is the real shoe box (30.5 x 18 x 11.5 cm, 148 g, photo print), segmented:
 #                                # rigid strips on fitted spring hinges (the team's box from sim_tests, umi_env/sim/physics_v3);
 #                                # real time; the scene runs integrator discrete, no noslip. Ctrl + right-drag on the box in
 #                                # the viewer pulls it like a hand
+#   ./rokae_sim.sh --table-width 66    # the table at its built width (any width in cm)
 #   ./rokae_sim.sh --box-type max      # the worn box: lid and flaps lie flat (the back flap reaches past the table edge)
 #   ./rokae_sim.sh --box shell         # the real box as one bendable cardboard shell (umi_env/sim/real_box)
 #   ./rokae_sim.sh --box shell --box-mesh 20 --time-scale 0.2   # ... at the mesh tested in sim_tests, in slow motion
