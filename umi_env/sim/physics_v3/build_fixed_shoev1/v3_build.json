@@ -1,0 +1,299 @@
+{
+ "box": "hinge",
+ "source": "../../physics_v2/build_fixed/scene.xml",
+ "shoe_card": "../../../../params/cards/shoe_ID59_v1.json",
+ "shoes": {
+  "umi_sneaker_L": {
+   "ball_line_x_m": 0.05639169999999999,
+   "hinge_x_m": 0.047063,
+   "hinge_from_heel_fraction": 0.6665099030339148,
+   "toe_box_from_x_m": 0.08424680000000001,
+   "length_m": 0.278551,
+   "forefoot_pieces": [
+    "c8",
+    "u8",
+    "c9",
+    "u9",
+    "c10",
+    "c11"
+   ],
+   "toe_box_pieces": [
+    "u10",
+    "u11"
+   ],
+   "parts": {
+    "sole": {
+     "mass_kg": 0.17056199999999996,
+     "pieces": 12
+    },
+    "toe_box": {
+     "mass_kg": 0.013754999999999996,
+     "pieces": 2
+    },
+    "heel_counter": {
+     "mass_kg": 0.016505999999999996,
+     "pieces": 6
+    },
+    "collar": {
+     "mass_kg": 0.011003999999999998,
+     "pieces": 12
+    },
+    "tongue": {
+     "mass_kg": 0.016505999999999996,
+     "pieces": 2
+    },
+    "upper": {
+     "mass_kg": 0.04676699999999999,
+     "pieces": 12
+    }
+   },
+   "total_mass_kg": 0.2750999999999999,
+   "visual": "repaired mesh split at the ball line into a rear and a fore piece, each rigid on its body",
+   "t021": {
+    "replaced": [
+     {
+      "slice": "u6",
+      "body": "shoe",
+      "volume_cm3": 98.88379425765432,
+      "pieces_cm3": {
+       "p": 4.16901251980964,
+       "n": 4.227273614963506,
+       "t": 81.54096685095544
+      },
+      "inward_axis_p": [
+       0.2004,
+       -0.9797,
+       -0.0
+      ],
+      "inward_axis_n": [
+       0.0992,
+       0.9951,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u7",
+      "body": "shoe",
+      "volume_cm3": 98.84867180939166,
+      "pieces_cm3": {
+       "p": 3.7428260723345694,
+       "n": 4.7779004473201265,
+       "t": 82.63225165261035
+      },
+      "inward_axis_p": [
+       0.024,
+       -0.9997,
+       -0.0
+      ],
+      "inward_axis_n": [
+       -0.0172,
+       0.9999,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u8",
+      "body": "forefoot",
+      "volume_cm3": 71.73855419124668,
+      "pieces_cm3": {
+       "p": 2.3184066438702127,
+       "n": 3.074411694995863,
+       "t": 57.27717966953196
+      },
+      "inward_axis_p": [
+       -0.1412,
+       -0.99,
+       -0.0
+      ],
+      "inward_axis_n": [
+       -0.0741,
+       0.9972,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u9",
+      "body": "forefoot",
+      "volume_cm3": 54.391665684128,
+      "pieces_cm3": {
+       "p": 2.547872227554361,
+       "n": 2.172892340981144,
+       "t": 44.935702979986935
+      },
+      "inward_axis_p": [
+       -0.1451,
+       -0.9894,
+       -0.0
+      ],
+      "inward_axis_n": [
+       -0.2265,
+       0.974,
+       -0.0
+      ]
+     }
+    ],
+    "wall_thickness_m": 0.008,
+    "stiffness_N_per_m": 3000.0,
+    "damping": 12.0,
+    "copied_from": "umi_sneaker_L_w1p_j",
+    "range": "-0.006 0.006",
+    "armature": "0.02",
+    "solreflimit": "0.004 1",
+    "solimplimit": "0.95 0.99 0.001",
+    "top_piece": "fixed to the slice's body (shoe or forefoot): the tongue u4/u5 ends at x = 0, in front of it there is no tongue to ride"
+   },
+   "t024_collar_fold": null
+  },
+  "umi_sneaker_R": {
+   "ball_line_x_m": 0.05639169999999999,
+   "hinge_x_m": 0.047063,
+   "hinge_from_heel_fraction": 0.6665099030339148,
+   "toe_box_from_x_m": 0.08424680000000001,
+   "length_m": 0.278551,
+   "forefoot_pieces": [
+    "c8",
+    "u8",
+    "c9",
+    "u9",
+    "c10",
+    "c11"
+   ],
+   "toe_box_pieces": [
+    "u10",
+    "u11"
+   ],
+   "parts": {
+    "sole": {
+     "mass_kg": 0.17335199999999998,
+     "pieces": 12
+    },
+    "toe_box": {
+     "mass_kg": 0.013979999999999996,
+     "pieces": 2
+    },
+    "heel_counter": {
+     "mass_kg": 0.016775999999999996,
+     "pieces": 6
+    },
+    "collar": {
+     "mass_kg": 0.011183999999999996,
+     "pieces": 12
+    },
+    "tongue": {
+     "mass_kg": 0.016775999999999996,
+     "pieces": 2
+    },
+    "upper": {
+     "mass_kg": 0.04753199999999999,
+     "pieces": 12
+    }
+   },
+   "total_mass_kg": 0.27959999999999996,
+   "visual": "repaired mesh split at the ball line into a rear and a fore piece, each rigid on its body",
+   "t021": {
+    "replaced": [
+     {
+      "slice": "u6",
+      "body": "shoe",
+      "volume_cm3": 96.97807714402364,
+      "pieces_cm3": {
+       "p": 4.3879165233534625,
+       "n": 3.8834412487194023,
+       "t": 80.46471455342727
+      },
+      "inward_axis_p": [
+       0.1212,
+       -0.9926,
+       -0.0
+      ],
+      "inward_axis_n": [
+       0.2735,
+       0.9619,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u7",
+      "body": "shoe",
+      "volume_cm3": 98.84867180939166,
+      "pieces_cm3": {
+       "p": 4.777903216738391,
+       "n": 3.7428270244975756,
+       "t": 82.63214961168397
+      },
+      "inward_axis_p": [
+       -0.0172,
+       -0.9999,
+       -0.0
+      ],
+      "inward_axis_n": [
+       0.024,
+       0.9997,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u8",
+      "body": "forefoot",
+      "volume_cm3": 71.73855419124666,
+      "pieces_cm3": {
+       "p": 3.0744116949958626,
+       "n": 2.3184066438702122,
+       "t": 57.277169968211666
+      },
+      "inward_axis_p": [
+       -0.0741,
+       -0.9972,
+       -0.0
+      ],
+      "inward_axis_n": [
+       -0.1412,
+       0.99,
+       -0.0
+      ]
+     },
+     {
+      "slice": "u9",
+      "body": "forefoot",
+      "volume_cm3": 54.28777193205868,
+      "pieces_cm3": {
+       "p": 2.1728976299894684,
+       "n": 2.458136843822331,
+       "t": 44.933807233713104
+      },
+      "inward_axis_p": [
+       -0.2265,
+       -0.974,
+       -0.0
+      ],
+      "inward_axis_n": [
+       -0.1489,
+       0.9888,
+       -0.0
+      ]
+     }
+    ],
+    "wall_thickness_m": 0.008,
+    "stiffness_N_per_m": 3000.0,
+    "damping": 12.0,
+    "copied_from": "umi_sneaker_R_w1p_j",
+    "range": "-0.006 0.006",
+    "armature": "0.02",
+    "solreflimit": "0.004 1",
+    "solimplimit": "0.95 0.99 0.001",
+    "top_piece": "fixed to the slice's body (shoe or forefoot): the tongue u4/u5 ends at x = 0, in front of it there is no tongue to ride"
+   },
+   "t024_collar_fold": null
+  }
+ },
+ "nq": 440,
+ "nv": 416,
+ "nu": 16,
+ "nbody": 292,
+ "ngeom": 1581,
+ "nflexvert": 0,
+ "timestep": 0.002,
+ "integrator": "mjINT_DISCRETE",
+ "noslip": 0,
+ "box_subtree_mass_kg": 0.1719
+}

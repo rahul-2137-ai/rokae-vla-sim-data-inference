@@ -153,7 +153,7 @@ def pinch(m, label, force=None, seconds=2.5, shut=None):
                 cn = d.contact[k]; b1, b2 = m.geom_bodyid[cn.geom1], m.geom_bodyid[cn.geom2]
                 if (b1 in jb and (b2 == sb or m.body_parentid[b2] == sb)) or (b2 in jb and (b1 == sb or m.body_parentid[b1] == sb)): pen = max(pen, -cn.dist); mujoco.mj_contactForce(m, d, k, fr); nf = max(nf, fr[0])
     ja = d.qpos[m.jnt_qposadr[mujoco.mj_name2id(m, OJ, side + "_jaw_left")]]
-    wj = [j for j in range(m.njnt) if m.jnt_type[j] == 2 and m.body_parentid[m.jnt_bodyid[j]] == sb]; give = max([abs(d.qpos[m.jnt_qposadr[j]]) for j in wj] + [0.0]) * 1000
+    wj = [j for j in range(m.njnt) if m.jnt_type[j] == 2 and m.body_parentid[m.jnt_bodyid[j]] == sb and not __import__("re").search(r"_u\d+t_j$", mujoco.mj_id2name(m, OJ, j) or "")]; give = max([abs(d.qpos[m.jnt_qposadr[j]]) for j in wj] + [0.0]) * 1000      # T025: shoe v1's lace-area top slides are not collar give
     r = dict(case=label, collar_give_mm=round(float(give), 2), held=bool(z0 - d.qpos[a + 2] < 0.02), slip_mm=round(float((z0 - d.qpos[a + 2]) * 1000), 1), max_pad_penetration_mm=round(pen * 1000, 2), max_normal_force_N=round(float(nf), 1), jaw_angle_deg=round(float(np.degrees(ja)), 1), jaw_range_deg=np.degrees(m.jnt_range[mujoco.mj_name2id(m, OJ, side + "_jaw_left")]).round(1).tolist())
     REP["pinch"].append(r); print("  ", r); return r
 try:

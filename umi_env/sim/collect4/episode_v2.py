@@ -450,7 +450,7 @@ def box_corners(name):
     """world corners of a body's box colliders (its physical footprint)"""
     b = m.body(name).id; P = []
     for g in range(m.ngeom):
-        if (m.geom_bodyid[g] == b or (m.body_parentid[m.geom_bodyid[g]] == b and ("sneaker" in name or "wall" in m.body(m.geom_bodyid[g]).name))) and m.geom_contype[g] and m.geom_type[g] in (6, 7):
+        if (m.geom_bodyid[g] == b or (m.body_parentid[m.geom_bodyid[g]] == b and ("sneaker" in name or "wall" in m.body(m.geom_bodyid[g]).name)) or ("sneaker" in name and m.body_rootid[m.geom_bodyid[g]] == b and _re.search(r"_u\d+[tpn]_b$", m.body(m.geom_bodyid[g]).name))) and m.geom_contype[g] and m.geom_type[g] in (6, 7):      # T025: shoe v1's u-piece slide bodies one level deeper (under the forefoot) count too
             Rg_ = d.geom_xmat[g].reshape(3, 3)
             if m.geom_type[g] == 6: C = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * m.geom_size[g]
             else: mid_ = m.geom_dataid[g]; C = m.mesh_vert[m.mesh_vertadr[mid_]:m.mesh_vertadr[mid_] + m.mesh_vertnum[mid_]]

@@ -81,7 +81,7 @@ cd inference_on_sim
 | `test/sim/sdk_bridge/` | MuJoCo ↔ robot_sdk bridge (DDS state/commands, zmq camera server) |
 | `umi_env/sim/physics_v2/` | ROKAE scene source: `build_fixed/` (robot and room; `physics_v3` is built from it), `build/` (mobile), build + physics tests |
 | `umi_env/sim/robot_rokae/` | AR5 arm model (URDF/meshes, colliders, builder) |
-| `umi_env/sim/physics_v3/`, `params/` | The default AR5 scene: the real shoe box, segmented (the team's box from `sim_tests`), built from `physics_v2` by `build_v3.py`; material cards and box geometry in `params/` ([README](umi_env/sim/physics_v3/README.md)) |
+| `umi_env/sim/physics_v3/`, `params/` | The default AR5 scene: the real shoe box, segmented (the team's box from `sim_tests`), and the deformable shoe v1.1 (ID 59, jointed, from `sim_tests` `shoe-v1.1`), built from `physics_v2` by `build_v3.py`; material cards and box geometry in `params/` ([README](umi_env/sim/physics_v3/README.md)) |
 | `umi_env/sim/real_box/`, `test/sim/sdk_bridge/real_box.py` | The real shoe box as one bendable cardboard shell, `--box shell` ([README](umi_env/sim/real_box/README.md)) |
 | `umi_env/sim/build/room_dr_final/mjcf/` | Room, props, shoe and box meshes/textures used by the scene (only the files it loads) |
 | `umi_env/sim/collect*/`, `umi_env/scripts/` | Scripted episode generation and scene-building scripts |

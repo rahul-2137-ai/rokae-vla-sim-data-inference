@@ -1,0 +1,1146 @@
+{
+ "_comment": "Shoe card ID 59, version shoe_ID59_v1 (T025 release, 2026-12-08). Built from experiments/T024-shoe-v1-pilot/card_ID59_v1_PILOT.json (itself params/cards/shoe_umi_sneaker_LIT.json + T024). The ID 59 measured size and masses are the card's own values (physics_v3/shoe_v1.py scales the sim mesh per axis to them and spreads the part masses over each shoe's weighed mass). Every numeric value has range [low, high] and range_rule (brief T025 A2); range_status from the T025 A4 stability check. Stiffness values are placeholders until the user's tests.",
+ "card_version": "shoe_ID59_v1.1",
+ "sources": {
+  "healey2022": "Healey LA, Hoogkamer W (2022) Longitudinal bending stiffness does not affect running economy in Nike Vaporfly shoes. J Sport Health Sci 11. https://doi.org/10.1016/j.jshs.2021.07.002 (full text: https://europepmc.org/article/PMC/PMC9189697)",
+  "fu2022": "Fu F, Guo L, Tang X et al. (2022) Effect of the innovative running shoes with the special midsole structure on the female runners' lower limb biomechanics. Front Bioeng Biotechnol. https://doi.org/10.3389/fbioe.2022.866321 (full text: https://europepmc.org/article/PMC/PMC9208082)",
+  "koegel2024": "Koegel J, Huerta S, Gambietz M et al. (2024) Clustering runners' response to different midsole stack heights: a field study. Sensors 24:4694. https://doi.org/10.3390/s24144694 (full text: https://europepmc.org/article/PMC/PMC11280980)",
+  "chen2023": "Chen et al. (2023) Mechanical behavior of closed-cell ethylene-vinyl acetate foam under compression. Polymers 16:34. https://doi.org/10.3390/polym16010034 (full text: https://europepmc.org/article/PMC/PMC10780418)",
+  "verdejo2004": "Verdejo R, Mills NJ (2004) Heel-shoe interactions and the durability of EVA foam running-shoe midsoles. J Biomech 37:1379-1386. https://doi.org/10.1016/j.jbiomech.2003.12.022 (abstract opened: https://europepmc.org/abstract/MED/15275845)",
+  "gent1958": "Gent AN (1958) On the relation between indentation hardness and Young's modulus. Rubber Chem Technol 31(4):896-906. https://doi.org/10.5254/1.3542351 - NOT OPENED; formula as quoted on https://en.wikipedia.org/wiki/Shore_durometer"
+ },
+ "model": {
+  "name": "shoe ID 59 (the user's real shoe used with the real brown box; same model as the sim umi sneaker)",
+  "size_label": null,
+  "applies_to": [
+   "umi_sneaker_L",
+   "umi_sneaker_R"
+  ],
+  "length_m": {
+   "value": 0.28,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "two-book length",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "user, 2026-12-04: re-measured between two upright books (the sheet's 0.295 was rough)",
+   "status": "MEASURED",
+   "range": [
+    0.2744,
+    0.2856
+   ],
+   "range_rule": "MEASURED: +-2 % (T023 recommendation)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "width_m": {
+   "value": 0.1,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "ruler",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "shoe_dataset.xlsx ID 59 width 10 CM (user)",
+   "status": "MEASURED",
+   "range": [
+    0.098,
+    0.102
+   ],
+   "range_rule": "MEASURED: +-2 % (T023 recommendation)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "height_m": {
+   "value": 0.1,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "ruler",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "user, 2026-12-04: about 100 mm (approximate; the sheet's 10.8 cm was rough)",
+   "status": "MEASURED",
+   "range": [
+    0.098,
+    0.102
+   ],
+   "range_rule": "MEASURED: +-2 % (T023 recommendation)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "mass_L_kg": {
+   "value": 0.2751,
+   "units": "kg",
+   "uncertainty": null,
+   "probe": "kitchen scale",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "shoe_dataset.xlsx ID 59 left 275.1 G (user, 2026-11-28...12-02)",
+   "status": "MEASURED",
+   "range": [
+    0.269598,
+    0.280602
+   ],
+   "range_rule": "MEASURED: +-2 % (T023 recommendation)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "mass_R_kg": {
+   "value": 0.2796,
+   "units": "kg",
+   "uncertainty": null,
+   "probe": "kitchen scale",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "shoe_dataset.xlsx ID 59 right 279.6 G (user, 2026-11-28...12-02)",
+   "status": "MEASURED",
+   "range": [
+    0.274008,
+    0.285192
+   ],
+   "range_rule": "MEASURED: +-2 % (T023 recommendation)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "sim_mesh_size_m": {
+   "value": [
+    0.2588,
+    0.0982,
+    0.0933
+   ],
+   "units": "m",
+   "source": "MODEL CHOICE: the sim umi_sneaker v4 visual mesh extent (length, width, height) that the per-axis scale maps to the measured size",
+   "status": "MODEL",
+   "range": null,
+   "range_rule": "not numeric: no range",
+   "range_status": "n/a"
+  }
+ },
+ "frame": {
+  "note": "x from the heel end to the toe tip, z up from the table; fractions are of the shoe length",
+  "ball_line_fraction": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "sole_bend.md: mark where the sole folds",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: typical position of the forefoot flex line (about 70% of the length from the heel)",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  },
+  "toe_box_from_fraction": {
+   "value": 0.8,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: front 20% of the upper",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  },
+  "heel_counter_to_fraction": {
+   "value": 0.2,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "cut line",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rear 20% of the upper, below the collar",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  },
+  "outsole_thickness": {
+   "value": 0.006,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "caliper on the cut sole",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rubber layer 6 mm",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  }
+ },
+ "parts": {
+  "outsole": {
+   "mass": {
+    "value": 0.0675,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 30% of the total (rubber layer, the densest part); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.04725,
+     0.08775
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "midsole": {
+   "mass": {
+    "value": 0.0585,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 26% of the total (EVA foam, large volume, low density); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.04095,
+     0.07605
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "insole": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (thin foam footbed); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.00945,
+     0.01755
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "toe_box": {
+   "mass": {
+    "value": 0.01125,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 5% of the total (front 20% of the upper with its stiffener); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.007875,
+     0.014625
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "heel_counter": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (rear 20% of the upper with its stiffener); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.00945,
+     0.01755
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "collar": {
+   "mass": {
+    "value": 0.009,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 4% of the total (padded ring); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.0063,
+     0.0117
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "tongue": {
+   "mass": {
+    "value": 0.0135,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 6% of the total (padded pad); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.00945,
+     0.01755
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "upper": {
+   "mass": {
+    "value": 0.0315,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 14% of the total (the remaining knit/synthetic skin); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.02205,
+     0.04095
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "laces": {
+   "mass": {
+    "value": 0.00675,
+    "units": "kg",
+    "uncertainty": null,
+    "probe": "dissection, 0.1 g scale",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: 3% of the total (6 lace bars and eyelets); today's model splits only 62% sole / 38% upper",
+    "range": [
+     0.004725,
+     0.008775
+    ],
+    "range_rule": "ASSUMED part-mass split: +-30 %, then the parts are renormalised to the measured shoe mass",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "_comment": "ASSUMED split; physics_v3/shoe_v1.py renormalises the parts to each shoe's measured mass (model.mass_L_kg / mass_R_kg)"
+ },
+ "friction": {
+  "sole_table": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: today's sole value (the scene's table has 1.0 and MuJoCo uses the larger of the two)",
+   "range": [
+    0.42,
+    0.98
+   ],
+   "range_rule": "ASSUMED friction: x0.6-x1.4 (ASSUMED rule, brief T025 A2)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "upper_pad": {
+   "value": 0.5,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: today's upper value (the pads have 0.9; the larger applies)",
+   "range": [
+    0.3,
+    0.7
+   ],
+   "range_rule": "ASSUMED friction: x0.6-x1.4 (ASSUMED rule, brief T025 A2)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "sole_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null,
+   "range": null,
+   "range_rule": "not numeric: no range",
+   "range_status": "n/a"
+  },
+  "upper_board": {
+   "value": null,
+   "units": "-",
+   "uncertainty": null,
+   "probe": "friction.md",
+   "date": null,
+   "fit_error": null,
+   "source": null,
+   "range": null,
+   "range_rule": "not numeric: no range",
+   "range_status": "n/a"
+  }
+ },
+ "literature": {
+  "forefoot_bending_stiffness": {
+   "value": 11.5,
+   "units": "N.m/rad",
+   "uncertainty": null,
+   "probe": "sole_bend.md (moment vs angle at the ball line)",
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "median of the non-plated values: healey2022 flexion 7.7 (Vaporfly with its carbon plate cut; intact 23.1 with the plate), fu2022 0.169 / 0.307 N.m/deg = 9.7 / 17.6 N.m/rad (shoe flexer, forefoot clamped at 70% of the length, bent to 45 deg), koegel2024 0.20-0.23 N.m/deg = 11.5-13.2 N.m/rad (3-point bending to 40 deg, 6 shoes). Adult running shoes 186-261 g.",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": 7.7,
+    "high": 17.6,
+    "reason": "spread across the non-plated literature shoes (the plated Vaporfly 23.1 left out)"
+   },
+   "range": [
+    7.7,
+    17.6
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (spread across the non-plated literature shoes (the plated Vaporfly 23.1 left out))",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "forefoot_bending_test": {
+   "value": "flexion about the metatarsophalangeal line (about 70% of the length from the heel), to 30-45 deg",
+   "source": "fu2022 (ASTM F911-85 shoe flexer, 45 deg), koegel2024 (3-point, 40 deg), healey2022 (shoe flexer, 30 deg cycles)",
+   "status": "LITERATURE",
+   "range": null,
+   "range_rule": "not numeric: no range",
+   "range_status": "n/a"
+  },
+  "midsole_young_modulus": {
+   "value": 5000000.0,
+   "units": "Pa",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "chen2023 Table 1: quasi-static compression of closed-cell EVA foam, E = 2.77 / 4.27 / 5.37 / 5.48 / 6.98 MPa at 80 / 95 / 106 / 124 / 180 kg/m3; verdejo2004: midsole EVA initial shear modulus 1050 kPa, i.e. E = 2G(1+nu) = 2.8 MPa with nu 1/3",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": 2800000.0,
+    "high": 7000000.0,
+    "reason": "spread across the two sources and the density range"
+   },
+   "range": [
+    2800000.0,
+    7000000.0
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (spread across the two sources and the density range)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "midsole_poisson": {
+   "value": 0.33,
+   "units": "-",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "chen2023 eq. 8 (Gibson-Ashby closed-cell foam model) uses nu = 1/3",
+   "status": "LITERATURE (model value, not a measurement)",
+   "random_range": {
+    "low": 0.25,
+    "high": 0.4,
+    "reason": "ASSUMED spread around the foam-model value"
+   },
+   "range": [
+    0.25,
+    0.4
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (ASSUMED spread around the foam-model value)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "midsole_density": {
+   "value": 150.0,
+   "units": "kg/m3",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "chen2023: EVA foams 80-180 kg/m3 tested; verdejo2004 (quoted in chen2023): running-shoe EVA 150-250 kg/m3",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": 80.0,
+    "high": 250.0,
+    "reason": "range across the two sources"
+   },
+   "range": [
+    80.0,
+    250.0
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (range across the two sources)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "midsole_hardness": {
+   "value": "40-55",
+   "units": "Asker C",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "fu2022 Table 1 (two shoes)",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": null,
+    "high": null,
+    "reason": "informative only"
+   },
+   "range": null,
+   "range_rule": "not numeric: no range",
+   "range_status": "n/a"
+  },
+  "outsole_hardness": {
+   "value": 62.0,
+   "units": "Shore A (Asker A as reported)",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "fu2022 Table 1: outsole hardness Asker 62 A (both shoes). Asker A taken as equal to Shore A: UNVERIFIED",
+   "status": "LITERATURE (one source)",
+   "random_range": {
+    "low": 55.0,
+    "high": 70.0,
+    "reason": "ASSUMED +-8 points around the one literature value"
+   },
+   "range": [
+    55.0,
+    70.0
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (ASSUMED +-8 points around the one literature value)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "outsole_young_modulus": {
+   "value": 3910000.0,
+   "units": "Pa",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "from the outsole hardness with Gent's relation E[MPa] = 0.0981(56 + 7.62336 S) / (0.137505 (254 - 2.54 S)) (gent1958 as quoted on Wikipedia; primary not opened): S 62 -> 3.91 MPa; S 55 / 70 -> 2.97 / 5.52 MPa",
+   "status": "UNVERIFIED (formula from a secondary source)",
+   "random_range": {
+    "low": 2970000.0,
+    "high": 5520000.0,
+    "reason": "Gent's relation over the hardness range"
+   },
+   "range": [
+    1173000.0,
+    11730000.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "outsole_poisson": {
+   "value": 0.49,
+   "units": "-",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "rubber is nearly incompressible (standard elastomer assumption); MuJoCo's linear elasticity needs nu < 0.5",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 0.45,
+    "high": 0.49,
+    "reason": "ASSUMED"
+   },
+   "range": [
+    0.45,
+    0.49
+   ],
+   "range_rule": "the spread on the card (ASSUMED)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "energy_return": {
+   "value": 0.7,
+   "units": "-",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "fu2022: rearfoot impact energy return 56.6 / 64.5 % (ASTM F1976 impact tester); koegel2024: 80-83 % (Instron, Dorschky 2019 method)",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": 0.56,
+    "high": 0.83,
+    "reason": "spread across the sources"
+   },
+   "range": [
+    0.56,
+    0.83
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (spread across the sources)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "whole_shoe_cushioning": {
+   "value": 100.0,
+   "units": "N/mm",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "koegel2024 Table 1: rearfoot 66-144 N/mm, forefoot 77-155 N/mm (whole shoe, Instron, stiffness at 30-50% of a 2000-2250 N peak load, Dorschky 2019 indenter method not opened)",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": 66.0,
+    "high": 155.0,
+    "reason": "spread across the 6 shoes"
+   },
+   "range": [
+    66.0,
+    155.0
+   ],
+   "range_rule": "LITERATURE: the literature spread on the card (spread across the 6 shoes)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "midsole_thickness": {
+   "value": {
+    "rearfoot": 0.025,
+    "forefoot": 0.014
+   },
+   "units": "m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "fu2022: rearfoot 18 / 32 mm, forefoot 11.5 / 16 mm; koegel2024 stack 25-45 mm",
+   "status": "LITERATURE",
+   "random_range": {
+    "low": null,
+    "high": null,
+    "reason": "the model takes the thickness from the shoe mesh"
+   }
+  },
+  "upper_squeeze_stiffness": {
+   "value": 3000.0,
+   "units": "N/m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "no literature found for knit or mesh uppers in squeeze or bending; today's spring value (physics_v2)",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 1500.0,
+    "high": 6000.0,
+    "reason": "ASSUMED x0.5-2"
+   },
+   "range": [
+    900.0,
+    9000.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "material_damping": {
+   "value": 0.002,
+   "units": "s",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-04",
+   "fit_error": null,
+   "source": "MuJoCo Rayleigh damping (stiffness-proportional, units of time). No literature mapping found; energy_return gives the scale only",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 0.0005,
+    "high": 0.008,
+    "reason": "ASSUMED x0.25-4"
+   },
+   "range": [
+    0.0006,
+    0.006
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  }
+ },
+ "joints": {
+  "sole_bend": {
+   "stiffness": {
+    "value": 11.5,
+    "units": "N.m/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md (moment vs angle at the ball line)",
+    "date": "2026-12-04",
+    "fit_error": null,
+    "source": "= literature.forefoot_bending_stiffness (Tier T hinge spring is the shoe's bending stiffness)",
+    "status": "LITERATURE",
+    "random_range": {
+     "low": 7.7,
+     "high": 17.6,
+     "reason": "spread across the non-plated literature shoes (the plated Vaporfly 23.1 left out)"
+    },
+    "range": [
+     7.7,
+     17.6
+    ],
+    "range_rule": "LITERATURE: the literature spread on the card (spread across the non-plated literature shoes (the plated Vaporfly 23.1 left out))",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "damping": {
+    "value": 0.05,
+    "units": "N.m.s/rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md (release and video)",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED",
+    "range": [
+     0.015,
+     0.15
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "range": {
+    "value": [
+     -0.15,
+     1.57
+    ],
+    "units": "rad",
+    "uncertainty": null,
+    "probe": "sole_bend.md",
+    "date": "2026-12-05",
+    "fit_error": null,
+    "source": "ASSUMED (T024): upper limit about 90 deg, the forefoot folded with the shoe stood on its toe in the user's hand video (clip 08 at 4.3 s, by eye); lower limit unchanged (T019)",
+    "status": "ASSUMED",
+    "range": null,
+    "range_rule": "limit: kept as a value, no range (bend joint limits: toe-down -0.15 rad (T019 ASSUMED), up 1.57 rad (T024 video); not ranged)",
+    "range_status": "n/a"
+   },
+   "hinge_height": {
+    "value": 0.0,
+    "units": "m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "MODEL CHOICE (T007): hinge at the underside of the outsole, so the forefoot rolls up on the table. At mid-sole height (12 mm) the sole slice that straddles the ball line is pressed into the table with 22 N when the toe lifts, and the bend reads 247 instead of 5.9 N.m/rad (experiments/T007-shoes/logs)",
+    "range": null,
+    "range_rule": "model choice: no range",
+    "range_status": "n/a"
+   }
+  },
+  "toe_box": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": "2026-12-04",
+    "fit_error": null,
+    "source": "no literature found for knit or mesh uppers in squeeze or bending; today's spring value (physics_v2)",
+    "status": "ASSUMED",
+    "random_range": {
+     "low": 1500.0,
+     "high": 6000.0,
+     "reason": "ASSUMED x0.5-2"
+    },
+    "range": [
+     900.0,
+     9000.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED",
+    "range": [
+     3.6,
+     36.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "travel": {
+    "value": 0.015,
+    "units": "m",
+    "uncertainty": null,
+    "probe": "toe press",
+    "date": "2026-12-05",
+    "fit_error": null,
+    "source": "ASSUMED (T024): about 15 mm dent under a fingertip in the user's hand video (Shoe_videos/i59_v1 clip 03 at 0.9 s, by eye, no scale)",
+    "status": "ASSUMED",
+    "range": null,
+    "range_rule": "limit: kept as a value, no range (toe box slide travel; limited by the toe box geometry above the sole (15 mm leaves the toe-box pieces above the sole slices))",
+    "range_status": "n/a"
+   }
+  },
+  "heel_counter": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": "2026-12-04",
+    "fit_error": null,
+    "source": "no literature found for knit or mesh uppers in squeeze or bending; today's spring value (physics_v2)",
+    "status": "ASSUMED",
+    "random_range": {
+     "low": 1500.0,
+     "high": 6000.0,
+     "reason": "ASSUMED x0.5-2"
+    },
+    "range": [
+     900.0,
+     9000.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value",
+    "range": [
+     3.6,
+     36.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "collar": {
+   "stiffness": {
+    "value": 3000.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": "2026-12-04",
+    "fit_error": null,
+    "source": "no literature found for knit or mesh uppers in squeeze or bending; today's spring value (physics_v2)",
+    "status": "ASSUMED",
+    "random_range": {
+     "low": 1500.0,
+     "high": 6000.0,
+     "reason": "ASSUMED x0.5-2"
+    },
+    "range": [
+     900.0,
+     9000.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "damping": {
+    "value": 12.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value",
+    "range": [
+     3.6,
+     36.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  },
+  "tongue": {
+   "stiffness": {
+    "value": 700.0,
+    "units": "N/m",
+    "uncertainty": null,
+    "probe": "tongue_press.md",
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value (physics_v2) | physics_v2/build_phys.py:40: about 14 mm under 10 N (assumed) = 714 N/m",
+    "status": "ASSUMED",
+    "random_range": {
+     "low": 350.0,
+     "high": 1400.0,
+     "reason": "ASSUMED x0.5-2"
+    },
+    "range": [
+     210.0,
+     2100.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   },
+   "damping": {
+    "value": 6.0,
+    "units": "N.s/m",
+    "uncertainty": null,
+    "probe": null,
+    "date": null,
+    "fit_error": null,
+    "source": "ASSUMED: today's value",
+    "range": [
+     1.8,
+     18.0
+    ],
+    "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+    "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+   }
+  }
+ },
+ "tierF": {
+  "_comment": "Tier F sole (3D flex) inputs: literature materials above. Outsole below outsole_thickness, midsole above.",
+  "outsole_thickness": {
+   "value": 0.006,
+   "units": "m",
+   "uncertainty": null,
+   "probe": "caliper on the cut sole",
+   "date": null,
+   "fit_error": null,
+   "source": "ASSUMED: rubber layer 6 mm",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  }
+ },
+ "t024": {
+  "_comment": "new shoe v1 values (T024). Every one is a placeholder until Monday's tests (briefs/T024-attachments/how_to_film_tests.png).",
+  "upper_top_stiffness": {
+   "value": 700.0,
+   "units": "N/m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (brief T024): the same as the tongue's spring (joints.tongue.stiffness 700 N/m), per lace-area top piece u6t-u9t | Where 700 N/m comes from: physics_v2/build_phys.py:40 'tongue and lace area sinks about 14 mm under 10 N (assumed)' = 10 N / 14 mm = 714 N/m (no paper; T019 found no literature value)",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 300.0,
+    "high": 3000.0,
+    "reason": "brief T024"
+   },
+   "range": [
+    210.0,
+    2100.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "upper_top_travel": {
+   "value": 0.02,
+   "units": "m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (brief T024): 0 ... -20 mm down toward the sole",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "limit: kept as a value, no range (lace-area top slide travel 20 mm; limited by the slice height above the sole (u9: 36 mm))",
+   "range_status": "n/a"
+  },
+  "upper_top_damping": {
+   "value": 12.0,
+   "units": "N.s/m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "= joints.collar.damping (brief T024: damping as the collar walls)",
+   "status": "ASSUMED",
+   "range": [
+    3.6,
+    36.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "toe_box_travel": {
+   "value": 0.015,
+   "units": "m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "= joints.toe_box.travel (set there; the builder reads joints.toe_box.travel)",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "limit: kept as a value, no range (= joints.toe_box.travel)",
+   "range_status": "n/a"
+  },
+  "forefoot_torsion_stiffness": {
+   "value": 2.0,
+   "units": "N.m/rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (T024): no primary source with a measured shoe torsional stiffness was opened (searched 2026-12-05). A search snippet quotes a footwear patent design target of 15-75 deg/(N.m) = 0.76-3.8 N.m/rad (USPTO 8387281, the PDF is scanned and could not be read: UNVERIFIED). Value set inside that span, range x0.25-x4.",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 0.5,
+    "high": 8.0,
+    "reason": "ASSUMED x0.25-x4 (no measurement)"
+   },
+   "range": [
+    0.6,
+    6.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "forefoot_torsion_range": {
+   "value": [
+    -1.047,
+    1.047
+   ],
+   "units": "rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (brief T024): +-60 deg, the toe turned far over in the user's hand video (clip 12 at 1.1 s, by eye)",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "limit: kept as a value, no range (twist joint limits +-60 deg (T024 video))",
+   "range_status": "n/a"
+  },
+  "forefoot_torsion_damping": {
+   "value": 0.05,
+   "units": "N.m.s/rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "= joints.sole_bend.damping (brief T024: same armature and damping style as fore_j)",
+   "status": "ASSUMED",
+   "range": [
+    0.015,
+    0.15
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "collar_fold_enabled": {
+   "value": false,
+   "units": "-",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "A5 (brief: only if time). Off by default so Parts B-D stay as reported; B4c is also run with it on (--over).",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  },
+  "collar_fold_height_fraction": {
+   "value": 0.5,
+   "units": "-",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (T024): the fold line at half the heel-counter pieces' height (the user's video clip 07 at 2.7 s shows the collar folding right down, by eye)",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "model choice: no range",
+   "range_status": "n/a"
+  },
+  "collar_fold_stiffness": {
+   "value": 0.3,
+   "units": "N.m/rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (T024): no source; soft (the collar folds right down under a finger in clip 07)",
+   "status": "ASSUMED",
+   "random_range": {
+    "low": 0.1,
+    "high": 1.0,
+    "reason": "ASSUMED x0.3-x3"
+   },
+   "range": [
+    0.09,
+    0.9
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  },
+  "collar_fold_range": {
+   "value": [
+    -0.05,
+    1.57
+   ],
+   "units": "rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (T024): folds inward/down up to 90 deg, not outward",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "limit: kept as a value, no range (collar fold limits (A5, off))",
+   "range_status": "n/a"
+  },
+  "collar_fold_damping": {
+   "value": 0.01,
+   "units": "N.m.s/rad",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-05",
+   "fit_error": null,
+   "source": "ASSUMED (T024): small, numerical",
+   "status": "ASSUMED",
+   "range": [
+    0.003,
+    0.03
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3 (T024 D3: v1 stable over that span for the tops)",
+   "range_status": "STABLE (T025 A4: low and high corners and 20 draws: rest still, D1 stable, 0 warnings)"
+  }
+ },
+ "t026": {
+  "_comment": "new shoe v1.1 values (T026 B2, option c = a + b): a second slide on each lace-area top (u6t-u9t) and tongue piece (u4, u5) along the shoe's width axis, plus 45 deg sloped upper side edges on their colliders, so the lace area gives when the second shoe is pushed down onto it. Options a and b alone did not pass D6 (T026 report). Placeholders until measured.",
+  "lace_side_stiffness": {
+   "value": 700.0,
+   "units": "N/m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-09",
+   "fit_error": null,
+   "source": "ASSUMED (brief T026 B2): the same as the existing height slide of the same pieces (t024.upper_top_stiffness = joints.tongue.stiffness = 700 N/m; physics_v2/build_phys.py:40 '14 mm under 10 N' = 714 N/m, no paper)",
+   "status": "ASSUMED",
+   "range": [
+    210.0,
+    2100.0
+   ],
+   "range_rule": "ASSUMED stiffness or damping: x0.3-x3",
+   "range_status": "STABLE (T026 A4: low and high corners and 20 draws of the v1.1 card: rest still, D1 stable, 0 warnings)"
+  },
+  "lace_side_travel": {
+   "value": 0.008,
+   "units": "m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-09",
+   "fit_error": null,
+   "source": "ASSUMED (T026 B2): +-8 mm = the side-wall thickness WALL_T (physics_v3/shoe_v1.py), the space between a top piece's side face and the shoe's outer side at its widest point, so a top never moves outside the measured 100 mm shoe width",
+   "status": "ASSUMED",
+   "range": null,
+   "range_rule": "limit: kept as a value, no range (space limit: the measured shoe width)",
+   "range_status": "n/a"
+  },
+  "lace_side_damping_note": "no new value: each piece uses the damping of its existing height slide (t024.upper_top_damping for the tops, joints.tongue.damping for the tongue)",
+  "lace_chamfer_leg": {
+   "value": 0.012,
+   "units": "m",
+   "uncertainty": null,
+   "probe": null,
+   "date": "2026-12-09",
+   "fit_error": null,
+   "source": "MODEL CHOICE (T026 B2, option c): 45 deg cut on both upper side edges of the lace-area tops u6t-u9t and the tongue u4/u5 colliders, 12 mm along each axis = half the measured overlap when the pair lies on its sides in the box (2 x 100 mm shoe height - 176 mm box inside width = 24 mm, shared by the two shoes)",
+   "status": "MODEL CHOICE",
+   "range": null,
+   "range_rule": "model choice (geometry from measured sizes): no range",
+   "range_status": "n/a"
+  }
+ },
+ "release": "v1.1 (T026, 2026-12-09): lace-area tops u6t-u9t and tongue u4/u5 get a second, sideways slide (t026.lace_side_stiffness 700 N/m ASSUMED, +-8 mm) and 45 deg sloped upper side edges (t026.lace_chamfer_leg 12 mm, model choice), so the second shoe goes into the box from above (reports/T026-shoe-v1-fit-and-tuck.md). v1.0 = T025."
+}

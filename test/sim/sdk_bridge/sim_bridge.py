@@ -28,7 +28,6 @@ from robot_sdk.idl.robot_msgs.msg.dds_ import (BaseState_, GripperCmd_, GripperS
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SCENE = os.path.join(HERE, "..", "native", "scene.xml")                                # Nero arms, shoe factory
-ROKAE_SCENE = os.path.join(PROJECT, "umi_env", "sim", "physics_v2", "build_fixed", "scene.xml")   # AR5, fixed base
 ROKAE_MOBILE_SCENE = os.path.join(PROJECT, "umi_env", "sim", "physics_v2", "build", "scene.xml")  # AR5, base + lift
 # The box on the table of the fixed-base AR5 scene (run_sim.py --box):
 #   seg  : the real shoe box as rigid strips on fitted spring hinges with one photo skin (the team's T017 box from
@@ -36,7 +35,13 @@ ROKAE_MOBILE_SCENE = os.path.join(PROJECT, "umi_env", "sim", "physics_v2", "buil
 #          Box type min = new box (lid 80 deg), max = worn box (lid 220 deg). The default.
 #   shell: the real shoe box as one bendable cardboard shell (real_box.py), swapped into physics_v2 at load time.
 #   old  : physics_v2's rigid hinged box.
+# The shoes of every fixed-base scene: shoe v1.1 (ID 59, the team's deformable shoe from sim_tests shoe-v1.1, physics_v3/
+# shoe_v1.py, card params/cards/shoe_ID59_v1.json): sole and forefoot on a bend + twist hinge, a sprung toe box, squeezable
+# side walls, lace-area tops and tongue that give down and sideways, heel counter and collar on springs; 280 x 100 x 100 mm,
+# L 275.1 g, R 279.6 g. The scenes are built by physics_v3/build_v3.py --shoe v1 from physics_v2/build_fixed (camera mount
+# kept). The mobile scene (physics_v2/build) still has the earlier one-piece shoe: build_v3.py builds fixed-base scenes only.
 PHYSICS_V3 = os.path.join(PROJECT, "umi_env", "sim", "physics_v3")
+ROKAE_SCENE = os.path.join(PHYSICS_V3, "build_fixed_shoev1", "scene.xml")   # AR5, fixed base, the earlier rigid box (old / shell)
 BOXES = ("seg", "shell", "old")
 BOX_TYPES = ("min", "max")
 DEFAULT_BOX, DEFAULT_BOX_TYPE = "seg", "min"
@@ -49,7 +54,7 @@ def rokae_box_scene(box=DEFAULT_BOX, box_type=DEFAULT_BOX_TYPE):
     if box == "seg":
         if box_type not in BOX_TYPES:
             raise ValueError(f"unknown box type {box_type!r}; choose one of: {', '.join(BOX_TYPES)}")
-        return os.path.join(PHYSICS_V3, f"build_fixed_real_seg_{box_type}", "scene.xml")
+        return os.path.join(PHYSICS_V3, f"build_fixed_real_seg_{box_type}_shoev1", "scene.xml")
     return ROKAE_SCENE
 
 
@@ -280,6 +285,10 @@ def load_sim(scene: str = None, robot: str = "nero", layout: str = None, box: st
         _widen_table(spec, scene, table_width)
     if robot == "rokae" and box == "shell":
         _swap_in_real_box(spec, layout, box_mesh)
+    elif robot == "rokae" and os.path.abspath(scene) == os.path.abspath(ROKAE_SCENE):
+        # old box: physics_v2's own settings (build_v3.py wrote the scene with integrator discrete and no noslip)
+        spec.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+        spec.option.noslip_iterations = 4
     m = spec.compile()
     if robot == "rokae":
         return _prepare_rokae(m, layout)

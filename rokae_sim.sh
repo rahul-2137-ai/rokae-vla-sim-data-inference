@@ -12,6 +12,9 @@
 #                                # (Backspace in the viewer puts everything back there)
 #                                # the box is the real shoe box (30.5 x 18 x 11.5 cm, 148 g, photo print), segmented:
 #                                # rigid strips on fitted spring hinges (the team's box from sim_tests, umi_env/sim/physics_v3);
+#                                # the shoes are shoe v1.1 (ID 59, 280 x 100 x 100 mm, L 275 g, R 280 g, from sim_tests shoe-v1.1):
+#                                # deformable, 26 parts on 33 springs (sole bends and twists, toe box, side walls and lace area
+#                                # squeeze, heel and collar give); every fixed-base box option uses it (--mobile keeps the old shoe)
 #                                # real time; the scene runs integrator discrete, no noslip. Ctrl + right-drag on the box in
 #                                # the viewer pulls it like a hand
 #   ./rokae_sim.sh --table-width 66    # the table at its built width (any width in cm)

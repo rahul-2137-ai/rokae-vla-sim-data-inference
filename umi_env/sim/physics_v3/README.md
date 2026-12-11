@@ -1,14 +1,15 @@
 # physics_v3 in this repo: the default AR5 scene (the team's real shoe box)
 
-`./rokae_sim.sh` loads `build_fixed_real_seg_min/scene.xml` by default, and `--box-type max` loads `build_fixed_real_seg_max/scene.xml`.
+`./rokae_sim.sh` loads `build_fixed_real_seg_min_shoev1/scene.xml` by default, and `--box-type max` loads `build_fixed_real_seg_max_shoev1/scene.xml`. `--box old` and `--box shell` load `build_fixed_shoev1/scene.xml`, which has the earlier rigid box; `--box shell` swaps the shell box in at load time. Every one of these scenes has shoe v1.1 on the table (see below). The earlier one-piece shoe is left only in the `--mobile` scene (`physics_v2/build`), because `build_v3.py` builds fixed-base scenes only.
 
 **Where it comes from.** The builders, box textures (`boxes/`) and `../../../params/` were copied from `sim_tests` (gunashekhar-et/sim_tests, commit `383beff`, `rokae_sim/umi_env/sim/physics_v3`).
 
 **How the scenes were built.** They were built here from this repo's `physics_v2/build_fixed/scene.xml`, so they keep this repo's robot, including the wrist camera mount and its gripper colliders. Copying the stored scenes from `sim_tests` would have lost them. Rebuild with:
 ```bash
 cd umi_env/sim/physics_v3
-../../../.venv/bin/python build_v3.py --box real_seg --open min    # -> build_fixed_real_seg_min/
-../../../.venv/bin/python build_v3.py --box real_seg --open max    # -> build_fixed_real_seg_max/
+../../../.venv/bin/python build_v3.py --box real_seg --open min --shoe v1    # -> build_fixed_real_seg_min_shoev1/
+../../../.venv/bin/python build_v3.py --box real_seg --open max --shoe v1    # -> build_fixed_real_seg_max_shoev1/
+../../../.venv/bin/python build_v3.py --box hinge --shoe v1                  # -> build_fixed_shoev1/ (--box old / shell)
 ```
 Rebuild after any change to `physics_v2/build_fixed/scene.xml`.
 
@@ -67,3 +68,17 @@ In the viewer, load the "home" keyframe (Simulation panel, Key 0, "Load key") so
 ../../../.venv/bin/python build_v3.py --box hinge --shoe tierT --shoe-card ../../../../params/cards/shoe_<model>.json --out build_fixed_shoeX
 ```
 The table shoes (`umi_sneaker_L/R`) become a rear sole + forefoot on a hinge, a spring-mounted toe box, and today's heel, collar and tongue pieces, with every mass and spring value read from the shoe card. The repaired visual meshes are in `shoes/`. Report: `reports/T007-shoe-asset-audit.md`.
+
+## Shoe v1.1, ID 59 (the table shoes)
+This comes from `sim_tests` branch `shoe-v1.1` (commit `304c760`): `shoe_v1.py`, `shoe_tierT.py`, the visual meshes in `shoes/`, and the cards `params/cards/shoe_ID59_v1.json` (card_version `shoe_ID59_v1.1`) and `shoe_umi_sneaker_LIT.json`. The patches to `build_v3.py`, `collect4/episode_v2.py` and `physics_v2/test_phys.py` came with it. The scenes were built here, as described above, so they keep the camera mount. The shoe itself is identical to the one in `sim_tests`: same bodies, joints, springs and masses.
+
+`umi_sneaker_L` and `umi_sneaker_R` are not one rigid piece. Each is 26 bodies on 33 spring joints:
+- the rear sole and the forefoot, on a bend hinge (up to 90°) and a twist hinge
+- a sprung toe box (15 mm)
+- squeezable side walls on inward slides
+- lace-area tops and a tongue that give downward and 8 mm sideways (v1.1, 700 N/m), with 45° edges
+- the heel counter and collar on springs
+
+The shoes are scaled to the real shoe ID 59 (280 x 100 x ~100 mm) and weigh L 275.1 g and R 279.6 g. The stiffness values are literature values or assumed until the shoe is tested. `shoe_v1.sample_card(card, seed)` draws one shoe from the card's ranges, for domain randomisation.
+
+The earlier scenes `build_fixed_real_seg_{min,max}` (with the one-piece shoe) were removed. To rebuild them, run the commands above without `--shoe v1`.

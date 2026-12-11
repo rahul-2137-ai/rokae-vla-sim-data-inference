@@ -74,15 +74,16 @@ def main():
     ap.add_argument("--box-json", default=os.path.join(PARAMS, "boxes", "umi_brown_box.json"), help="box geometry")
     ap.add_argument("--flap-angles", default=None, help="JSON {flap joint name: angle rad} overriding the rest angles (shell box)")
     ap.add_argument("--tierT-card", default=None, help="hinge box: crease values from this card")
-    ap.add_argument("--shoe", choices=("today", "tierT"), default="today", help="tierT: jointed per-part shoe from --shoe-card (T007)")
+    ap.add_argument("--shoe", choices=("today", "tierT", "v1"), default="today", help="tierT: jointed per-part shoe from --shoe-card (T007); v1: shoe v1 (T025, shoe_v1.py), ID 59 size and masses from --shoe-card (default params/cards/shoe_ID59_v1.json), visual v4 scaled per axis")
     ap.add_argument("--shoe-visual", choices=("default", "v3", "v4"), default="default", help="visual mesh of the table shoes: default = asset (today's shoe) / v3 (Tier T); v4 = closed from inside (T012). Visual only")
-    ap.add_argument("--shoe-card", default=os.path.join(PARAMS, "cards", "shoe_umi_sneaker_ASSUMED.json"))
+    ap.add_argument("--shoe-card", default=None, help="default: params/cards/shoe_umi_sneaker_ASSUMED.json (tierT) / shoe_ID59_v1.json (v1)")
     ap.add_argument("--mesh", type=float, default=None, help="shell element size, m (default: from the box json)")
     ap.add_argument("--flap-width", choices=("exact", "one_element", "full"), default=None, help="shell: how flap ends meet the mesh (default: from the box json)")
     ap.add_argument("--box-pose", type=float, nargs=3, default=None, metavar=("X", "Y", "YAW_DEG"), help="shell: box pose on the table (default: as in the scene)")
     a = ap.parse_args()
+    if a.shoe_card is None: a.shoe_card = os.path.join(PARAMS, "cards", "shoe_ID59_v1.json" if a.shoe == "v1" else "shoe_umi_sneaker_ASSUMED.json")      # T025
     if a.card is None: a.card = os.path.join(PARAMS, "cards", {"real_shell": "cardboard_real_brown_box_ASSUMED.json", "real_hinge": "cardboard_tierT_real_brown_box.json", "real_seg": "cardboard_tierT_seg_real_brown_box.json"}.get(a.box, "cardboard_TEMPLATE.json"))
-    out = a.out or os.path.join(HERE, ({"hinge": "build_fixed", "shell": "build_fixed_shell", "real_shell": "build_fixed_real_shell" + {"hinge": "", "continuous": "_continuous", "sheet": "_sheet"}[a.crease] + ("" if a.mass == "faces" else "_uniform"), "real_hinge": "build_fixed_real_hinge" + ("" if a.mass == "faces" else "_uniform"), "real_seg": "build_fixed_real_seg" + ("" if a.mass == "faces" else "_uniform")}[a.box]) + ("_h%g" % (a.mesh * 1e3) if a.box == "real_shell" and a.mesh else "") + ("" if a.open == "photo" or not a.box.startswith("real_") else "_" + a.open) + ("_shoeT" if a.shoe == "tierT" else "") + ("_vis" + a.shoe_visual if a.shoe_visual != "default" else ""))
+    out = a.out or os.path.join(HERE, ({"hinge": "build_fixed", "shell": "build_fixed_shell", "real_shell": "build_fixed_real_shell" + {"hinge": "", "continuous": "_continuous", "sheet": "_sheet"}[a.crease] + ("" if a.mass == "faces" else "_uniform"), "real_hinge": "build_fixed_real_hinge" + ("" if a.mass == "faces" else "_uniform"), "real_seg": "build_fixed_real_seg" + ("" if a.mass == "faces" else "_uniform")}[a.box]) + ("_h%g" % (a.mesh * 1e3) if a.box == "real_shell" and a.mesh else "") + ("" if a.open == "photo" or not a.box.startswith("real_") else "_" + a.open) + ("_shoeT" if a.shoe == "tierT" else "_shoev1" if a.shoe == "v1" else "") + ("_vis" + a.shoe_visual if a.shoe_visual != "default" else ""))
     out = os.path.abspath(out); os.makedirs(out, exist_ok=True)
     assert os.path.realpath(out) != os.path.realpath(V2) and "physics_v2" not in os.path.realpath(out)
     s = set_option(open(os.path.join(V2, "scene.xml")).read())
@@ -150,15 +151,20 @@ def main():
         if "<size" not in s: s = s.replace("<option", '<size memory="1G"/>\n  <option', 1)
     if a.iterations is not None:
         o = re.search(r"<option[^>]*>", s).group(0); o2 = re.sub(r' iterations="\d+"', ' iterations="%d"' % a.iterations, o, count=1) if ' iterations="' in o else o.replace("<option", '<option iterations="%d"' % a.iterations, 1); s = s.replace(o, o2); info["iterations"] = a.iterations
-    if a.shoe == "tierT":
-        import shoe_tierT
+    if a.shoe in ("tierT", "v1"):
+        import shoe_tierT, shoe_v1                                          # T025: v1 = shoe_v1.py (scaled per axis and weighed from its card)
         card = json.load(open(a.shoe_card)); info["shoe_card"] = os.path.abspath(a.shoe_card); info["shoes"] = {}; rel = os.path.relpath(os.path.join(HERE, "shoes"), out)
-        for shoe in card["model"]["applies_to"]:
+        def span(s, shoe):
             j0 = s.index(f'<body name="{shoe}"'); depth = 0
             for m_ in re.finditer(r"<body\b|</body>", s[j0:]):
                 depth += 1 if m_.group(0) == "<body" else -1
-                if depth == 0: j1 = j0 + m_.end(); break
-            new, extra, excl, sinfo = shoe_tierT.tierT_block(s[j0:j1], s, card, shoe, rel, visual="v3" if a.shoe_visual == "default" else a.shoe_visual); s = s[:j0] + new + s[j1:]
+                if depth == 0: return j0, j0 + m_.end()
+        for shoe in card["model"]["applies_to"]:
+            j0, j1 = span(s, shoe)
+            if a.shoe == "v1":
+                s, blk = shoe_v1.scale_shoe(s, s[j0:j1], shoe, card); j0, j1 = span(s, shoe)
+                new, extra, excl, sinfo = shoe_v1.tierT_block(blk, s, card, shoe, rel, visual="v4" if a.shoe_visual == "default" else a.shoe_visual); s = s[:j0] + new + s[j1:]
+            else: new, extra, excl, sinfo = shoe_tierT.tierT_block(s[j0:j1], s, card, shoe, rel, visual="v3" if a.shoe_visual == "default" else a.shoe_visual); s = s[:j0] + new + s[j1:]
             k = s.index("</contact>"); s = s[:k] + excl.lstrip("\n") + "\n  " + s[k:]
             k = s.index("</asset>"); s = s[:k] + extra.lstrip("\n") + "\n  " + s[k:]; info["shoes"][shoe] = sinfo
     if a.shoe == "today" and a.shoe_visual != "default":                # today's shoe with a repaired visual: swap the mesh file only
