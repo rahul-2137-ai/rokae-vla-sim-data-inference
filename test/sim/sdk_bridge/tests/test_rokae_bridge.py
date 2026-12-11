@@ -711,3 +711,13 @@ def test_a_plain_reset_still_puts_the_shoes_back_exactly(sim):
     start = d.qpos.copy()
     bridge.reset()
     assert bridge.last_reset is None and np.array_equal(d.qpos, start)
+
+
+def test_the_real_box_always_glows_as_bright_as_when_selected():
+    # without it the box looked dark brown in the dim room and only bright while clicked in the viewer
+    from sim_bridge import BOX_EMISSION, _box_materials
+    for box in ("seg", "shell"):
+        m, _ = load_sim(rokae_box_scene("old" if box == "shell" else box), robot="rokae", box="shell" if box == "shell" else None)
+        mats = _box_materials(m)
+        assert mats and all(m.mat_emission[k] == pytest.approx(BOX_EMISSION) for k in mats), box
+        assert BOX_EMISSION == pytest.approx(m.vis.global_.glow)

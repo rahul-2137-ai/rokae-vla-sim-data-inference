@@ -493,7 +493,21 @@ class ShoeRandomizer:
         return ", ".join(parts)
 
 
+# The real shoe box glows a little: its materials get this emission (the strength of MuJoCo's selection glow,
+# visual/global/glow). In this dim room (headlight 0.22 ambient + 0.12 diffuse, two faint ceiling lights) the box
+# otherwise looked dark brown and only turned bright while selected (clicked) in the viewer; now it always looks as
+# bright as it does then, in the viewer and in the camera images alike.
+BOX_EMISSION = 0.3
+
+
+def _box_materials(m):
+    """The real box's materials: rbox_* (segmented box: photo atlas outside, kraft inside) and the shell's material."""
+    return [k for k in range(m.nmat)
+            if m.material(k).name.startswith("rbox_") or m.material(k).name.endswith("brown_box_mat")]
+
+
 def _prepare_rokae(m, layout=DEFAULT_LAYOUT, settle_max=3.0):
+    m.mat_emission[_box_materials(m)] = BOX_EMISSION
     # The UMI room has 24 loose objects (20 are spare shoe/box variants parked metres away) resting in ~600 contacts,
     # which cost ~6 ms per 2 ms step: a third of real time. Asleep, an object costs nothing; it wakes on the step
     # something awake (a gripper, a pushed shoe) touches it. The flag must be set before any MjData is created.

@@ -24,7 +24,7 @@ LOG_DIR="$WS/logs"
 [ -x "$PY" ] || { echo "no Python environment at $WS/.venv - create it first: python3 -m venv $WS/.venv" >&2; exit 1; }
 
 # ---- 1. Python packages (first run only) -------------------------------------------------------------------------------
-"$PY" -c "import robot_sdk" 2>/dev/null || "$PY" -m pip install -e "$WS/robot_sdk_python"
+"$PY" -c "import robot_sdk, zmq, PIL" 2>/dev/null || "$PY" -m pip install -e "$WS/robot_sdk_python[camera]"
 "$PY" -c "import pico_teleop, pink, quadprog" 2>/dev/null || "$PY" -m pip install -e "$WS/pico_vr_teleop"
 "$PY" -c "import xrobotoolkit_sdk" 2>/dev/null || bash "$WS/pico_vr_teleop/third_party/install_xrobotoolkit_sdk.sh" "$PY"
 if [[ " $* " == *" --data "* ]]; then                         # dataset recording: parquet files and mp4 videos

@@ -15,7 +15,7 @@ WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="$WS/.venv/bin/python"
 
 [ -x "$PY" ] || { echo "no Python environment at $WS/.venv - create it first: python3 -m venv $WS/.venv" >&2; exit 1; }
-"$PY" -c "import robot_sdk" 2>/dev/null || "$PY" -m pip install -e "$WS/robot_sdk_python"
+"$PY" -c "import robot_sdk, zmq, PIL" 2>/dev/null || "$PY" -m pip install -e "$WS/robot_sdk_python[camera]"
 "$PY" -c "import pico_teleop, pink, quadprog" 2>/dev/null || "$PY" -m pip install -e "$WS/pico_vr_teleop"
 "$PY" -c "import pyarrow" 2>/dev/null || "$PY" -m pip install -q pyarrow
 
